@@ -91,5 +91,8 @@ export function bindGemFingerprint(root,c){
   for(const [name,handler] of Object.entries(listeners))section.addEventListener(name,handler);
   media.addEventListener('change',preference);const observer=new MutationObserver(preference);observer.observe(document.documentElement,{attributes:true,attributeFilter:['class']});
   start();
-  return ()=>{disposed=true;clearMotion();observer.disconnect();media.removeEventListener('change',preference);for(const [name,handler] of Object.entries(listeners))section.removeEventListener(name,handler);};
+  const dispose=()=>{disposed=true;clearMotion();observer.disconnect();media.removeEventListener('change',preference);for(const [name,handler] of Object.entries(listeners))section.removeEventListener(name,handler);};
+  dispose.refresh=()=>{last=null;for(const u of units){const label=section.querySelector('[data-gem-label="'+u.id+'"] .gf-label-name');if(label)label.textContent=c.locale==='en'?u.en:u.zh;}update();};
+  if(c.locale==='en')dispose.refresh();
+  return dispose;
 }

@@ -67,5 +67,5 @@ export function bindProjectArchive(host){
   }observer.disconnect();});observer.observe(archive);archive.dataset.compact=String(compact.matches);archive.dataset.switching='false';
   archive.addEventListener('click',click);archive.addEventListener('keydown',key);media.addEventListener('change',preference);compact.addEventListener('change',preference);
   const classObserver=new MutationObserver(preference);classObserver.observe(document.documentElement,{attributes:true,attributeFilter:['class']});show(0);
-  return {pause(){++sequence;clear();show(desired);},dispose(){disposed=true;++sequence;clear();observer.disconnect();classObserver.disconnect();media.removeEventListener('change',preference);compact.removeEventListener('change',preference);archive.removeEventListener('click',click);archive.removeEventListener('keydown',key);}};
+  return {restore(index){++sequence;clear();desired=(index+total)%total;show(desired);entered=true;observer.disconnect();},pause(){++sequence;clear();show(desired);},dispose(){disposed=true;++sequence;clear();observer.disconnect();classObserver.disconnect();media.removeEventListener('change',preference);compact.removeEventListener('change',preference);archive.removeEventListener('click',click);archive.removeEventListener('keydown',key);}};
 }

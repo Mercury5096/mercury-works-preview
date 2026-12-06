@@ -1,3 +1,4 @@
+import {mountLanguageControls} from './site-language.js';
 import {parseRoute,baseURL} from './model.js';
 const base=baseURL(document.querySelector('meta[name="mercury-base"]')?.content||'/');
 const route=parseRoute(location.href,base);
@@ -8,6 +9,7 @@ if(route.id){
   const {initPage}=await import('./page.js');await initPage();
 }else{
   await import('../app.js');
+  mountLanguageControls(document.querySelector('.masthead nav'));
   let started=false;
   const start=async()=>{if(started)return;started=true;observer?.disconnect();const {initHome}=await import('./home.js');await initHome();};
   const mount=document.getElementById('works');

@@ -1,3 +1,4 @@
+import {renderNarrative} from './case-narrative.js';
 import {renderProjectArchive,bindProjectArchive} from './project-archive.js';
 import {bindGemDock} from './gem-dock.js';
 import {bindCaseStickers} from './case-stickers.js';
@@ -18,5 +19,11 @@ export function bindCaseExperiments(root,c){
   }
   function click(event){if(event.target.closest('[data-reading-mode="archive"]')){choice.archive=true;render();tools.querySelector('[data-archive-read-all]').focus({preventScroll:true});}else if(event.target.closest('[data-archive-read-all]')){choice.archive=false;render();tools.querySelector('[data-reading-mode="archive"]').focus({preventScroll:true});}}
   panel.addEventListener('click',click);render();
-  return {onLens(){if(panel.hidden)archive?.pause();syncURL();},dispose(){stickers.dispose();archive?.dispose();dock.dispose();panel.removeEventListener('click',click);original.hidden=false;tools.remove();host.remove();}};
+  return {refresh(){
+    const active=host.querySelector('[data-archive-index][aria-pressed="true"]')?.dataset.archiveIndex;
+    const text=document.createElement('template');text.innerHTML=renderNarrative({...c.narrative,blocks:c.narrative.blocks.filter(b=>b.type!=='outcomes')});original.replaceChildren(...text.content.firstElementChild.childNodes);
+    const overview=panel.querySelector('.pa-overview');if(overview)overview.innerHTML=renderNarrative({blocks:c.narrative.blocks.filter(b=>b.type==='outcomes')});
+    if(archive){archive.dispose();archive=null;host.innerHTML='';}render();
+    if(active!==undefined)archive?.restore?.(Number(active));
+  },onLens(){if(panel.hidden)archive?.pause();syncURL();},dispose(){stickers.dispose();archive?.dispose();dock.dispose();panel.removeEventListener('click',click);original.hidden=false;tools.remove();host.remove();}};
 }

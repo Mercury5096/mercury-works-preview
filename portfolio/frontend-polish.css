@@ -1,0 +1,46 @@
+/* Frontend-only: character/sticker rules remain owned by the visual asset work. */
+.site-language{display:flex;align-items:center;gap:2px;flex-shrink:0;position:relative;margin-left:16px;padding-left:16px;border-left:1px solid #ddd7cd}
+.site-language button{min-width:44px;min-height:44px;padding:8px 10px;border:0;border-radius:22px;background:transparent;color:#868176;font:inherit;font-size:13px;cursor:pointer}
+.site-language button[aria-pressed=true]{background:#eae6dc;color:#1a1a1a}
+.site-language button:focus-visible{outline:2px solid #c85a32;outline-offset:2px}
+.site-language [data-language-status]{position:absolute;right:0;top:100%;width:max-content;max-width:260px;padding:7px 10px;background:#f6f4ef;border:1px solid #ddd7cd;font-size:11px;line-height:1.6;color:#756e61;z-index:60}
+.pf-shell-toolbar>.site-language{margin-left:auto}
+.pf-shell-toolbar [data-close]{flex-shrink:0}
+body.pf-case-page .pf-shell-toolbar{position:sticky;z-index:20;background:#f6f4ef}
+.masthead nav{align-items:center;gap:20px}
+.masthead .site-language{margin-left:0}
+/* A single six-facet gemstone with a stronger visual anchor; MW-001 trial only. */
+.pf-case[data-case-id="MW-001"] [data-gem-signature="MW-001"] .gf-layout{grid-template-columns:250px minmax(0,1fr);gap:34px;padding:4px 4px 10px}
+.pf-case[data-case-id="MW-001"] [data-gem-signature="MW-001"] .gf-gem{width:250px;height:auto;aspect-ratio:180/160}
+.pf-case[data-case-id="MW-001"] [data-gem-signature="MW-001"] .gf-header{margin-bottom:14px}
+.pf-case[data-case-id="MW-001"] [data-gem-signature="MW-001"] .gf-label-button{min-height:66px;font-size:14px}
+.pf-case[data-case-id="MW-001"] [data-gem-signature="MW-001"] .gf-label-button[data-kind=primary] .gf-label-name{font-weight:600}
+.pf-case[data-case-id="MW-001"] [data-gem-signature="MW-001"] .gf-label-button[data-kind=inactive]{color:#a4a194}
+.pf-case[data-case-id="MW-001"] [data-gem-signature="MW-001"] .gf-piece[data-kind=inactive] .gf-matte{fill:#ece9e0;stroke:#c6c2b5}
+.pf-case[data-case-id="MW-001"] [data-gem-signature="MW-001"] .gf-label-button[aria-pressed=true]{color:#315a3c;border-bottom-color:#86ab8d;background:linear-gradient(90deg,#dcead85c,transparent)}
+.pf-case[data-case-id="MW-001"] [data-gem-signature="MW-001"] .gf-piece[aria-pressed=true] .gf-edge{stroke:#42694c;stroke-width:1.5}
+.pf-case[data-case-id="MW-001"] [data-gem-signature="MW-001"] .gf-contribution{margin-top:14px;height:92px;background:linear-gradient(90deg,#e8eee357,transparent);padding:14px 16px;border-top-color:#d2dacb}
+.pf-case[data-case-id="MW-001"] [data-gem-signature="MW-001"] .gf-keyword{font-size:13px;color:#315d3f}
+@media(max-width:767px){
+  .pf-shell-toolbar{gap:8px}.pf-shell-toolbar>.site-language{padding-left:8px;margin-left:auto}
+  .site-language button{padding:8px 7px;min-width:40px;font-size:12px}
+  .masthead{height:auto;min-height:78px;flex-wrap:wrap;padding-top:12px;padding-bottom:10px}
+  .masthead nav{gap:12px;flex-wrap:wrap;justify-content:flex-end}
+  .masthead .site-language{padding-left:8px}
+  .pf-case[data-case-id="MW-001"] [data-gem-signature="MW-001"] .gf-layout{grid-template-columns:1fr;gap:12px;padding:0}
+  .pf-case[data-case-id="MW-001"] [data-gem-signature="MW-001"] .gf-gem{width:218px;height:auto}
+  .pf-case[data-case-id="MW-001"] [data-gem-signature="MW-001"] .gf-key{margin-top:8px}
+  .pf-case[data-case-id="MW-001"] [data-gem-signature="MW-001"] .gf-labels{gap:0 18px}
+  .pf-case[data-case-id="MW-001"] [data-gem-signature="MW-001"] .gf-label-button{min-height:60px;font-size:12px}
+  .pf-case[data-case-id="MW-001"] [data-gem-signature="MW-001"] .gf-contribution{height:108px;margin-top:12px;padding:12px}
+}
+
+.pf-case[data-case-id="MW-001"] .gf-label-button[data-kind=inactive][aria-pressed=true]{color:#8c877a;border-bottom-color:#ae9d88;background:linear-gradient(90deg,#d9cabb24,transparent)}
+.pf-case[data-case-id="MW-001"] .gf-piece[data-kind=inactive][aria-pressed=true] .gf-edge{stroke:#9a8e7d}
+
+@media(min-width:768px) and (max-width:1100px){.masthead-note{display:none}.masthead{gap:18px}}
+
+body.pf-case-page .pf-lens-bar,.pf-dialog .pf-case .pf-lens-bar{top:var(--case-toolbar-height,77px)}
+
+.pf-shell-toolbar:has([data-language-status]:not([hidden])){padding-bottom:64px}
+.pf-shell-toolbar .site-language [data-language-status]{top:calc(100% + 6px);pointer-events:none}

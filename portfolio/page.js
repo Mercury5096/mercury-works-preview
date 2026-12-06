@@ -1,3 +1,4 @@
+import {mountLanguageControls} from './site-language.js';
 import {CasePageShell} from './shells.js';
 import {parseRoute,caseURL,baseURL} from './model.js';
 let initialized=false;
@@ -5,6 +6,7 @@ function pageURL(id,lens,base){const value=caseURL(id,lens,base);return value+(i
 export async function initPage(){
   if(initialized)return;initialized=true;
   const base=baseURL(document.querySelector('meta[name="mercury-base"]')?.content||'/'),route=parseRoute(location.href,base);
+  mountLanguageControls(document.querySelector('.pf-shell-toolbar'));
   const back=document.querySelector('[data-return-works]');
   if(route.unit&&back)back.href=`${base}?unit=${route.unit.slice(1).padStart(2,'0')}#works`;
   if(route.id)history.replaceState({kind:'page'},'',pageURL(route.id,route.lens,base));
