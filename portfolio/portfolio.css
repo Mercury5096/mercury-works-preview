@@ -1,40 +1,40 @@
-@import url('./frontend-polish.css');
-@import url('./project-archive.css');
-@import url('./case-spacing.css');
-@import url('./case-stickers.css');
-@import url('./ip-gallery.css');
-@import url('./gem-dock.css');
-@import url('./case-narrative.css');
-@import url('./gem-fingerprint.css');
-@import url('./case-review.css');
-@import url('./case-spacing-mw002.css');
-@import url('./case-spacing-mw003.css');
-@import url('./case-spacing-mw005.css');
-@import url('./case-spacing-mw006.css');
-@import url('./case-spacing-mw008.css');
-@import url('./stack-fan.css');
-@import url('./evidence-gallery.css');
-@import url('./evidence-lightbox.css');
-@import url('./presentation-footer.css');
-@import url('./photo-stack.css');
-@import url('./photo-collections.css');
-@import url('./case-spacing-mw009.css');
-@import url('./case-spacing-mw010.css');
-@import url('./case-spacing-mw011.css');
-@import url('./case-spacing-mw012.css');
-@import url('./case-spacing-mw013.css');
-@import url('./case-spacing-mw014.css');
-@import url('./case-spacing-mw015.css');
-@import url('./case-spacing-mw016.css');
-@import url('./case-spacing-mw017.css');
-@import url('./case-spacing-mw018.css');
-@import url('./case-spacing-mw020.css');
-@import url('./case-spacing-mw021.css');
-@import url('./case-spacing-mw022.css');
-@import url('./case-spacing-mw023.css');
-@import url('./interactive-embeds.css');
-@import url('./case-downloads.css');
-@import url('./final-spec.css');
+@import url('./frontend-polish.css?v=97dd6803');
+@import url('./project-archive.css?v=97dd6803');
+@import url('./case-spacing.css?v=97dd6803');
+@import url('./case-stickers.css?v=97dd6803');
+@import url('./ip-gallery.css?v=97dd6803');
+@import url('./gem-dock.css?v=97dd6803');
+@import url('./case-narrative.css?v=97dd6803');
+@import url('./gem-fingerprint.css?v=97dd6803');
+@import url('./case-review.css?v=97dd6803');
+@import url('./case-spacing-mw002.css?v=97dd6803');
+@import url('./case-spacing-mw003.css?v=97dd6803');
+@import url('./case-spacing-mw005.css?v=97dd6803');
+@import url('./case-spacing-mw006.css?v=97dd6803');
+@import url('./case-spacing-mw008.css?v=97dd6803');
+@import url('./stack-fan.css?v=97dd6803');
+@import url('./evidence-gallery.css?v=97dd6803');
+@import url('./evidence-lightbox.css?v=97dd6803');
+@import url('./presentation-footer.css?v=97dd6803');
+@import url('./photo-stack.css?v=97dd6803');
+@import url('./photo-collections.css?v=97dd6803');
+@import url('./case-spacing-mw009.css?v=97dd6803');
+@import url('./case-spacing-mw010.css?v=97dd6803');
+@import url('./case-spacing-mw011.css?v=97dd6803');
+@import url('./case-spacing-mw012.css?v=97dd6803');
+@import url('./case-spacing-mw013.css?v=97dd6803');
+@import url('./case-spacing-mw014.css?v=97dd6803');
+@import url('./case-spacing-mw015.css?v=97dd6803');
+@import url('./case-spacing-mw016.css?v=97dd6803');
+@import url('./case-spacing-mw017.css?v=97dd6803');
+@import url('./case-spacing-mw018.css?v=97dd6803');
+@import url('./case-spacing-mw020.css?v=97dd6803');
+@import url('./case-spacing-mw021.css?v=97dd6803');
+@import url('./case-spacing-mw022.css?v=97dd6803');
+@import url('./case-spacing-mw023.css?v=97dd6803');
+@import url('./interactive-embeds.css?v=97dd6803');
+@import url('./case-downloads.css?v=97dd6803');
+@import url('./final-spec.css?v=97dd6803');
 /* The reading title receives programmatic focus, without a control outline. */
 .pf-case-page .pf-case-title:focus,.pf-dialog .pf-case-title:focus{outline:none}
 .pf-root,.pf-dialog,.pf-case-page,.pf-lightbox{--pf-paper:#f6f4ef;--pf-ink:#1a1a1a;--pf-muted:#625d55;--pf-line:#d7d0c3;--case-accent:#c85a32;color:var(--pf-ink);font-family:'Noto Sans TC','Microsoft JhengHei',sans-serif;font-size:16px;line-height:1.8;box-sizing:border-box}
@@ -50,22 +50,23 @@ html.pf-modal-open{overflow:hidden;scrollbar-gutter:stable}html.pf-modal-open #h
 
 .pf-case[data-reading-ratio=portrait] .pf-showcase{max-width:720px;margin-inline:auto}.pf-media-group[data-ratio=portrait]{max-width:650px;margin-inline:auto}.pf-media-group.pf-module-01{grid-template-columns:repeat(2,minmax(0,1fr))}.pf-media-group.pf-module-02{grid-template-columns:1fr;padding:12% 18%;background:#e4dfd5}.pf-media-group.pf-module-03,.pf-media-group.pf-module-04,.pf-media-group.pf-module-05{grid-template-columns:1fr}@media(max-width:767px){.pf-media-group.pf-module-01{grid-template-columns:1fr}}
 
-/* M4: full character silhouette (1254x1254 unified), bottom-aligned flush with the .pf-meta divider. */
-.pf-case-header:has(.pf-unit-sticker){display:flow-root;position:relative}.pf-unit-sticker{float:right;width:clamp(150px,23%,240px);height:auto;object-fit:contain;margin:0 0 24px 32px;pointer-events:none}.pf-case-header:has(.pf-unit-sticker) .pf-meta{clear:both}
-@media(min-width:860px){
-  .pf-case-header:has(.pf-unit-sticker){display:grid;grid-template-columns:minmax(0,1fr) 360px;column-gap:28px;align-items:end}
-  .pf-drawer-panel .pf-case-header:has(.pf-unit-sticker){grid-template-columns:minmax(0,1fr) 310px}
+/* M4: full character silhouette (1254x1254 unified), bottom-aligned flush with the .pf-meta divider via @container. */
+.pf-case-body{container-type:inline-size}
+.pf-case-header:has(.pf-unit-sticker){display:block;position:relative}
+.pf-unit-sticker{float:none;display:block;width:210px;max-width:65%;height:auto;object-fit:contain;margin:0 auto -4px;pointer-events:none}
+.pf-case-header:has(.pf-unit-sticker) .pf-case-title{overflow-wrap:anywhere}
+@container (min-width: 680px){
+  .pf-case-header:has(.pf-unit-sticker){display:grid;grid-template-columns:minmax(0,1fr) 265px;column-gap:24px;align-items:end}
   .pf-case-header:has(.pf-unit-sticker) .pf-case-languages{grid-column:1 / -1;grid-row:1;justify-self:end;position:relative;z-index:40}
   .pf-case-header:has(.pf-unit-sticker) .pf-kicker{grid-column:1;grid-row:2;align-self:start}
-  .pf-case-header:has(.pf-unit-sticker) .pf-case-title{grid-column:1;grid-row:3;align-self:start}
-  .pf-case-header:has(.pf-unit-sticker) .pf-summary{grid-column:1;grid-row:4;align-self:start}
-  .pf-case-header:has(.pf-unit-sticker) .pf-unit-sticker{float:none;grid-column:2;grid-row:2 / 5;align-self:end;justify-self:end;position:relative;z-index:35;width:285px;max-width:100%;height:auto;margin:-54px 72px -5px 0}
-  .pf-drawer-panel .pf-case-header:has(.pf-unit-sticker) .pf-unit-sticker{width:245px;margin:-50px 64px -5px 0}
+  .pf-case-header:has(.pf-unit-sticker) .pf-case-title{grid-column:1;grid-row:3;align-self:start;max-width:100%}
+  .pf-case-header:has(.pf-unit-sticker) .pf-summary{grid-column:1;grid-row:4;align-self:start;max-width:100%}
+  .pf-case-header:has(.pf-unit-sticker) .pf-unit-sticker{display:block;grid-column:2;grid-row:2 / 5;align-self:end;justify-self:end;position:relative;z-index:35;width:235px;max-width:100%;height:auto;margin:-36px 48px -5px 0}
   .pf-case-header:has(.pf-unit-sticker) .pf-meta{grid-column:1 / -1;grid-row:5}
 }
-@media(max-width:600px){
-  .pf-unit-sticker{float:none;display:block;width:210px;max-width:65%;height:auto;margin:0 auto -4px}
-  .pf-case-header:has(.pf-unit-sticker) .pf-case-title{overflow-wrap:anywhere}
+@container (min-width: 920px){
+  .pf-case-header:has(.pf-unit-sticker){grid-template-columns:minmax(0,1fr) 335px;column-gap:32px}
+  .pf-case-header:has(.pf-unit-sticker) .pf-unit-sticker{width:270px;margin:-40px 64px -5px 0}
 }
 
 .pf-case-languages{display:flex;justify-content:flex-end;gap:8px;margin-bottom:20px}.pf-case-languages button{min-height:44px;padding:8px 14px;background:transparent;border:1px solid var(--pf-line);color:#1a1a1a}.pf-case-languages button[aria-pressed=true]{border-color:#c85a32;color:#c85a32}
