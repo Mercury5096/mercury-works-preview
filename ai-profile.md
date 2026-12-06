@@ -69,13 +69,13 @@ Email: merrcuy5096@gmail.com
 - Capabilities: Primary [U3], Secondary [U4]
 ### MW-008 · AI 影片製作：衡燈問世與原創 IP 影音化
 - URL: https://mercury5096.github.io/mercury-works-preview/works/MW-008/
-- Role: EP11 創意、AI 生成、TTS 協作與人工後製；合作片僅原創文字設定及成片意見
+- Role: EP11：創意、AI 生成、TTS 協作與人工後製；合作預告片：與林詩芸聯合開發製作，由 Mercury 負責劇本工作。
 - Deliverables: undefined
 - Status: undefined
 - Capabilities: Primary [U3, U5, U2], Secondary [U6, U4]
 ### MW-009 · 小生意
 - URL: https://mercury5096.github.io/mercury-works-preview/works/MW-009/
-- Role: 實際創意及整合主導、採訪、企劃書製作、專題網頁編寫
+- Role: 實際創意整合、人物採訪、攤販動圖製作、海報與企劃書製作，以及專題網站編寫。
 - Deliverables: undefined
 - Status: undefined
 - Capabilities: Primary [U3], Secondary [U4, U6]
@@ -145,26 +145,26 @@ Email: merrcuy5096@gmail.com
 - Public Links: 正式互動漫畫 (https://mercury5096.github.io/interactive-comic-hongbao/index.html)
 ### MW-021 · GOOD SIGNAL 好訊號
 - URL: https://mercury5096.github.io/mercury-works-preview/works/MW-021/
-- Role: 產品定位、編輯制度、內容策略、AI 任務規格、UX 需求、版本決策、人工驗收與資源評估
+- Role: Mercury 負責產品定位、編輯制度、選題與內容分流、AI 任務規格、UX 需求、版本規劃及最終品質驗收。
 - Deliverables: undefined
 - Status: undefined
 - Capabilities: Primary [U6], Secondary [U4, U5, U1]
 - Public Links: V1 Alpha (https://good-signal-alpha.mercury5096.chatgpt.site/)
 ### MW-022 · AI 協作小說創作工具
 - URL: https://mercury5096.github.io/mercury-works-preview/works/MW-022/
-- Role: 作者需求、產品流程、版本取捨、實際小說創作與功能驗收
+- Role: Mercury 負責作者需求分析、產品流程與互動設計、版本規劃，並以實際小說創作測試候選審閱、手動採納及完稿流程。
 - Deliverables: undefined
 - Status: undefined
 - Capabilities: Primary [U6], Secondary [U2, U1, U5]
 ### MW-023 · 活動策劃與創意營運｜Event Planning & Creative Operations
 - URL: https://mercury5096.github.io/mercury-works-preview/works/MW-023/
-- Role: 主導活動定位與流程、招生報名及售票、預算安排、場地餐飲住宿協調、合作單位及嘉賓邀約、宣傳設計、委員招募及調度、現場管理及突發狀況處理。
+- Role: Mercury 主導活動定位與流程、招生報名及售票、預算安排、場地餐飲住宿協調、合作單位及嘉賓邀約、宣傳設計、工作人員招募及調度、現場管理與突發狀況處理。
 - Deliverables: undefined
 - Status: undefined
 - Capabilities: Primary [U4], Secondary [U1, U3]
 ### MW-024 · 銘印病棟：殘像
 - URL: https://mercury5096.github.io/mercury-works-preview/works/MW-024/
-- Role: Mercury 負責遊戲企劃與功能需求、主要對接 AI 工程師、MCP 協作、功能與視覺驗收、問題回報及整合。
+- Role: Mercury 負責遊戲企劃與功能需求、主要 AI 工程協調、MCP 協作、功能與視覺驗收、問題回報及成果整合。
 - Deliverables: undefined
 - Status: undefined
 - Capabilities: Primary [U5], Secondary [U6, U3, U2, U4]
