@@ -10,11 +10,6 @@ if(route.id){
 }else{
   await import('../app.js');
   mountLanguageControls(document.querySelector('.masthead nav'));
-  let started=false;
-  const start=async()=>{if(started)return;started=true;observer?.disconnect();const {initHome}=await import('./home.js');await initHome();};
-  const mount=document.getElementById('works');
-  const observer='IntersectionObserver'in window?new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting))start();},{rootMargin:'180px'}):null;
-  observer?.observe(mount);document.getElementById('pf-load')?.addEventListener('click',start);
-  for(const link of document.querySelectorAll('a[href="#works"]'))link.addEventListener('click',start);
-  if(location.hash==='#works'||route.unit||!observer)start();
+  const {initHome}=await import('./home.js');
+  await initHome();
 }

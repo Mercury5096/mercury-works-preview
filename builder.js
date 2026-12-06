@@ -174,9 +174,7 @@ export function createBuilderTheatre({hero,track,character,image,bounds,measure,
   }
   pile.addEventListener('click',e=>{if(requestAction(reveal)&&e.detail===0)picker.querySelector('button').focus({preventScroll:true});});
   function perform(action){
-    const accepted=requestAction(action);
-    if(accepted)window.scrollTo({top:Math.max(0,hero.offsetTop+hero.clientHeight-innerHeight+80),behavior:reduced()?'instant':'smooth'});
-    return accepted;
+    return requestAction(action);
   }
   picker.querySelectorAll('.builder-target').forEach(n=>n.addEventListener('click',()=>perform(()=>session.start(n.dataset.form))));
   dismantleButton.addEventListener('click',()=>perform(()=>session.dismantle()));

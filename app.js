@@ -192,7 +192,7 @@ function enter(){
     requestAnimationFrame(()=>requestAnimationFrame(()=>{if(token!==runToken||mode!=='stage')return;track.style.transition='';moveTo(0);}));
   },reduced()?0:620);
   $('next').focus({preventScroll:true});
-  window.scrollTo({top:0,behavior:reduced()?'instant':'smooth'});
+  if(hero.getBoundingClientRect().bottom<80)window.scrollTo({top:0,behavior:reduced()?'instant':'smooth'});
 }
 function restart(){
   stop();builder.reset({clearCompleted:true});arrival.reset();delete hero.dataset.navigationState;mode='intro';current=0;position=14;hero.dataset.mode='intro';
@@ -200,7 +200,7 @@ function restart(){
   $('intro-copy').inert=false;$('intro-copy').removeAttribute('aria-hidden');if($('intro-title'))$('intro-title').id='hero-title';hero.setAttribute('aria-labelledby','hero-title');hero.removeAttribute('aria-label');
   $('intro-nav').classList.add('active');$('stage-nav').classList.remove('active');$('intro-nav').setAttribute('aria-pressed','true');$('stage-nav').setAttribute('aria-pressed','false');
   track.style.left='';track.style.transition='';character.style.transform='';setPose(0);line(idleLine);character.setAttribute('aria-label','Mercury：走吧，帶你看看探索舞台。');$('explore').focus({preventScroll:true});announce('已回到人物登場。');
-  window.scrollTo({top:0,behavior:reduced()?'instant':'smooth'});
+  if(hero.getBoundingClientRect().bottom<80)window.scrollTo({top:0,behavior:reduced()?'instant':'smooth'});
 }
 function interact(requestedCloud=1,target=current){
   if(mode!=='stage')return enter();
@@ -219,7 +219,7 @@ function interact(requestedCloud=1,target=current){
   actionTimer=setTimeout(()=>{if(token!==runToken)return;track.classList.remove('is-jumping');props[current].classList.remove('is-interacting');setPose(1);},reduced()?900:700);
   });
 }
-$('explore').addEventListener('click',enter);$('stage-nav').addEventListener('click',enter);$('intro-nav').addEventListener('click',()=>{if(mode==='stage')restart();});$('restart').addEventListener('click',restart);
+$('explore').addEventListener('click',enter);$('stage-nav').addEventListener('click',enter);$('intro-nav').addEventListener('click',()=>{if(mode==='stage')restart();});$('restart')?.addEventListener('click',restart);
 document.querySelector('.wordmark').addEventListener('click',e=>{e.preventDefault();if(mode==='stage')restart();else $('explore').focus({preventScroll:true});});
 character.addEventListener('click',()=>{if(mode==='stage'&&current===1&&['petting','summoning'].includes(producerSession.phase))return;mode==='intro'?enter():interact();});
 $('interact').addEventListener('click',()=>interact(1));$('previous').addEventListener('click',()=>moveTo(current-1));$('next').addEventListener('click',()=>moveTo(current+1));
@@ -242,10 +242,13 @@ hero.addEventListener('keydown',e=>{
   if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();moveTo(e.key==='Home'?0:e.key==='End'?4:current+(e.key==='ArrowLeft'?-1:1));if(!mobileQuery.matches)props[current].focus({preventScroll:true});}
   if(e.key==='Escape')restart();
 });
-$('reduce-motion').checked=motionQuery.matches;
-$('reduce-motion').addEventListener('change',e=>{userReduced=e.target.checked;updateMotion();});
+const reduceControl=$('reduce-motion');
+if(reduceControl){
+  reduceControl.checked=motionQuery.matches;
+  reduceControl.addEventListener('change',e=>{userReduced=e.target.checked;updateMotion();});
+}
 function updateMotion(){document.documentElement.classList.toggle('reduce-motion',reduced());if(reduced()&&mode==='stage'){stop();arrival.begin(current);track.style.left=`${mobileQuery.matches?50:14+current*18}%`;settleScene();}announce(reduced()?'已啟用減少動態，所有場景功能仍可使用。':'已恢復舞台動態。');}
-motionQuery.addEventListener('change',()=>{$('reduce-motion').checked=reduced();updateMotion();});
+motionQuery.addEventListener('change',()=>{if(reduceControl)reduceControl.checked=reduced();updateMotion();});
 mobileQuery.addEventListener('change',()=>{if(mode==='stage'){stop(current===4&&builder.phase==='complete');position=mobileQuery.matches?50:14+current*18;track.style.transition='none';track.style.left=`${position}%`;track.getBoundingClientRect();renderScene();arrival.begin(current);settleScene();track.style.transition='';}});
 window.addEventListener('resize',()=>{if(producerSession.phase==='idle')layoutProducerFriends();if(mode==='stage'){if(current===2){gameSession.reset();setPose(1);}if(current===3){world.reset();world.arrive();}if(current===4)builder.resize();layoutGameBoard();world.layout();builder.layout();}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='stage'){stop();arrival.begin(current);settleScene();}});

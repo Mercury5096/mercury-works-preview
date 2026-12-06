@@ -11,6 +11,7 @@ function sync(){
   for(const control of controls)for(const button of control.querySelectorAll('[data-case-language]'))button.setAttribute('aria-pressed',String(button.dataset.caseLanguage===language));
   const intro=document.getElementById('intro-nav'),stage=document.getElementById('stage-nav');
   if(intro)intro.textContent=language==='en'?'Meet Mercury':'人物登場';if(stage)stage.textContent=language==='en'?'Explore the stage':'探索舞台';
+  if(!document.body.classList.contains('pf-case-page'))document.documentElement.lang=language==='en'?'en':'zh-Hant';
 }
 export function mountLanguageControls(host){
   if(!host||host.querySelector(':scope > .site-language'))return;

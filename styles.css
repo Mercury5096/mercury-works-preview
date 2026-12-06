@@ -291,3 +291,62 @@ html.reduce-motion *,html.reduce-motion *::before,html.reduce-motion *::after{an
  .ww-card-copy{font-size:11px;line-height:1.65;margin-top:6px}
  .ww-card-close{right:0;top:0;width:28px;height:28px;font-size:20px}
 }
+
+/* M4 Continuous Natural Scroll: explicitly disable scroll snapping across root and sections. */
+html,body{scroll-snap-type:none!important}
+main>*,.hero,.scene-detail,.manifesto,#works,.site-footer{scroll-snap-align:none!important;scroll-snap-stop:normal!important}
+
+/* M4 Editorial Professional Contact Footer */
+.site-footer{max-width:1392px;margin:16px auto 0;padding:0 4% 56px;color:var(--ink)}
+.sf-inner{border-top:1px solid var(--line);padding-top:64px}
+.sf-hero{max-width:780px;margin-bottom:44px}
+.sf-kicker{margin:0 0 14px;font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--orange)}
+.sf-title{margin:0 0 14px;font-family:var(--serif);font-weight:400;font-size:clamp(38px,4.4vw,64px);line-height:1.06;letter-spacing:-1px;color:var(--ink)}
+.sf-title em{font-weight:400;color:var(--orange)}
+.sf-subtitle{margin:0;font-family:var(--serif);font-size:clamp(19px,1.8vw,24px);line-height:1.45;color:#3d3a34}
+.sf-subtitle-zh{margin:8px 0 0;font-size:14px;line-height:1.7;color:var(--muted);letter-spacing:.04em}
+
+.sf-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;padding:32px 0 38px;border-top:1px solid #e2ddd2;border-bottom:1px solid #e2ddd2}
+.sf-block{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.sf-label{font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#7a7569;margin-bottom:12px}
+.sf-link{display:inline-flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:50px;padding:12px 16px;border-radius:12px;border:1px solid #d9d3c6;background:#faf8f3;font-size:15px;font-weight:500;line-height:1.4;color:var(--ink);transition:border-color .18s,background .18s,color .18s,transform .18s}
+.sf-link:hover,.sf-link:focus-visible{border-color:var(--orange);background:#fffdfa;color:var(--orange);transform:translateY(-1px)}
+.sf-link--compact{min-height:44px;padding:9px 14px;font-size:14px}
+.sf-stack-links{display:flex;flex-direction:column;gap:8px;width:100%}
+.sf-arrow{flex-shrink:0;font-size:14px;color:var(--orange)}
+.sf-note{margin-top:9px;font-size:12.5px;line-height:1.55;color:var(--muted)}
+
+.sf-email-mobile{display:none}
+.sf-email-desktop{overflow-wrap:anywhere}
+
+.sf-colophon{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px 32px;padding-top:24px}
+.sf-disclosure{margin:0;max-width:780px;font-size:12px;line-height:1.75;color:var(--muted)}
+.sf-signoff{display:flex;align-items:baseline;gap:18px;flex-shrink:0}
+.sf-brand{font-family:var(--serif);font-size:21px;font-weight:600;letter-spacing:-.5px;display:inline-flex;align-items:baseline;gap:4px}
+.sf-brand i{font-weight:400}
+.sf-brand .brand-star{font-size:21px;margin-right:4px}
+.sf-signature{font-family:var(--serif);font-size:16px;font-style:italic;color:var(--muted)}
+
+.sf-i18n-en{display:none}
+html:lang(en) .sf-i18n-zh{display:none!important}
+html:lang(en) .sf-i18n-en{display:inline!important}
+html:lang(en) p.sf-i18n-en,html:lang(en) span.pf-presentation-en{display:inline!important}
+
+@media(max-width:960px){
+  .sf-grid{grid-template-columns:1fr;gap:20px;padding:26px 0 30px}
+}
+@media(max-width:700px){
+  .site-footer{padding:0 6% 44px}
+  .sf-inner{padding-top:44px}
+  .sf-hero{margin-bottom:30px}
+  .sf-subtitle{font-size:18px}
+  .sf-subtitle-zh{font-size:13px}
+  .sf-email-desktop{display:none}
+  .sf-email-mobile{display:inline;font-weight:500}
+  .sf-email-link{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+  .sf-email-link .sf-arrow{color:#e8b89b}
+  .sf-email-link:hover,.sf-email-link:focus-visible{background:var(--orange);border-color:var(--orange);color:var(--paper)}
+  .sf-email-link:hover .sf-arrow,.sf-email-link:focus-visible .sf-arrow{color:var(--paper)}
+  .sf-colophon{flex-direction:column;align-items:flex-start;gap:14px}
+  .sf-signoff{width:100%;justify-content:space-between}
+}

@@ -98,16 +98,6 @@ export async function initHome(){
         <p data-cw-lead>${e(t.lead)}</p>
       </div>
       <div class="cw-stage">
-        <div class="cw-works-panel" id="cw-works-panel">
-          <div class="cw-toolbar">
-            <div class="cw-toolbar-meta">
-              <span class="cw-panel-kicker" data-cw-works-kicker>${e(t.worksKicker)}</span>
-              <span class="cw-status-text" role="status" aria-live="polite" data-cw-status></span>
-            </div>
-            <button type="button" class="cw-reset-btn" data-cw-reset></button>
-          </div>
-          <div class="cw-list" data-cw-list></div>
-        </div>
         <div class="cw-astrolabe-panel">
           <div class="cw-astro-head">
             <span class="cw-panel-kicker" data-cw-astro-kicker>${e(t.astroKicker)}</span>
@@ -145,6 +135,16 @@ export async function initHome(){
             <div class="cw-center-overlay"><div class="cw-center-dial" data-cw-dial></div></div>
           </div>
           <p class="cw-astro-hint" data-cw-hint>${e(t.astroHint)}</p>
+        </div>
+        <div class="cw-works-panel" id="cw-works-panel">
+          <div class="cw-toolbar">
+            <div class="cw-toolbar-meta">
+              <span class="cw-panel-kicker" data-cw-works-kicker>${e(t.worksKicker)}</span>
+              <span class="cw-status-text" role="status" aria-live="polite" data-cw-status></span>
+            </div>
+            <button type="button" class="cw-reset-btn" data-cw-reset></button>
+          </div>
+          <div class="cw-list" data-cw-list></div>
         </div>
       </div>
     `;
@@ -234,7 +234,12 @@ export async function initHome(){
     history.replaceState({kind:'home',selectedUnits:[],activeCaseId:caseId},'',homeURL());
     syncUI({resetListScroll:false});
     if(wasFiltered){
-      mount.querySelector(`[data-cw-card="${CSS.escape(caseId)}"]`)?.scrollIntoView({block:'nearest'});
+      const listEl=mount.querySelector('[data-cw-list]');
+      const cardEl=listEl?.querySelector(`[data-cw-card="${CSS.escape(caseId)}"]`);
+      if(listEl&&cardEl&&window.innerWidth>=1024){
+        const top=cardEl.offsetTop-listEl.offsetTop-8;
+        listEl.scrollTo({top:Math.max(0,top),behavior:'instant'});
+      }
     }
   }
 

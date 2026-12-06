@@ -1,8 +1,8 @@
-/* M4 Module B: Connected Works Editorial Constellation */
-.cw-stage{display:grid;grid-template-columns:minmax(360px,5fr) minmax(0,7fr);gap:28px;align-items:start}
+/* M4 Module B: Connected Works Editorial Constellation — Single-Viewport Left Astrolabe / Right Works */
+.cw-stage{display:grid;grid-template-columns:minmax(0,6.6fr) minmax(360px,5.4fr);gap:28px;align-items:stretch}
 
-/* Left Column: Representative Works Panel */
-.cw-works-panel{background:#faf8f3;border:1px solid #dfdace;border-radius:18px;padding:18px 20px;box-shadow:0 12px 36px -18px rgba(26,26,26,.08);display:flex;flex-direction:column;min-width:0}
+/* Right Column (Desktop) / Bottom Panel (Mobile): Real-time Representative Works Panel */
+.cw-works-panel{background:#faf8f3;border:1px solid #dfdace;border-radius:18px;padding:18px 20px;box-shadow:0 12px 36px -18px rgba(26,26,26,.08);display:flex;flex-direction:column;min-width:0;max-height:min(620px,calc(100vh - 132px))}
 .cw-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 12px;padding-bottom:14px;margin-bottom:12px;border-bottom:1px solid #e2ddd2}
 .cw-toolbar-meta{min-width:0;flex:1 1 180px}
 .cw-panel-kicker{display:block;font:600 10.5px/1.3 Georgia,serif;letter-spacing:.16em;text-transform:uppercase;color:#7a7569;margin-bottom:4px}
@@ -13,7 +13,7 @@
 .cw-reset-btn[data-is-all="true"]{border-color:#cfc9bc !important;background:#efece4;color:#6e6a5f}
 .cw-reset-btn[data-is-all="true"]:hover{border-color:#1a1a1a !important;background:#1a1a1a;color:#f6f4ef}
 
-.cw-list{display:flex;flex-direction:column;gap:8px;max-height:530px;overflow-y:auto;padding-right:4px;scrollbar-width:thin}
+.cw-list{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:8px;overflow-y:auto;overscroll-behavior-y:auto;padding-right:4px;scrollbar-width:thin}
 .cw-card{border:1px solid #e2ddd2;border-radius:13px;background:#f6f4ef;padding:12px 14px;transition:border-color .18s,background .18s,box-shadow .18s;cursor:pointer;min-width:0}
 .cw-card:hover{border-color:#b8aa98;background:#fcfbf8}
 .cw-card[data-active="true"]{border-color:#c85a32;background:#fffdfa;box-shadow:0 6px 20px -10px rgba(200,90,50,.28)}
@@ -36,8 +36,8 @@
 .cw-chip-primary{background:#c85a3217;border-color:#c85a3259;color:#9e3f1d;font-weight:500}
 .cw-chip-secondary{background:#4a7c8217;border-color:#4a7c8255;color:#2f5c62}
 
-/* Right Column: Astrolabe / Constellation Canvas */
-.cw-astrolabe-panel{position:sticky;top:92px;background:radial-gradient(circle at 50% 50%,#faf8f3 0%,#f2efe7 100%);border:1px solid #dfdace;border-radius:18px;padding:18px 20px 16px;box-shadow:0 12px 36px -18px rgba(26,26,26,.07);min-width:0}
+/* Left Column (Desktop) / Top Panel (Mobile): Astrolabe / Constellation Canvas */
+.cw-astrolabe-panel{position:relative;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(circle at 50% 50%,#faf8f3 0%,#f2efe7 100%);border:1px solid #dfdace;border-radius:18px;padding:18px 20px 16px;box-shadow:0 12px 36px -18px rgba(26,26,26,.07);min-width:0}
 .cw-astro-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin-bottom:8px}
 .cw-astro-legend{display:inline-flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:11px;color:#68645a}
 .cw-legend-item{display:inline-flex;align-items:center;gap:5px}
@@ -78,12 +78,12 @@
 }
 html.reduce-motion .cw-orbit-spin{animation:none}
 
-/* Mobile & Tablet Reordered Flow: 1. Astrolabe -> 2. Filter Bar & Reset -> 3. Natural Works List */
+/* Mobile & Tablet Stack: 1. Astrolabe -> 2. Filter Bar & Reset -> 3. Natural Works List */
 @media (max-width: 1023px){
-  .cw-stage{grid-template-columns:1fr;gap:16px}
-  .cw-astrolabe-panel{position:static;order:1;padding:14px 12px 12px}
-  .cw-works-panel{order:2;padding:15px 14px}
-  .cw-list{max-height:none;overflow:visible;padding-right:0}
+  .cw-stage{grid-template-columns:1fr;gap:14px}
+  .cw-astrolabe-panel{padding:14px 12px 12px}
+  .cw-works-panel{max-height:none;padding:15px 14px}
+  .cw-list{flex:none;max-height:none;overflow:visible;padding-right:0}
   .cw-svg-wrap{max-width:460px}
 }
 @media (max-width: 560px){

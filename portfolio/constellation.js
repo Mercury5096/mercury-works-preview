@@ -19,7 +19,7 @@ export const cwCopy={
     legendPrimary:'主導核心',
     legendSecondary:'關聯支援',
     legendIdle:'點擊節點篩選',
-    showAll:n=>`顯示全部（${n}）`,
+    showAll:n=>`重置／顯示全部（${n}）`,
     statusAll:n=>`全部有效案例 · 共 <strong>${n}</strong> 案`,
     statusFilter:(labels,count)=>`能力篩選（OR）：${labels} · 符合 <strong>${count}</strong> 案`,
     statusCase:(id,title,count)=>`聚焦作品：<strong>${e(id)}</strong> ${e(title)}（連結 ${count} 項能力）`,
@@ -31,7 +31,7 @@ export const cwCopy={
     dialIdleSub:n=>`6 大能力 · ${n} 件案例`,
     dialFilterTop:'CAPABILITY UNION',
     dialFilterCount:n=>`符合 ${n} 件跨界案例`,
-    astroHint:'點擊能力節點進行聯集（OR）複選；點擊作品卡片同步檢視能力組合。',
+    astroHint:'點選能力節點進行聯集（OR）複選；點選作品項目同步點亮能力節點。',
     empty:'目前沒有符合條件的作品。'
   },
   en:{
@@ -43,7 +43,7 @@ export const cwCopy={
     legendPrimary:'Primary',
     legendSecondary:'Supporting',
     legendIdle:'Click Node to Filter',
-    showAll:n=>`Show All (${n})`,
+    showAll:n=>`Reset / Show All (${n})`,
     statusAll:n=>`All Active Cases · <strong>${n}</strong> Works`,
     statusFilter:(labels,count)=>`Union Filter (OR): ${labels} · <strong>${count}</strong> Matching`,
     statusCase:(id,title,count)=>`Focused Work: <strong>${e(id)}</strong> ${e(title)} (${count} Capabilities)`,
@@ -55,7 +55,7 @@ export const cwCopy={
     dialIdleSub:n=>`6 Disciplines · ${n} Works`,
     dialFilterTop:'CAPABILITY UNION',
     dialFilterCount:n=>`${n} Matching Works`,
-    astroHint:'Click capability nodes for OR multi-select; click any work card to inspect its capability constellation.',
+    astroHint:'Select capability nodes for OR multi-select; click any work card to light its capabilities.',
     empty:'No matching works found.'
   }
 };
