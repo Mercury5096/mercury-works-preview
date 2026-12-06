@@ -52,7 +52,7 @@ html.pf-modal-open{overflow:hidden;scrollbar-gutter:stable}html.pf-modal-open #h
 
 /* M4: full character silhouette, with dedicated space outside the text column. */
 .pf-case-header:has(.pf-unit-sticker){display:flow-root;position:relative}.pf-unit-sticker{float:right;width:clamp(150px,23%,240px);height:auto;object-fit:contain;margin:0 0 24px 32px;pointer-events:none}.pf-case-header:has(.pf-unit-sticker) .pf-meta{clear:both}
-@media(min-width:860px){.pf-case[data-case-id="MW-001"] .pf-unit-sticker{position:relative;z-index:35;width:clamp(240px,32%,340px);margin:-56px 96px 12px 24px}.pf-case[data-case-id="MW-001"] .pf-case-languages{position:relative;z-index:40}}
-@media(max-width:600px){.pf-unit-sticker{float:none;display:block;width:150px;max-width:60%;height:auto;margin:0 auto 24px}.pf-case[data-case-id="MW-001"] .pf-unit-sticker{width:210px;max-width:65%}.pf-case-header:has(.pf-unit-sticker) .pf-case-title{overflow-wrap:anywhere}}
+@media(min-width:860px){.pf-case .pf-unit-sticker{position:relative;z-index:35;width:clamp(240px,32%,340px);margin:-56px 96px -6px 24px}.pf-case .pf-case-languages{position:relative;z-index:40}}
+@media(max-width:600px){.pf-unit-sticker{float:none;display:block;width:210px;max-width:65%;height:auto;margin:0 auto -4px}.pf-case-header:has(.pf-unit-sticker) .pf-case-title{overflow-wrap:anywhere}}
 
 .pf-case-languages{display:flex;justify-content:flex-end;gap:8px;margin-bottom:20px}.pf-case-languages button{min-height:44px;padding:8px 14px;background:transparent;border:1px solid var(--pf-line);color:#1a1a1a}.pf-case-languages button[aria-pressed=true]{border-color:#c85a32;color:#c85a32}
