@@ -58,8 +58,8 @@ html.pf-modal-open{overflow:hidden;scrollbar-gutter:stable}html.pf-modal-open #h
   .pf-case-header:has(.pf-unit-sticker) .pf-kicker{grid-column:1;grid-row:2;align-self:start}
   .pf-case-header:has(.pf-unit-sticker) .pf-case-title{grid-column:1;grid-row:3;align-self:start}
   .pf-case-header:has(.pf-unit-sticker) .pf-summary{grid-column:1;grid-row:4;align-self:start}
-  .pf-case-header:has(.pf-unit-sticker) .pf-unit-sticker{float:none;grid-column:2;grid-row:2 / 5;align-self:end;justify-self:end;position:relative;z-index:35;width:clamp(210px,26%,295px);height:auto;margin:-54px 80px -5px 0}
-  .pf-drawer-panel .pf-case-header:has(.pf-unit-sticker) .pf-unit-sticker{width:clamp(205px,25%,270px);margin:-50px 72px -5px 0}
+  .pf-case-header:has(.pf-unit-sticker) .pf-unit-sticker{float:none;grid-column:2;grid-row:2 / 5;align-self:end;justify-self:end;position:relative;z-index:35;width:min(290px,26vw);height:auto;margin:-54px 80px -5px 0}
+  .pf-drawer-panel .pf-case-header:has(.pf-unit-sticker) .pf-unit-sticker{width:min(255px,23vw);margin:-50px 72px -5px 0}
   .pf-case-header:has(.pf-unit-sticker) .pf-meta{grid-column:1 / -1;grid-row:5}
 }
 @media(max-width:600px){
