@@ -14,15 +14,18 @@ export class CasePageShell{
     if(!hydrate||!this.root.querySelector(`[data-case-id="${CSS.escape(id||'')}"]`))this.root.innerHTML='<p class="pf-loading" role="status">正在載入案例…</p>';
     try{
       if(!/^MW-\d{3}$/.test(id||''))throw Error('missing');
-      const url=`${this.base}data/cases/${id}.zh.json`;
+      const locale=id==='MW-001'&&new URL(location.href).searchParams.get('lang')==='en'?'en':'zh';
+      const url=`${this.base}data/cases/${id}.${locale}.json`;
       let c=cache.get(url);if(!c){const response=await fetch(url,{signal:this.abort.signal});if(!response.ok)throw Error('missing');c=await response.json();if(seq!==this.sequence)return;cache.set(url,c);if(cache.size>6)cache.delete(cache.keys().next().value);}
-      if(seq!==this.sequence)return;this.current=c;this.root.innerHTML=renderCaseContent(c,{lens,base:this.base});this.cleanup=bindMedia(this.root,c);this.cleanupSignature=bindGemFingerprint(this.root,c);this.experiments=bindCaseExperiments(this.root,c);
+      if(seq!==this.sequence)return;this.current=c;this.root.innerHTML=renderCaseContent(c,{lens,base:this.base,locale:c.locale||'zh'});this.cleanup=bindMedia(this.root,c);this.cleanupSignature=bindGemFingerprint(this.root,c);this.experiments=bindCaseExperiments(this.root,c);
       this.scroller().scrollTop=this.positions.get(`${id}:${lens}`)||0;
       document.title=`${c.title} · Mercury Works`;
+      if(!this.root.closest('dialog'))document.documentElement.lang=c.locale==='en'?'en':'zh-Hant';
       this.root.querySelector('.pf-case-title')?.focus({preventScroll:true});
     }catch(error){if(seq!==this.sequence||error.name==='AbortError')return;this.root.innerHTML=`<div class="pf-load-error" role="alert"><h1 class="pf-case-title" tabindex="-1">案例暫時無法載入</h1><p>可能尚未開放，或目前連線失敗。</p><button type="button" data-retry>重新載入</button><a href="${e(this.base)}#works">返回作品</a></div>`;this.root.querySelector('[data-retry]').addEventListener('click',()=>this.open(id,lens));this.root.querySelector('h1').focus({preventScroll:true});}
   }
   handleClick(event){
+    const language=event.target.closest('[data-case-language]');if(language&&this.current?.availableLocales?.includes(language.dataset.caseLanguage)){const url=new URL(location.href);if(language.dataset.caseLanguage==='en')url.searchParams.set('lang','en');else url.searchParams.delete('lang');history.replaceState(history.state,'',url);this.open(this.current.id,this.lens);return;}
     const tab=event.target.closest('[data-lens]');if(tab){this.switchLens(tab.dataset.lens);return;}
     const facet=event.target.closest('[data-facet]');if(facet&&this.current){const id=facet.dataset.facet,u=units.find(u=>u.id===id),type=this.current.units[0]===id?'主歸屬':this.current.units.includes(id)?'次要關聯':'未標記';this.root.querySelectorAll('[data-facet]').forEach(b=>b.setAttribute('aria-pressed',String(b===facet)));this.root.querySelector('.pf-facet-description').textContent=`${u.zh} · ${type}${this.current.capabilityKeywords[id]?.length?' · '+this.current.capabilityKeywords[id].join('、'):''}`;}
     const link=event.target.closest('[data-case-link]');if(link&&this.onRelated&&!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey&&event.button===0){event.preventDefault();this.onRelated(link.dataset.caseLink);}
@@ -55,9 +58,9 @@ export class DrawerShell extends CasePageShell{
   }
   async open(id,lens='showcase'){
     if(!this.dialog.open){this.inert=[];for(const child of document.body.children)if(child!==this.dialog&&child.tagName!=='SCRIPT'){this.inert.push([child,child.inert]);child.inert=true;}document.documentElement.classList.add('pf-modal-open');document.dispatchEvent(new CustomEvent('mercury:reading',{detail:{open:true}}));this.dialog.showModal();}
-    this.dialog.querySelector('[data-full-page]').href=caseURL(id,lens,this.base);
+    this.dialog.querySelector('[data-full-page]').href=caseURL(id,lens,this.base)+(id==='MW-001'&&new URL(location.href).searchParams.get('lang')==='en'?(lens==='behind'?'&':'?')+'lang=en':'');
     await super.open(id,lens);
   }
-  switchLens(lens){super.switchLens(lens);if(this.current)this.dialog.querySelector('[data-full-page]').href=caseURL(this.current.id,lens,this.base);}
+  switchLens(lens){super.switchLens(lens);if(this.current)this.dialog.querySelector('[data-full-page]').href=caseURL(this.current.id,lens,this.base)+(this.current.locale==='en'?(lens==='behind'?'&':'?')+'lang=en':'');}
   hide(){this.dispose();if(!this.dialog.open)return;this.dialog.close();this.root.innerHTML='';this.inert?.forEach(([child,value])=>child.inert=value);document.documentElement.classList.remove('pf-modal-open');document.dispatchEvent(new CustomEvent('mercury:reading',{detail:{open:false}}));}
 }

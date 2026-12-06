@@ -11,7 +11,7 @@ export async function initHome(){
   motionPreference.addEventListener('change',syncHeadingMotion);document.addEventListener('visibilitychange',syncHeadingMotion);
   new MutationObserver(syncHeadingMotion).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
   const session=crypto.randomUUID();let cases=[],unit=parseRoute(location.href,base).unit,background=null;
-  const drawer=new DrawerShell({base,onClose:()=>{if(history.state?.session===session&&history.state?.kind==='drawer')history.back();else{drawer.hide();history.replaceState({kind:'home',unit},'',homeURL());}},onLens:lens=>{if(drawer.current)history.replaceState({...history.state,lens},'',caseURL(drawer.current.id,lens,base));},onRelated:id=>openCase(id,true)});
+  const drawer=new DrawerShell({base,onClose:()=>{if(history.state?.session===session&&history.state?.kind==='drawer')history.back();else{drawer.hide();history.replaceState({kind:'home',unit},'',homeURL());}},onLens:lens=>{if(drawer.current)history.replaceState({...history.state,lens},'',caseURL(drawer.current.id,lens,base)+(drawer.current.locale==='en'?(lens==='behind'?'&':'?')+'lang=en':''));},onRelated:id=>openCase(id,true)});
   function homeURL(){return `${base}${unit?'?unit='+unit.slice(1).padStart(2,'0'):''}#works`;}
   function capture(trigger){const card=[...mount.querySelectorAll('.pf-card')].find(n=>n.getBoundingClientRect().bottom>0);return {unit,url:location.href,y:scrollY,anchor:card?.id,offset:card?.getBoundingClientRect().top,focus:trigger?.id||document.activeElement?.id||'pf-works-heading',title:document.title};}
   function restore(snapshot){
