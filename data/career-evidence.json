@@ -1,0 +1,866 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-06T07:41:49.713Z",
+  "mode": "m4-preview",
+  "sourceProfile": "https://mercury5096.github.io/mercury-lab/ai-profile.json",
+  "siteUrl": "https://mercury5096.github.io/mercury-works-preview/",
+  "caseCount": 23,
+  "cases": [
+    {
+      "id": "MW-001",
+      "name": {
+        "zh": "食譜系列出版",
+        "en": ""
+      },
+      "year": "",
+      "category": "flagship",
+      "context": "",
+      "problem": "",
+      "role": "出版企劃、製作統籌與視覺設計",
+      "process": "",
+      "contribution": "",
+      "deliverables": "50+ 出版專案",
+      "result": "",
+      "capabilities": {
+        "all": [
+          "U1",
+          "U4",
+          "U3"
+        ],
+        "primary": [
+          "U1",
+          "U4"
+        ],
+        "secondary": [
+          "U3"
+        ]
+      },
+      "tools": [],
+      "team": "Mercury、編輯同事、外包廚師、外包攝影團隊及資方／印刷廠共同協作，各自權責分列。",
+      "evidence": [],
+      "status": "已完成",
+      "summary": "以系列化內容規劃與跨職能製作協作，完成累積 50+ 食譜出版專案。",
+      "url": "https://mercury5096.github.io/mercury-works-preview/works/MW-001/"
+    },
+    {
+      "id": "MW-002",
+      "name": {
+        "zh": "美味風采",
+        "en": ""
+      },
+      "year": "",
+      "category": "archive",
+      "context": "",
+      "problem": "",
+      "role": "Mercury 負責美術排版與餐廳採訪",
+      "process": "",
+      "contribution": "",
+      "deliverables": "24 期 期刊美術排版與餐廳採訪",
+      "result": "",
+      "capabilities": {
+        "all": [
+          "U1",
+          "U3"
+        ],
+        "primary": [
+          "U1"
+        ],
+        "secondary": [
+          "U3"
+        ]
+      },
+      "tools": [],
+      "team": "編輯及其他製作成員待核",
+      "evidence": [],
+      "status": "已完成；24 期",
+      "summary": "飲食生活雜誌出版專案，橫跨 24 期製作週期。Mercury 負責雜誌美術排版設計與實地餐廳採訪撰稿，兼顧閱讀美感與在地餐飲內容深度。",
+      "url": "https://mercury5096.github.io/mercury-works-preview/works/MW-002/"
+    },
+    {
+      "id": "MW-003",
+      "name": {
+        "zh": "原創世界觀與系列 IP",
+        "en": ""
+      },
+      "year": "",
+      "category": "featured",
+      "context": "",
+      "problem": "",
+      "role": "世界觀設定、角色塑造與長篇小說創作",
+      "process": "",
+      "contribution": "",
+      "deliverables": "《封神之狩》4 本／《獵影》3 本",
+      "result": "",
+      "capabilities": {
+        "all": [
+          "U2",
+          "U1"
+        ],
+        "primary": [
+          "U2"
+        ],
+        "secondary": [
+          "U1"
+        ]
+      },
+      "tools": [],
+      "team": "出版社：普天出版／凌雲文創有限公司；《封神之狩》繪師及人物設定繪師：九月紫；《獵影》繪師：雷思利。",
+      "evidence": [],
+      "status": "已出版作品",
+      "summary": "以《封神之狩》4 本與《獵影》3 本的出版作品，呈現系列世界觀、核心角色設定與長篇小說創作。",
+      "url": "https://mercury5096.github.io/mercury-works-preview/works/MW-003/"
+    },
+    {
+      "id": "MW-004",
+      "name": {
+        "zh": "商業及獨立小說出版",
+        "en": ""
+      },
+      "year": "",
+      "category": "archive",
+      "context": "",
+      "problem": "",
+      "role": "Mercury 負責作者創作、編輯與繪師對接及獨立出版執行",
+      "process": "",
+      "contribution": "",
+      "deliverables": "20+ 本 商業與獨立小說出版紀錄（不與 MW-003 重複累計）",
+      "result": "",
+      "capabilities": {
+        "all": [
+          "U1",
+          "U2",
+          "U4"
+        ],
+        "primary": [
+          "U1"
+        ],
+        "secondary": [
+          "U2",
+          "U4"
+        ]
+      },
+      "tools": [],
+      "team": "作者：Mercury（筆名：玖錚、水銀、墨甄）；合作出版社：普天出版、尖端出版、東販出版、平心出版、POPO 出版、大將出版等。個別繪師署名待核。",
+      "evidence": [],
+      "status": "已完成；小說 20+ 本（整體數量，不與其他案例重複累計）",
+      "summary": "累積出版超過 20 本商業及獨立小說作品。Mercury 除了擔任小說作者外，亦負責編輯溝通、封面繪師對接及獨立出版全流程統籌。",
+      "url": "https://mercury5096.github.io/mercury-works-preview/works/MW-004/"
+    },
+    {
+      "id": "MW-005",
+      "name": {
+        "zh": "海外出版與版權授權",
+        "en": ""
+      },
+      "year": "",
+      "category": "archive",
+      "context": "",
+      "problem": "",
+      "role": "著作授權與海外出版合作洽談",
+      "process": "",
+      "contribution": "",
+      "deliverables": "泰文版《餐桌上的愛情》／越南文版《封神之狩》",
+      "result": "",
+      "capabilities": {
+        "all": [
+          "U1",
+          "U2",
+          "U4"
+        ],
+        "primary": [
+          "U1"
+        ],
+        "secondary": [
+          "U2",
+          "U4"
+        ]
+      },
+      "tools": [],
+      "team": "海外出版社與出版協力方",
+      "evidence": [],
+      "status": "已有海外出版／授權紀錄",
+      "summary": "《餐桌上的愛情》泰文版已出版，《封神之狩》越南文版已授權出版；Mercury 負責著作授權與合作洽談。",
+      "url": "https://mercury5096.github.io/mercury-works-preview/works/MW-005/"
+    },
+    {
+      "id": "MW-006",
+      "name": {
+        "zh": "雨停之前：AI 輔助開發戀愛遊戲",
+        "en": ""
+      },
+      "year": "",
+      "category": "archive",
+      "context": "",
+      "problem": "",
+      "role": "遊戲概念、回合與好感度機制、功能需求、AI 任務分工、素材整合與驗收",
+      "process": "",
+      "contribution": "",
+      "deliverables": "三階段互動敘事、好感度與多結局網頁原型",
+      "result": "",
+      "capabilities": {
+        "all": [
+          "U5",
+          "U6",
+          "U2",
+          "U3"
+        ],
+        "primary": [
+          "U5",
+          "U6"
+        ],
+        "secondary": [
+          "U2",
+          "U3"
+        ]
+      },
+      "tools": [],
+      "team": "Mercury 主導；GPT 企劃協作、Codex 程式實作、Gemini 視覺生成。",
+      "evidence": [],
+      "status": "2025 年個人開發實驗｜已完成可玩測試原型，非商業成品",
+      "summary": "以戀愛視覺小說《雨停之前》驗證非程式背景創作者透過多模型 AI 分工開發遊戲的可行性。Mercury 主導機制規劃、需求與驗收，結合 GPT 企劃協作、Codex 程式實作及 Gemini 視覺生成，完成三階段互動敘事、好感度與多結局的可玩網頁原型。",
+      "url": "https://mercury5096.github.io/mercury-works-preview/works/MW-006/"
+    },
+    {
+      "id": "MW-007",
+      "name": {
+        "zh": "GSK 多品牌電商製作",
+        "en": ""
+      },
+      "year": "",
+      "category": "featured",
+      "context": "",
+      "problem": "",
+      "role": "負責多品牌、多尺寸及跨市場電商視覺適配製作，自主安排日常設計任務排程並準時交付。",
+      "process": "",
+      "contribution": "",
+      "deliverables": "多品牌 跨產品線視覺適配",
+      "result": "",
+      "capabilities": {
+        "all": [
+          "U3",
+          "U4"
+        ],
+        "primary": [
+          "U3"
+        ],
+        "secondary": [
+          "U4"
+        ]
+      },
+      "tools": [],
+      "team": "明確分工邊界——最終審核與校對由主管負責，Mercury 不負責電商平台上架操作。",
+      "evidence": [],
+      "status": "已完成工作專案",
+      "summary": "跨國消費保健企業 GSK 多品牌電商視覺製作專案。Mercury 負責多品牌、多尺寸及跨市場的電商視覺適配，自主排程設計任務並確保準時交付。",
+      "url": "https://mercury5096.github.io/mercury-works-preview/works/MW-007/"
+    },
+    {
+      "id": "MW-008",
+      "name": {
+        "zh": "AI 影片製作：衡燈問世與原創 IP 影音化",
+        "en": ""
+      },
+      "year": "",
+      "category": "archive",
+      "context": "",
+      "problem": "",
+      "role": "EP11 創意、AI 生成、TTS 協作與人工後製；合作片僅原創文字設定及成片意見",
+      "process": "",
+      "contribution": "",
+      "deliverables": "約40秒 EP11、自製 TTS 配音應用及原創 IP 合作預告片",
+      "result": "",
+      "capabilities": {
+        "all": [
+          "U3",
+          "U5",
+          "U2",
+          "U6",
+          "U4"
+        ],
+        "primary": [
+          "U3",
+          "U5",
+          "U2"
+        ],
+        "secondary": [
+          "U6",
+          "U4"
+        ]
+      },
+      "tools": [],
+      "team": "EP11：Mercury 人類主導，GPT／Flow／自製 TTS 協作，Filmora 14 人工後製。合作預告片：林詩芸影音製作；Mercury 提供原創 IP 文字設定及成片意見。",
+      "evidence": [],
+      "status": "2026 年｜EP11 一集成片與原創 IP 合作預告片",
+      "summary": "以原創角色與短劇企劃，透過 AI 協作完成《衡燈問世》EP11 的角色、視覺與影片，以自製 TTS 改善跨片段聲線一致性，並由 Mercury 人工剪輯與後製；另收錄林詩芸製作的原創小說 IP 合作預告片，分開呈現與署名。",
+      "url": "https://mercury5096.github.io/mercury-works-preview/works/MW-008/"
+    },
+    {
+      "id": "MW-009",
+      "name": {
+        "zh": "小生意",
+        "en": ""
+      },
+      "year": "",
+      "category": "featured",
+      "context": "",
+      "problem": "",
+      "role": "實際創意及整合主導、採訪、企劃書製作、專題網頁編寫",
+      "process": "",
+      "contribution": "",
+      "deliverables": "跨媒介專題、視覺作品、影片與專題網站",
+      "result": "",
+      "capabilities": {
+        "all": [
+          "U3",
+          "U4",
+          "U6"
+        ],
+        "primary": [
+          "U3"
+        ],
+        "secondary": [
+          "U4",
+          "U6"
+        ]
+      },
+      "tools": [],
+      "team": "三人團隊；正式組長及照片拍攝：陸鎮邦；採訪、企劃書：Mercury。",
+      "evidence": [
+        {
+          "label": "專題網頁",
+          "url": "https://mercury5096.github.io/small-business/"
+        },
+        {
+          "label": "專題影片 01 · YouTube",
+          "url": "https://youtu.be/D4RJV1sL-jo"
+        },
+        {
+          "label": "專題影片 02 · YouTube",
+          "url": "https://youtu.be/eUW6LCSoMn0"
+        }
+      ],
+      "status": "已完成；2022 海青班畢業專題第一名",
+      "summary": "以攤販與小生意為主題的三人跨媒介畢業專題，整合視覺作品、人物紀錄、影片與專題網頁，獲 2022 海青班畢業專題第一名。",
+      "url": "https://mercury5096.github.io/mercury-works-preview/works/MW-009/"
+    },
+    {
+      "id": "MW-010",
+      "name": {
+        "zh": "璀璨黑金",
+        "en": ""
+      },
+      "year": "",
+      "category": "featured",
+      "context": "",
+      "problem": "",
+      "role": "Mercury 擔任影片導演與全案策劃人，主導文史切角、採訪、訪綱規劃與撰寫、拍攝執行與成片剪輯方向。",
+      "process": "",
+      "contribution": "",
+      "deliverables": "紀錄影片、預告與兩款海報；A+ 文化資產創意獎入圍",
+      "result": "",
+      "capabilities": {
+        "all": [
+          "U3",
+          "U4"
+        ],
+        "primary": [
+          "U3"
+        ],
+        "secondary": [
+          "U4"
+        ]
+      },
+      "tools": [],
+      "team": "六人團隊協作完成拍攝製作；團隊成員：Mercury、郭文靜、蔡明軒、梅先昂、邱靖傑、許燕翎。部分礦工老照片由朱健炫藝術家授權提供。",
+      "evidence": [],
+      "status": "影片已完成；A+ 文化資產創意獎入圍",
+      "summary": "文化資產主題影像競賽作品，入圍 A+ 文化資產創意獎。Mercury 擔任六人團隊之導演與策劃人，整合地方文史敘事、現場拍攝與藝術家授權之歷史影像素材。",
+      "url": "https://mercury5096.github.io/mercury-works-preview/works/MW-010/"
+    },
+    {
+      "id": "MW-011",
+      "name": {
+        "zh": "健美先生的秘密",
+        "en": ""
+      },
+      "year": "",
+      "category": "archive",
+      "context": "",
+      "problem": "",
+      "role": "企劃內容、劇情腳本、分鏡、角色設計與部分動畫製作",
+      "process": "",
+      "contribution": "",
+      "deliverables": "品牌廣告動畫、兩張海報與製作原稿",
+      "result": "",
+      "capabilities": {
+        "all": [
+          "U3",
+          "U4"
+        ],
+        "primary": [
+          "U3"
+        ],
+        "secondary": [
+          "U4"
+        ]
+      },
+      "tools": [],
+      "team": "Mercury：企劃內容、劇情腳本、分鏡、角色設計、部分動畫製作；蔡明軒：海報與場景繪製；郭雯靜：部分角色設計、動畫繪製；梅先昂：部分動畫製作、後製；邱靖捷：聲音效果後製。",
+      "evidence": [],
+      "status": "作品已完成",
+      "summary": "《健美先生的秘密》是一部品牌廣告動畫競賽作品。Mercury 負責企劃內容、劇情腳本、分鏡、角色設計與部分動畫製作，與團隊共同完成短片。",
+      "url": "https://mercury5096.github.io/mercury-works-preview/works/MW-011/"
+    },
+    {
+      "id": "MW-012",
+      "name": {
+        "zh": "骷髏長肉記",
+        "en": ""
+      },
+      "year": "",
+      "category": "archive",
+      "context": "",
+      "problem": "",
+      "role": "共同企劃、Freepik 美術素材改編、角色狀態與玩法設計",
+      "process": "",
+      "contribution": "",
+      "deliverables": "Windows 可玩原型、一頁企劃與玩法／介面設計",
+      "result": "",
+      "capabilities": {
+        "all": [
+          "U3",
+          "U6"
+        ],
+        "primary": [
+          "U3"
+        ],
+        "secondary": [
+          "U6"
+        ]
+      },
+      "tools": [],
+      "team": "Mercury 負責共同企劃、美術素材改編、角色狀態與玩法設計；柯秀婷負責素材搜尋、音效製作；陳靜敏負責 Unity 開發遊戲與編程。",
+      "evidence": [],
+      "status": "已完成可玩原型；Windows 64 位元版本",
+      "summary": "《骷髏長肉記》是一款已完成可玩原型的 2D 橫向闖關遊戲，以進食長肉與控制角色狀態為核心。Mercury 參與共同企劃、玩法與角色狀態設計，並改編美術素材；Unity 開發遊戲與編程由陳靜敏負責。",
+      "url": "https://mercury5096.github.io/mercury-works-preview/works/MW-012/"
+    },
+    {
+      "id": "MW-013",
+      "name": {
+        "zh": "吀噗冒險記",
+        "en": ""
+      },
+      "year": "",
+      "category": "archive",
+      "context": "",
+      "problem": "",
+      "role": "主要策劃、專案統籌與互動邏輯草圖",
+      "process": "",
+      "contribution": "",
+      "deliverables": "45 頁遊戲設計企劃書",
+      "result": "",
+      "capabilities": {
+        "all": [
+          "U4",
+          "U6"
+        ],
+        "primary": [
+          "U4"
+        ],
+        "secondary": [
+          "U6"
+        ]
+      },
+      "tools": [],
+      "team": "Mercury 負責策劃統籌與互動草圖；美術線稿由郭雯靜、上色由蔡明軒負責，其他團隊分工依原企劃書記錄。",
+      "evidence": [],
+      "status": "企劃書已完成；遊戲處於企劃階段",
+      "summary": "《吀噗冒險記》是一份 45 頁的遊戲設計企劃，以噗噗島為背景，規劃結合生活常識與物件互動的解謎玩法。Mercury 負責主要策劃、專案統籌及互動邏輯草圖，與組員協作完成提案。",
+      "url": "https://mercury5096.github.io/mercury-works-preview/works/MW-013/"
+    },
+    {
+      "id": "MW-014",
+      "name": {
+        "zh": "逛喫遊馬",
+        "en": ""
+      },
+      "year": "",
+      "category": "featured",
+      "context": "",
+      "problem": "",
+      "role": "組長與主要策劃；時程及風格、文字與 2D 素材、攝影影片、互動調整驗收",
+      "process": "",
+      "contribution": "",
+      "deliverables": "互動網站、13 州地圖、40+ 美食圖卡、品牌視覺與影像內容",
+      "result": "",
+      "capabilities": {
+        "all": [
+          "U3",
+          "U4",
+          "U6"
+        ],
+        "primary": [
+          "U3"
+        ],
+        "secondary": [
+          "U4",
+          "U6"
+        ]
+      },
+      "tools": [],
+      "team": "Mercury：企劃、內容與 2D／影像；梅先昂：網站撰寫與上架；林詩芸：3D／Spline。美術由 Mercury 與林詩芸共同設計。",
+      "evidence": [
+        {
+          "label": "逛喫遊馬完整網站",
+          "url": "https://tabeuma.netlify.app/"
+        }
+      ],
+      "status": "已完成；2025 臺灣數創大賞・數位+組佳作",
+      "summary": "以馬來西亞飲食文化為主題的互動網站，整合 13 州地圖、40+ 張美食圖卡與影像內容，獲「2025 臺灣數創大賞・數位+組佳作」。Mercury 擔任組長與主要策劃，負責時程、風格把關、文字、2D 視覺及攝影影片內容。",
+      "url": "https://mercury5096.github.io/mercury-works-preview/works/MW-014/"
+    },
+    {
+      "id": "MW-015",
+      "name": {
+        "zh": "德利泰行銷方案",
+        "en": ""
+      },
+      "year": "",
+      "category": "featured",
+      "context": "",
+      "problem": "",
+      "role": "品牌研究與策略、命名文案、市集體驗、成本估算、AI 視覺、企劃與簡報",
+      "process": "",
+      "contribution": "",
+      "deliverables": "34 頁行銷企劃、兩套策略與吉祥物／市集視覺概念",
+      "result": "",
+      "capabilities": {
+        "all": [
+          "U4",
+          "U5",
+          "U3"
+        ],
+        "primary": [
+          "U4"
+        ],
+        "secondary": [
+          "U5",
+          "U3"
+        ]
+      },
+      "tools": [],
+      "team": "Mercury 負責提案策劃與整合；AI 輔助構想、吉祥物視覺概念與內容整理。教師邀請協助，品牌方為提案對象。",
+      "evidence": [],
+      "status": "提案已提交品牌方；未實際商業執行",
+      "summary": "受教師邀請協助的品牌行銷提案，於 3 天內完成 34 頁企劃，提出兩套策略方向。Mercury 負責品牌與客群研究、年輕化定位、商品命名與文案、市集體驗、採購估算，以及吉祥物與 AI 視覺概念整合。",
+      "url": "https://mercury5096.github.io/mercury-works-preview/works/MW-015/"
+    },
+    {
+      "id": "MW-016",
+      "name": {
+        "zh": "安永滴雞精 AI 整合行銷方案",
+        "en": ""
+      },
+      "year": "",
+      "category": "flagship",
+      "context": "",
+      "problem": "",
+      "role": "品牌與客群研究、廣告創意及分鏡、AI 影片生成、進度統籌與審核交付",
+      "process": "",
+      "contribution": "",
+      "deliverables": "整合行銷提案、AI 影音與廣告歌、十題測驗及情境插畫",
+      "result": "",
+      "capabilities": {
+        "all": [
+          "U4",
+          "U5",
+          "U3"
+        ],
+        "primary": [
+          "U4"
+        ],
+        "secondary": [
+          "U5",
+          "U3"
+        ]
+      },
+      "tools": [],
+      "team": "Mercury：企劃策略、分鏡、AI 影片及統籌；蔡明軒：Suno 廣告歌及 Jingle；郭雯靜：簡報與心理測驗網站排版。三人分工繪製情境插畫。",
+      "evidence": [
+        {
+          "label": "壓力地圖互動測驗",
+          "url": "https://ooopenlab.cc/quiz/svhUTEIVqgCZDUhp4LEH"
+        }
+      ],
+      "status": "完成參賽交付；AI 應用競賽佳作",
+      "summary": "三人團隊「三人成虎」以日常疲勞與家庭情感為切入點，整合 AI 影音、廣告歌與壓力地圖互動測驗完成行銷競賽方案，獲佳作。Mercury 負責品牌與客群研究、廣告創意、分鏡、AI 影片生成及進度統籌。",
+      "url": "https://mercury5096.github.io/mercury-works-preview/works/MW-016/"
+    },
+    {
+      "id": "MW-017",
+      "name": {
+        "zh": "菁桐慢遊",
+        "en": ""
+      },
+      "year": "",
+      "category": "archive",
+      "context": "",
+      "problem": "",
+      "role": "主題策劃、勘景研究、腳本旁白與錄音、剪輯及影音後製、參展交付",
+      "process": "",
+      "contribution": "",
+      "deliverables": "紀實短片、作品海報與影展入圍紀錄",
+      "result": "",
+      "capabilities": {
+        "all": [
+          "U3"
+        ],
+        "primary": [
+          "U3"
+        ],
+        "secondary": []
+      },
+      "tools": [],
+      "team": "Mercury：主創、腳本旁白與後製；蔡明軒：協助拍攝、拍照及海報攝影。",
+      "evidence": [],
+      "status": "完成並入圍展映｜2023 年廈門大學第九屆畢業影展",
+      "summary": "延續《璀璨黑金》的田野拍攝經驗，以旁白與影像記錄菁桐平日的寧靜風景。Mercury 負責主題策劃、腳本旁白與全片後製，蔡明軒協助拍攝及海報攝影；作品入圍 2023 年廈門大學第九屆畢業影展。",
+      "url": "https://mercury5096.github.io/mercury-works-preview/works/MW-017/"
+    },
+    {
+      "id": "MW-018",
+      "name": {
+        "zh": "歷屆時報金犢獎",
+        "en": ""
+      },
+      "year": "",
+      "category": "featured",
+      "context": "",
+      "problem": "",
+      "role": "品牌命題與創意方向、組隊與分工、部分平面及剪輯製作、品質與截稿把關",
+      "process": "",
+      "contribution": "",
+      "deliverables": "七組平面系列、四支影音版本及十張獎項證書",
+      "result": "",
+      "capabilities": {
+        "all": [
+          "U4",
+          "U3"
+        ],
+        "primary": [
+          "U4"
+        ],
+        "secondary": [
+          "U3"
+        ]
+      },
+      "tools": [],
+      "team": "所有作品均為團隊合作；Mercury 主導創意與協作交付並參與部分製作。各組共同作者見對應原始證書。",
+      "evidence": [],
+      "status": "完成三屆參賽｜永慶房屋平面第三名及多項入圍",
+      "summary": "2022 至 2024 年間，Mercury 自行組建 3–5 人跨校／跨系團隊，參與多品牌平面與影音廣告競賽。從品牌命題、創意討論到製作分工、品質與截稿把關，累積永慶房屋平面第三名及多項入圍。",
+      "url": "https://mercury5096.github.io/mercury-works-preview/works/MW-018/"
+    },
+    {
+      "id": "MW-020",
+      "name": {
+        "zh": "AI 互動漫畫《紅包》及碩士研究",
+        "en": ""
+      },
+      "year": "",
+      "category": "flagship",
+      "context": "",
+      "problem": "",
+      "role": "故事、角色與分鏡、AI 生成篩選修正、排版、互動設計與驗收、研究分析",
+      "process": "",
+      "contribution": "",
+      "deliverables": "20 頁全頁互動漫畫、P10 劇情分支、上線原型與研究成果",
+      "result": "",
+      "capabilities": {
+        "all": [
+          "U5",
+          "U2",
+          "U6",
+          "U3"
+        ],
+        "primary": [
+          "U5"
+        ],
+        "secondary": [
+          "U2",
+          "U6",
+          "U3"
+        ]
+      },
+      "tools": [],
+      "team": "Mercury 主導創作、互動設計與研究；AI 輔助圖像、文字整理及程式實作。其他研究署名依論文。",
+      "evidence": [
+        {
+          "label": "正式互動漫畫",
+          "url": "https://mercury5096.github.io/interactive-comic-hongbao/index.html"
+        }
+      ],
+      "status": "漫畫及網頁原型完成；研討會已發表收錄；碩士待最後口試",
+      "summary": "透過原創民俗懸疑互動漫畫《紅包》，建立非程式背景創作者的 AI 協作實作方法論。全 20 頁均配置操作與體驗互動，並於第 10 頁設計劇情分支；階段性成果已於國際學術研討會發表收錄。",
+      "url": "https://mercury5096.github.io/mercury-works-preview/works/MW-020/"
+    },
+    {
+      "id": "MW-021",
+      "name": {
+        "zh": "GOOD SIGNAL 好訊號",
+        "en": ""
+      },
+      "year": "",
+      "category": "flagship",
+      "context": "",
+      "problem": "",
+      "role": "產品定位、編輯制度、內容策略、AI 任務規格、UX 需求、版本決策、人工驗收與資源評估",
+      "process": "",
+      "contribution": "",
+      "deliverables": "V1 Alpha 閱讀原型、四大內容主題與 AI 協作編輯流程",
+      "result": "",
+      "capabilities": {
+        "all": [
+          "U6",
+          "U4",
+          "U5",
+          "U1"
+        ],
+        "primary": [
+          "U6"
+        ],
+        "secondary": [
+          "U4",
+          "U5",
+          "U1"
+        ]
+      },
+      "tools": [],
+      "team": "Mercury：唯一人類決策者與最終驗收；燈玄（ChatGPT）、衡鏡（Gemini）：依規格分段協作。",
+      "evidence": [
+        {
+          "label": "V1 Alpha",
+          "url": "https://good-signal-alpha.mercury5096.chatgpt.site/"
+        }
+      ],
+      "status": "V1 Alpha 可試用；V2 獨立部署探索已暫停，未正式商業營運",
+      "summary": "從正向中文資訊平台理念出發，建立結合編輯制度、內容分流與多模型 AI 協作的數位產品流程。V1 完成完整閱讀與分類體驗；V2 探索獨立部署與自動化管線，並依據資源邊界做出務實取捨。",
+      "url": "https://mercury5096.github.io/mercury-works-preview/works/MW-021/"
+    },
+    {
+      "id": "MW-022",
+      "name": {
+        "zh": "AI 協作小說創作工具",
+        "en": ""
+      },
+      "year": "",
+      "category": "featured",
+      "context": "",
+      "problem": "",
+      "role": "作者需求、產品流程、版本取捨、實際小說創作與功能驗收",
+      "process": "",
+      "contribution": "",
+      "deliverables": "本機 V2 工具、候選與正文分離流程、公開互動展示",
+      "result": "",
+      "capabilities": {
+        "all": [
+          "U6",
+          "U2",
+          "U1",
+          "U5"
+        ],
+        "primary": [
+          "U6"
+        ],
+        "secondary": [
+          "U2",
+          "U1",
+          "U5"
+        ]
+      },
+      "tools": [],
+      "team": "Mercury 主導需求、創作與驗收；Codex 技術協作，Gemini API 用於本機工具；公開展示以虛構資料與固定回應運作。",
+      "evidence": [],
+      "status": "本機 V2 已可使用；另提供公開互動展示版，非完整 API 服務",
+      "summary": "從作者真實創作需求出發，設計面向約 2 萬字內輕量小說的 AI 協作工具。透過「候選與正文分離、作者手動採納」保留創作主導權，並在實際創作中觀察逐段協作與整章生成的差異；本機 V2 已可使用，另提供虛構資料的公開互動展示。",
+      "url": "https://mercury5096.github.io/mercury-works-preview/works/MW-022/"
+    },
+    {
+      "id": "MW-023",
+      "name": {
+        "zh": "活動策劃與創意營運｜Event Planning & Creative Operations",
+        "en": ""
+      },
+      "year": "",
+      "category": "archive",
+      "context": "",
+      "problem": "",
+      "role": "主導活動定位與流程、招生報名及售票、預算安排、場地餐飲住宿協調、合作單位及嘉賓邀約、宣傳設計、委員招募及調度、現場管理及突發狀況處理。",
+      "process": "",
+      "contribution": "",
+      "deliverables": "3 屆 · 5 天 · 約 100 人 · 8–10 人",
+      "result": "",
+      "capabilities": {
+        "all": [
+          "U4",
+          "U1",
+          "U3"
+        ],
+        "primary": [
+          "U4"
+        ],
+        "secondary": [
+          "U1",
+          "U3"
+        ]
+      },
+      "tools": [],
+      "team": "Mercury 負責整體協調與現場決策，志願委員協助執行。戲劇營付費委託茶劇坊教師設計與教授專業課程，委員負責康樂及破冰活動；歐美主題市集整合場地及攤商合作資源。",
+      "evidence": [],
+      "status": "已完成歷屆活動",
+      "summary": "從青年戲劇生活營到歐美流行文化主題市集，Mercury 擔任活動總召，主導活動理念、內容規劃、合作資源整合、預算管理、人員調度及現場營運。兩個活動系列以參與者體驗與社群交流為核心，透過志願工作團隊、外部專業合作及低門檻收費模式，將創意構想轉化為實際活動。",
+      "url": "https://mercury5096.github.io/mercury-works-preview/works/MW-023/"
+    },
+    {
+      "id": "MW-024",
+      "name": {
+        "zh": "銘印病棟：殘像",
+        "en": ""
+      },
+      "year": "",
+      "category": "flagship",
+      "context": "",
+      "problem": "",
+      "role": "Mercury 負責遊戲企劃與功能需求、主要對接 AI 工程師、MCP 協作、功能與視覺驗收、問題回報及整合。",
+      "process": "",
+      "contribution": "",
+      "deliverables": "3 層地圖 1F / B1 / FN 基礎建置與串接",
+      "result": "",
+      "capabilities": {
+        "all": [
+          "U5",
+          "U6",
+          "U3",
+          "U2",
+          "U4"
+        ],
+        "primary": [
+          "U5"
+        ],
+        "secondary": [
+          "U6",
+          "U3",
+          "U2",
+          "U4"
+        ]
+      },
+      "tools": [],
+      "team": "Mercury（企劃、AI 對接與整合驗收）；郭雯靜（負責 1F/B1 地圖及查詢）；綿羊（負責 FN 地圖及手機素材合併）；AI 協作包含燈玄協助企劃、VS Code 接 Unity MCP 與 Copilot／Codex、Antigravity 補充資源、Flow／GPT 生成證據素材與影片。",
+      "evidence": [],
+      "status": "階段性研究原型（1F 階段建置完成；B1 及 FN 基礎地圖、跨樓層串接及手機功能完成；B1/FN 劇情互動與成就未開始，完整遊戲未驗收）",
+      "summary": "2026 碩士階段 AI 輔助 Unity 2D 恐怖探索遊戲開發研究。三人團隊由 Mercury 擔任企劃與主要 AI 工程對接窗口，透過 Unity MCP 串接多模型協作並執行人工驗收，已完成三層基礎地圖、跨樓層移動與遊戲內手機系統。",
+      "url": "https://mercury5096.github.io/mercury-works-preview/works/MW-024/"
+    }
+  ]
+}
