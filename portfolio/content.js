@@ -8,7 +8,7 @@ import {renderInteractiveEmbeds} from './interactive-embeds.js';
 import {renderCaseDownloads} from './case-downloads.js';
 import {renderPresentationFooter} from './presentation-footer.js';
 export function renderSignature(c){
-  if(c.id==='MW-001'||(c.review&&c.primaryUnits))return renderGemFingerprint(c);
+  if(c.primaryUnits?.length||c.units?.length)return renderGemFingerprint(c);
   const points=['90,10 90,80 29,45','90,10 151,45 90,80','151,45 151,115 90,80','151,115 90,150 90,80','90,150 29,115 90,80','29,115 29,45 90,80'];
   return `<section class="pf-signature" aria-label="Capability Signature 能力指紋"><div><p class="pf-kicker">CAPABILITY SIGNATURE</p><p>每個作品，都是能力的組合。</p><small>選取切面，查看主歸屬與關聯能力。</small></div><div class="pf-gem"><svg viewBox="0 0 180 160" aria-hidden="true">${units.map((u,i)=>`<polygon points="${points[i]}" class="${c.units[0]===u.id?'primary':c.units.includes(u.id)?'secondary':'unmarked'}"/>`).join('')}</svg><div class="pf-facets">${units.map((u,i)=>`<button type="button" data-facet="${u.id}" style="--facet:${i}" aria-label="${e(u.zh)}，${c.units[0]===u.id?'主歸屬':c.units.includes(u.id)?'次要關聯':'未標記'}" aria-pressed="false">${i+1}</button>`).join('')}</div></div><p class="pf-facet-description" aria-live="polite">主歸屬亮綠，次要關聯淺綠，未標記為線框。</p></section>`;
 }

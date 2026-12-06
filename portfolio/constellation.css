@@ -1,0 +1,102 @@
+/* M4 Module B: Connected Works Editorial Constellation */
+.cw-stage{display:grid;grid-template-columns:minmax(360px,5fr) minmax(0,7fr);gap:28px;align-items:start}
+
+/* Left Column: Representative Works Panel */
+.cw-works-panel{background:#faf8f3;border:1px solid #dfdace;border-radius:18px;padding:18px 20px;box-shadow:0 12px 36px -18px rgba(26,26,26,.08);display:flex;flex-direction:column;min-width:0}
+.cw-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 12px;padding-bottom:14px;margin-bottom:12px;border-bottom:1px solid #e2ddd2}
+.cw-toolbar-meta{min-width:0;flex:1 1 180px}
+.cw-panel-kicker{display:block;font:600 10.5px/1.3 Georgia,serif;letter-spacing:.16em;text-transform:uppercase;color:#7a7569;margin-bottom:4px}
+.cw-status-text{display:block;font-size:13.5px;line-height:1.45;color:#1a1a1a;font-weight:500}
+.cw-status-text strong{color:#c85a32;font-weight:600}
+.cw-reset-btn{flex-shrink:0;padding:7px 14px;border-radius:999px;border:1px solid #1a1a1a !important;background:#f6f4ef;color:#1a1a1a;font-size:12.5px;font-weight:500;line-height:1.3;transition:background .18s,color .18s,border-color .18s,opacity .18s}
+.cw-reset-btn:hover{background:#1a1a1a;color:#f6f4ef}
+.cw-reset-btn[data-is-all="true"]{border-color:#cfc9bc !important;background:#efece4;color:#6e6a5f}
+.cw-reset-btn[data-is-all="true"]:hover{border-color:#1a1a1a !important;background:#1a1a1a;color:#f6f4ef}
+
+.cw-list{display:flex;flex-direction:column;gap:8px;max-height:530px;overflow-y:auto;padding-right:4px;scrollbar-width:thin}
+.cw-card{border:1px solid #e2ddd2;border-radius:13px;background:#f6f4ef;padding:12px 14px;transition:border-color .18s,background .18s,box-shadow .18s;cursor:pointer;min-width:0}
+.cw-card:hover{border-color:#b8aa98;background:#fcfbf8}
+.cw-card[data-active="true"]{border-color:#c85a32;background:#fffdfa;box-shadow:0 6px 20px -10px rgba(200,90,50,.28)}
+.cw-card-head{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:10px;align-items:center}
+.cw-card-thumb{width:56px;height:42px;border-radius:7px;background:#eae5da;overflow:hidden;display:grid;place-items:center;flex-shrink:0}
+.cw-card-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.cw-card-main{min-width:0}
+.cw-card-id-row{display:flex;align-items:center;gap:6px;margin-bottom:2px}
+.cw-card-id{font:600 11.5px/1.2 Georgia,serif;color:#c85a32;letter-spacing:.05em}
+.cw-card-tier{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#858074}
+.cw-card-title{margin:0;font:500 15px/1.38 Georgia,'Noto Serif TC',serif;color:#1a1a1a;word-break:keep-all;overflow-wrap:break-word}
+.cw-open-btn{flex-shrink:0;display:inline-flex;align-items:center;gap:4px;padding:6px 11px;border-radius:999px;border:1px solid #d2cbbd;background:#faf8f3;font-size:12px;font-weight:500;color:#1a1a1a;text-decoration:none !important;transition:background .18s,color .18s,border-color .18s;white-space:nowrap}
+.cw-open-btn:hover{background:#c85a32;border-color:#c85a32;color:#f6f4ef}
+
+.cw-card-body{margin-top:9px;padding-top:9px;border-top:1px dashed #e2ddd2}
+.cw-card-summary{margin:0 0 8px;font-size:12.5px;line-height:1.6;color:#524e46;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cw-card[data-active="true"] .cw-card-summary{display:block;-webkit-line-clamp:unset;overflow:visible;color:#2c2924}
+.cw-card-chips{display:flex;flex-wrap:wrap;gap:5px}
+.cw-chip{font-size:11px;line-height:1.35;padding:2px 8px;border-radius:999px;border:1px solid #dfdace;background:#efece4;color:#5c5850}
+.cw-chip-primary{background:#c85a3217;border-color:#c85a3259;color:#9e3f1d;font-weight:500}
+.cw-chip-secondary{background:#4a7c8217;border-color:#4a7c8255;color:#2f5c62}
+
+/* Right Column: Astrolabe / Constellation Canvas */
+.cw-astrolabe-panel{position:sticky;top:92px;background:radial-gradient(circle at 50% 50%,#faf8f3 0%,#f2efe7 100%);border:1px solid #dfdace;border-radius:18px;padding:18px 20px 16px;box-shadow:0 12px 36px -18px rgba(26,26,26,.07);min-width:0}
+.cw-astro-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin-bottom:8px}
+.cw-astro-legend{display:inline-flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:11px;color:#68645a}
+.cw-legend-item{display:inline-flex;align-items:center;gap:5px}
+.cw-legend-dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.cw-legend-dot--primary{background:#c85a32;box-shadow:0 0 5px #c85a3266}
+.cw-legend-dot--secondary{background:#4a7c82}
+.cw-legend-dot--idle{background:#f6f4ef;border:1px solid #b8b1a4}
+
+.cw-svg-wrap{position:relative;width:100%;max-width:500px;margin:0 auto}
+.cw-svg{display:block;width:100%;height:auto;overflow:visible;user-select:none;touch-action:manipulation}
+
+@keyframes cwOrbitSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.cw-orbit-spin{transform-origin:350px 255px;animation:cwOrbitSpin 96s linear infinite}
+
+.cw-bezier{fill:none;transition:stroke .3s ease,stroke-width .3s ease,opacity .3s ease}
+.cw-bridge-arc{fill:none;stroke:#c85a32;transition:opacity .32s ease,stroke-width .3s ease}
+.cw-node{cursor:pointer;outline:none;transition:opacity .28s ease}
+.cw-node-hit{fill:transparent}
+.cw-node-outer,.cw-node-inner{transition:r .25s ease,fill .25s ease,stroke .25s ease,stroke-width .25s ease}
+.cw-node:hover .cw-node-outer,.cw-node:focus-visible .cw-node-outer{stroke:#c85a32;stroke-width:1.6}
+.cw-node:focus-visible .cw-node-pill{stroke:#c85a32;stroke-width:1.5}
+
+.cw-center-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.cw-center-dial{width:33%;aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px;pointer-events:auto}
+.cw-dial-eyebrow{font:600 9px/1.2 Georgia,serif;letter-spacing:.14em;text-transform:uppercase;color:#c85a32;margin-bottom:4px}
+.cw-dial-brand{font:600 14.5px/1.18 Georgia,serif;letter-spacing:.1em;color:#1a1a1a}
+.cw-dial-rule{width:22px;height:1px;background:#c85a3288;margin:5px 0}
+.cw-dial-sub{font-size:10.5px;line-height:1.3;color:#625d55}
+.cw-dial-title{font:600 12px/1.28 'Noto Sans TC','Microsoft JhengHei',sans-serif;color:#1a1a1a;margin-bottom:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cw-dial-action{margin-top:3px;padding:3px 9px;border-radius:999px;border:1px solid #c85a32 !important;background:#f6f4ef;color:#c85a32 !important;font-size:10.5px;font-weight:500;text-decoration:none !important;transition:background .18s,color .18s}
+.cw-dial-action:hover{background:#c85a32;color:#f6f4ef !important}
+
+.cw-astro-hint{margin:8px 0 0;text-align:center;font-size:11.5px;color:#736e63;line-height:1.5}
+
+@media (prefers-reduced-motion: reduce){
+  .cw-orbit-spin{animation:none}
+  .cw-bezier,.cw-bridge-arc,.cw-node{transition:none}
+}
+html.reduce-motion .cw-orbit-spin{animation:none}
+
+/* Mobile & Tablet Reordered Flow: 1. Astrolabe -> 2. Filter Bar & Reset -> 3. Natural Works List */
+@media (max-width: 1023px){
+  .cw-stage{grid-template-columns:1fr;gap:16px}
+  .cw-astrolabe-panel{position:static;order:1;padding:14px 12px 12px}
+  .cw-works-panel{order:2;padding:15px 14px}
+  .cw-list{max-height:none;overflow:visible;padding-right:0}
+  .cw-svg-wrap{max-width:460px}
+}
+@media (max-width: 560px){
+  .cw-toolbar{align-items:stretch}
+  .cw-reset-btn{width:100%;text-align:center;padding:9px 14px;font-size:13px}
+  .cw-card-head{grid-template-columns:48px minmax(0,1fr);gap:10px}
+  .cw-card-thumb{width:48px;height:38px}
+  .cw-open-btn{grid-column:1 / -1;justify-content:center;padding:7px 12px;margin-top:2px}
+  .cw-center-dial{padding:4px}
+  .cw-dial-eyebrow{font-size:7.5px;letter-spacing:.08em;margin-bottom:2px}
+  .cw-dial-brand{font-size:10.5px;letter-spacing:.06em}
+  .cw-dial-rule{width:18px;margin:3px 0}
+  .cw-dial-sub{font-size:9px}
+  .cw-dial-title{font-size:10px;margin-bottom:2px}
+  .cw-dial-action{padding:2px 7px;font-size:9.5px;margin-top:2px}
+}

@@ -1,54 +1,350 @@
-import {units,capabilityState,unitCounts,orderCases,escapeHTML as e,caseURL,parseRoute,baseURL} from './model.js';
+import {units,escapeHTML as e,caseURL,parseRoute,baseURL} from './model.js';
 import {DrawerShell} from './shells.js';
+import {preferredLanguage,onSiteLanguage} from './site-language.js';
+import {cwCopy,filterAndOrderCases,renderAstrolabeInterior,renderWorksCards} from './constellation.js';
+
 let started=false;
 export async function initHome(){
   if(started)return;started=true;
   const base=baseURL(document.querySelector('meta[name="mercury-base"]')?.content||'/'),mount=document.getElementById('works');
-  const mode=document.querySelector('meta[name="mercury-mode"]')?.content||'public';
   const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');let headingVisible=false;
   function syncHeadingMotion(){mount.classList.toggle('pf-type-motion-running',headingVisible&&!document.hidden&&!motionPreference.matches&&!document.documentElement.classList.contains('reduce-motion'));}
   const headingObserver=new IntersectionObserver(entries=>{headingVisible=entries.some(entry=>entry.isIntersecting);syncHeadingMotion();});
   motionPreference.addEventListener('change',syncHeadingMotion);document.addEventListener('visibilitychange',syncHeadingMotion);
   new MutationObserver(syncHeadingMotion).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
-  const session=crypto.randomUUID();let cases=[],unit=parseRoute(location.href,base).unit,background=null;
-  const drawer=new DrawerShell({base,onClose:()=>{if(history.state?.session===session&&history.state?.kind==='drawer')history.back();else{drawer.hide();history.replaceState({kind:'home',unit},'',homeURL());}},onLens:lens=>{if(drawer.current)history.replaceState({...history.state,lens},'',caseURL(drawer.current.id,lens,base)+(drawer.current.locale==='en'?(lens==='behind'?'&':'?')+'lang=en':''));},onRelated:id=>openCase(id,true)});
-  function homeURL(){return `${base}${unit?'?unit='+unit.slice(1).padStart(2,'0'):''}#works`;}
-  function capture(trigger){const card=[...mount.querySelectorAll('.pf-card')].find(n=>n.getBoundingClientRect().bottom>0);return {unit,url:location.href,y:scrollY,anchor:card?.id,offset:card?.getBoundingClientRect().top,focus:trigger?.id||document.activeElement?.id||'pf-works-heading',title:document.title};}
-  function restore(snapshot){
-    if(!snapshot)return;unit=snapshot.unit;render();document.title=snapshot.title||'Mercury Works — The Art of Orchestration';
-    requestAnimationFrame(()=>{const anchor=document.getElementById(snapshot.anchor);window.scrollTo({top:anchor?scrollY+anchor.getBoundingClientRect().top-snapshot.offset:snapshot.y,behavior:'instant'});const target=document.getElementById(snapshot.focus)||mount.querySelector(unit?`[data-unit="${unit}"]`:'#pf-works-heading');target?.focus({preventScroll:true});});
+
+  const session=crypto.randomUUID();
+  const indexCache={zh:null,en:null};
+  const initialRoute=parseRoute(location.href,base);
+  const state={
+    selectedUnits:new Set(initialRoute.unit?[initialRoute.unit]:[]),
+    activeCaseId:null,
+    hoveredCaseId:null,
+    locale:preferredLanguage()==='en'?'en':'zh'
+  };
+  let background=null;
+
+  function activeCases(){return indexCache[state.locale]||indexCache.zh||[];}
+  function homeURL(){
+    const firstUnit=[...state.selectedUnits][0];
+    const params=new URLSearchParams(location.search);
+    if(state.selectedUnits.size===1&&firstUnit)params.set('unit',firstUnit.slice(1).padStart(2,'0'));
+    else params.delete('unit');
+    if(state.locale==='en')params.set('lang','en');
+    const q=params.toString();
+    return `${base}${q?'?'+q:''}#works`;
   }
+
+  const drawer=new DrawerShell({
+    base,
+    onClose:()=>{
+      if(history.state?.session===session&&history.state?.kind==='drawer')history.back();
+      else{drawer.hide();history.replaceState({kind:'home',selectedUnits:[...state.selectedUnits],activeCaseId:state.activeCaseId},'',homeURL());}
+    },
+    onLens:lens=>{
+      if(drawer.current)history.replaceState({...history.state,lens},'',caseURL(drawer.current.id,lens,base)+(drawer.current.locale==='en'?(lens==='behind'?'&':'?')+'lang=en':''));
+    },
+    onRelated:id=>openCase(id,true)
+  });
+
+  function capture(trigger){
+    const scroller=mount.querySelector('.cw-list');
+    return {
+      selectedUnits:[...state.selectedUnits],
+      activeCaseId:state.activeCaseId,
+      y:scrollY,
+      listScrollTop:scroller?scroller.scrollTop:0,
+      focusId:trigger?.id||document.activeElement?.id||null,
+      focusCase:trigger?.dataset?.openCase||trigger?.closest?.('[data-cw-card]')?.dataset?.cwCard||null,
+      title:document.title
+    };
+  }
+
+  function restore(snapshot){
+    if(!snapshot)return;
+    // Preserve constellation selection state without re-initializing DOM
+    state.selectedUnits=new Set(snapshot.selectedUnits||[]);
+    state.activeCaseId=snapshot.activeCaseId||null;
+    state.hoveredCaseId=null;
+    syncUI();
+    document.title=snapshot.title||'Mercury Works — The Art of Orchestration';
+    requestAnimationFrame(()=>{
+      const scroller=mount.querySelector('.cw-list');
+      if(scroller&&typeof snapshot.listScrollTop==='number')scroller.scrollTop=snapshot.listScrollTop;
+      window.scrollTo({top:snapshot.y||0,behavior:'instant'});
+      const focusTarget=(snapshot.focusCase&&mount.querySelector(`[data-open-case="${CSS.escape(snapshot.focusCase)}"]`))||(snapshot.focusId&&document.getElementById(snapshot.focusId));
+      focusTarget?.focus({preventScroll:true});
+    });
+  }
+
   async function openCase(id,replace=false,trigger=null){
-    if(!replace){background=capture(trigger);try{sessionStorage.setItem(`mercury:background:${session}`,JSON.stringify(background));}catch{}history.replaceState({kind:'home',unit,snapshot:background},'',location.href);history.pushState({kind:'drawer',session,id,lens:'showcase'},'',caseURL(id,'showcase',base));}
-    else history.replaceState({kind:'drawer',session,id,lens:'showcase'},'',caseURL(id,'showcase',base));
+    const langSuffix=state.locale==='en'?'?lang=en':'';
+    if(!replace){
+      background=capture(trigger);
+      try{sessionStorage.setItem(`mercury:background:${session}`,JSON.stringify(background));}catch{}
+      history.replaceState({kind:'home',selectedUnits:[...state.selectedUnits],activeCaseId:state.activeCaseId,snapshot:background},'',location.href);
+      history.pushState({kind:'drawer',session,id,lens:'showcase'},'',caseURL(id,'showcase',base)+langSuffix);
+    }else{
+      history.replaceState({kind:'drawer',session,id,lens:'showcase'},'',caseURL(id,'showcase',base)+langSuffix);
+    }
     await drawer.open(id,'showcase');
   }
-  function selectUnit(next){if(next===unit)next=null;unit=next;history.pushState({kind:'home',unit},'',homeURL());render();mount.querySelector(next?`[data-unit="${next}"]`:'[data-reset]')?.focus({preventScroll:true});}
-  function highlight(id){const c=cases.find(c=>c.id===id);for(const b of mount.querySelectorAll('[data-unit]'))b.dataset.highlight=c?(capabilityState(c,b.dataset.unit)==='inactive'?'':capabilityState(c,b.dataset.unit)):'';}
-  function render(){
-    const counts=unitCounts(cases),active=units.find(u=>u.id===unit),visibleCases=orderCases(cases,unit);
-    mount.innerHTML=`<div class="pf-heading"><div><p class="pf-kicker">CONNECTED WORKS</p><h2 id="pf-works-heading" tabindex="-1">Many ways.<br><em>Connected works.</em></h2></div><p>從六種能力出發，看看它們如何在作品中相遇。<br>選一個方向，也可以自由探索。</p></div><div class="pf-wall" aria-label="六大能力單元">${counts.map((u,i)=>`<button class="pf-unit" type="button" data-unit="${u.id}" aria-pressed="${unit===u.id}" aria-label="${e(u.zh)}，${u.count} 案，主歸屬 ${u.primary}、關聯 ${u.secondary}"><small>U${i+1}</small><span class="pf-unit-count">${u.count}<small> / ${cases.length}</small></span><strong>${e(u.zh)}</strong><span class="pf-unit-en">${e(u.en)}</span><span class="pf-unit-note">${e(u.note)}</span></button>`).join('')}</div><div class="pf-list-tools"><span class="pf-filter-label" role="status">${active?e(active.zh)+' · 主歸屬優先，次要關聯接續':'全部作品'} · ${visibleCases.length} 案</span><button class="pf-reset" type="button" data-reset>查看全部</button></div><div class="pf-list">${visibleCases.map(c=>`<a class="pf-card" id="pf-case-${c.id}" data-case-link="${c.id}" href="${caseURL(c.id,'showcase',base)}"><div class="pf-card-id">${c.id}<span class="pf-card-tier">${c.tier}</span></div><div class="pf-card-image">${c.cover?`<img src="${e(c.cover)}" width="420" height="300" loading="lazy" decoding="async" alt="${e(c.title)}，作品素材預覽">`:'<span>素材待補</span>'}</div><div class="pf-card-info"><h3>${e(c.title)}</h3><p>${e(c.status)}</p><div class="pf-chips">${c.units.map((id,i)=>`<span class="pf-chip ${capabilityState(c,id)==='primary'?'pf-chip-primary':''}">${e(units.find(u=>u.id===id).zh)}</span>`).join('')}</div></div><span class="pf-open-label">閱讀案例</span></a>`).join('')||'<p class="pf-empty">作品內容正在逐案策展，核准後將在這裡開放。</p>'}</div>`;
-    headingObserver.disconnect();headingVisible=false;syncHeadingMotion();headingObserver.observe(mount.querySelector('.pf-heading'));
+
+  function mountSkeleton(){
+    const t=cwCopy[state.locale]||cwCopy.zh;
+    mount.innerHTML=`
+      <div class="pf-heading">
+        <div><p class="pf-kicker" data-cw-kicker>${e(t.kicker)}</p><h2 id="pf-works-heading" tabindex="-1">${t.headingHtml}</h2></div>
+        <p data-cw-lead>${e(t.lead)}</p>
+      </div>
+      <div class="cw-stage">
+        <div class="cw-works-panel" id="cw-works-panel">
+          <div class="cw-toolbar">
+            <div class="cw-toolbar-meta">
+              <span class="cw-panel-kicker" data-cw-works-kicker>${e(t.worksKicker)}</span>
+              <span class="cw-status-text" role="status" aria-live="polite" data-cw-status></span>
+            </div>
+            <button type="button" class="cw-reset-btn" data-cw-reset></button>
+          </div>
+          <div class="cw-list" data-cw-list></div>
+        </div>
+        <div class="cw-astrolabe-panel">
+          <div class="cw-astro-head">
+            <span class="cw-panel-kicker" data-cw-astro-kicker>${e(t.astroKicker)}</span>
+            <div class="cw-astro-legend">
+              <span class="cw-legend-item"><i class="cw-legend-dot cw-legend-dot--primary"></i><span data-cw-leg-primary>${e(t.legendPrimary)}</span></span>
+              <span class="cw-legend-item"><i class="cw-legend-dot cw-legend-dot--secondary"></i><span data-cw-leg-secondary>${e(t.legendSecondary)}</span></span>
+              <span class="cw-legend-item"><i class="cw-legend-dot cw-legend-dot--idle"></i><span data-cw-leg-idle>${e(t.legendIdle)}</span></span>
+            </div>
+          </div>
+          <div class="cw-svg-wrap">
+            <svg class="cw-svg" viewBox="100 16 500 478" role="group" aria-label="Connected Works Constellation">
+              <defs>
+                <filter id="cwNodeGlow" x="-40%" y="-40%" width="180%" height="180%">
+                  <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#C85A32" flood-opacity="0.34"/>
+                </filter>
+                <filter id="cwCenterShadow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="0" dy="5" stdDeviation="9" flood-color="#1A1A1A" flood-opacity="0.07"/>
+                </filter>
+              </defs>
+              <g aria-hidden="true">
+                <circle cx="350" cy="255" r="208" fill="none" stroke="#E2DDD5" stroke-width="0.8"/>
+                <circle cx="350" cy="255" r="134" fill="none" stroke="#E2DDD5" stroke-width="0.75" stroke-dasharray="2 6"/>
+                <line x1="122" y1="255" x2="578" y2="255" stroke="#E2DDD5" stroke-width="0.6"/>
+                <line x1="350" y1="35" x2="350" y2="475" stroke="#E2DDD5" stroke-width="0.6"/>
+                <circle cx="350" cy="255" r="174" fill="none" stroke="#1A1A1A" stroke-opacity="0.22" stroke-width="1.15" stroke-dasharray="4 6" class="cw-orbit-spin"/>
+              </g>
+              <g data-cw-beziers></g>
+              <g data-cw-arcs></g>
+              <g data-cw-nodes></g>
+              <g filter="url(#cwCenterShadow)" aria-hidden="true">
+                <circle cx="350" cy="255" r="92" fill="#F6F4EF" stroke="#1A1A1A" stroke-width="1.15"/>
+                <circle cx="350" cy="255" r="85" fill="none" stroke="#C85A32" stroke-width="0.85" stroke-opacity="0.55"/>
+              </g>
+            </svg>
+            <div class="cw-center-overlay"><div class="cw-center-dial" data-cw-dial></div></div>
+          </div>
+          <p class="cw-astro-hint" data-cw-hint>${e(t.astroHint)}</p>
+        </div>
+      </div>
+    `;
+    headingObserver.disconnect();headingVisible=false;syncHeadingMotion();
+    const h=mount.querySelector('.pf-heading');if(h)headingObserver.observe(h);
   }
+
+  function syncAstrolabeOnly(){
+    const cases=activeCases();
+    const {beziers,arcs,nodesSvg,dialHtml}=renderAstrolabeInterior(cases,state,base);
+    const bEl=mount.querySelector('[data-cw-beziers]');if(bEl)bEl.innerHTML=beziers;
+    const aEl=mount.querySelector('[data-cw-arcs]');if(aEl)aEl.innerHTML=arcs;
+    const nEl=mount.querySelector('[data-cw-nodes]');if(nEl)nEl.innerHTML=nodesSvg;
+    const dEl=mount.querySelector('[data-cw-dial]');if(dEl)dEl.innerHTML=dialHtml;
+  }
+
+  function syncUI({resetListScroll=false}={}){
+    if(!mount.querySelector('.cw-stage'))mountSkeleton();
+    const cases=activeCases();
+    const lang=state.locale==='en'?'en':'zh',t=cwCopy[lang];
+
+    const lead=mount.querySelector('[data-cw-lead]');if(lead)lead.textContent=t.lead;
+    const lp=mount.querySelector('[data-cw-leg-primary]');if(lp)lp.textContent=t.legendPrimary;
+    const ls=mount.querySelector('[data-cw-leg-secondary]');if(ls)ls.textContent=t.legendSecondary;
+    const li=mount.querySelector('[data-cw-leg-idle]');if(li)li.textContent=t.legendIdle;
+    const hint=mount.querySelector('[data-cw-hint]');if(hint)hint.textContent=t.astroHint;
+
+    const visible=filterAndOrderCases(cases,state.selectedUnits);
+    const statusEl=mount.querySelector('[data-cw-status]');
+    if(statusEl){
+      if(state.selectedUnits.size>0){
+        const labels=[...state.selectedUnits].map(id=>{const u=units.find(x=>x.id===id);return `${id} ${lang==='en'?u.en:u.zh}`;}).join(' ＋ ');
+        statusEl.innerHTML=t.statusFilter(e(labels),visible.length);
+      }else if(state.activeCaseId){
+        const proj=cases.find(x=>x.id===state.activeCaseId);
+        statusEl.innerHTML=proj?t.statusCase(proj.id,proj.title,(proj.units||[]).length):t.statusAll(cases.length);
+      }else{
+        statusEl.innerHTML=t.statusAll(cases.length);
+      }
+    }
+
+    const resetBtn=mount.querySelector('[data-cw-reset]');
+    if(resetBtn){
+      resetBtn.textContent=t.showAll(cases.length);
+      const isAll=state.selectedUnits.size===0&&!state.activeCaseId;
+      resetBtn.dataset.isAll=String(isAll);
+    }
+
+    const listEl=mount.querySelector('[data-cw-list]');
+    if(listEl){
+      listEl.innerHTML=renderWorksCards(visible,state,base);
+      if(resetListScroll)listEl.scrollTop=0;
+    }
+
+    syncAstrolabeOnly();
+  }
+
+  function revealResultsOnMobileIfNeeded(){
+    if(window.innerWidth>=1024)return;
+    const panel=mount.querySelector('#cw-works-panel');
+    if(!panel)return;
+    const rect=panel.getBoundingClientRect();
+    const mastheadH=document.querySelector('.masthead')?.getBoundingClientRect().height||76;
+    if(rect.top>window.innerHeight-150||rect.top<mastheadH){
+      const targetTop=Math.max(0,window.scrollY+rect.top-mastheadH-12);
+      window.scrollTo({top:targetTop,behavior:motionPreference.matches?'instant':'smooth'});
+    }
+  }
+
+  function toggleNode(unitId){
+    // Mutual exclusivity: clicking capability clears activeCaseId
+    state.activeCaseId=null;
+    state.hoveredCaseId=null;
+    if(state.selectedUnits.has(unitId))state.selectedUnits.delete(unitId);
+    else state.selectedUnits.add(unitId);
+    history.replaceState({kind:'home',selectedUnits:[...state.selectedUnits],activeCaseId:null},'',homeURL());
+    syncUI({resetListScroll:true});
+    revealResultsOnMobileIfNeeded();
+  }
+
+  function selectCaseCard(caseId){
+    // Mutual exclusivity: clicking work card clears selectedUnits
+    const wasFiltered=state.selectedUnits.size>0;
+    state.selectedUnits.clear();
+    state.hoveredCaseId=null;
+    state.activeCaseId=caseId;
+    history.replaceState({kind:'home',selectedUnits:[],activeCaseId:caseId},'',homeURL());
+    syncUI({resetListScroll:false});
+    if(wasFiltered){
+      mount.querySelector(`[data-cw-card="${CSS.escape(caseId)}"]`)?.scrollIntoView({block:'nearest'});
+    }
+  }
+
+  function resetAll(){
+    state.selectedUnits.clear();
+    state.activeCaseId=null;
+    state.hoveredCaseId=null;
+    history.replaceState({kind:'home',selectedUnits:[],activeCaseId:null},'',homeURL());
+    syncUI({resetListScroll:true});
+  }
+
   mount.addEventListener('click',event=>{
-    const b=event.target.closest('[data-unit]');if(b){selectUnit(b.dataset.unit);return;}
-    if(event.target.closest('[data-reset]')){if(unit)selectUnit(null);return;}
-    const a=event.target.closest('[data-case-link]');if(a&&event.button===0&&!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){event.preventDefault();openCase(a.dataset.caseLink,false,a);}
+    const openBtn=event.target.closest('[data-open-case]');
+    if(openBtn){
+      if(event.button===0&&!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){
+        event.preventDefault();
+        event.stopPropagation();
+        openCase(openBtn.dataset.openCase,false,openBtn);
+      }
+      return;
+    }
+    const node=event.target.closest('[data-cw-node]');
+    if(node){toggleNode(node.dataset.cwNode);return;}
+    if(event.target.closest('[data-cw-reset]')){resetAll();return;}
+    const card=event.target.closest('[data-cw-card]');
+    if(card){selectCaseCard(card.dataset.cwCard);}
   });
-  mount.addEventListener('pointerover',event=>{const a=document.activeElement?.closest('[data-case-link]')||event.target.closest('[data-case-link]');if(a)highlight(a.dataset.caseLink);});mount.addEventListener('pointerleave',()=>highlight(document.activeElement?.closest('[data-case-link]')?.dataset.caseLink));
-  mount.addEventListener('focusin',event=>{const a=event.target.closest('[data-case-link]');highlight(a?.dataset.caseLink);});mount.addEventListener('focusout',event=>{if(!event.relatedTarget?.closest('[data-case-link]'))highlight(null);});
+
+  mount.addEventListener('keydown',event=>{
+    if(event.key!=='Enter'&&event.key!==' ')return;
+    if(event.target.closest('[data-open-case]'))return;
+    const node=event.target.closest('[data-cw-node]');
+    if(node){event.preventDefault();toggleNode(node.dataset.cwNode);return;}
+    const card=event.target.closest('[data-cw-card]');
+    if(card){event.preventDefault();selectCaseCard(card.dataset.cwCard);}
+  });
+
+  // Hover only previews when neither selectedUnits nor activeCaseId is locked
+  mount.addEventListener('pointerover',event=>{
+    if(state.selectedUnits.size>0||state.activeCaseId)return;
+    const card=event.target.closest('[data-cw-card]');
+    const next=card?card.dataset.cwCard:null;
+    if(next!==state.hoveredCaseId){state.hoveredCaseId=next;syncAstrolabeOnly();}
+  });
+  mount.addEventListener('pointerleave',()=>{
+    if(state.hoveredCaseId){state.hoveredCaseId=null;syncAstrolabeOnly();}
+  });
+
+  async function ensureLocaleIndex(lang){
+    const target=lang==='en'?'en':'zh';
+    if(indexCache[target])return indexCache[target];
+    const response=await fetch(`${base}data/case-index.${target}.json`);
+    if(!response.ok)throw Error('index');
+    indexCache[target]=(await response.json()).cases;
+    return indexCache[target];
+  }
+
+  onSiteLanguage(async nextLang=>{
+    const target=nextLang==='en'?'en':'zh';
+    try{
+      await ensureLocaleIndex(target);
+      state.locale=target;
+      syncUI();
+    }catch{}
+  });
+
   addEventListener('popstate',async event=>{
     const route=parseRoute(location.href,base);
-    if(route.id&&event.state?.kind==='drawer'&&event.state?.session===session){await drawer.open(route.id,route.lens);return;}
+    if(route.id&&event.state?.kind==='drawer'&&event.state?.session===session){
+      await drawer.open(route.id,route.lens);
+      return;
+    }
     if(route.id){location.reload();return;}
-    const wasOpen=drawer.dialog.open;drawer.hide();unit=route.unit;render();if(wasOpen)restore(event.state?.snapshot||background);
+    const wasOpen=drawer.dialog.open;
+    drawer.hide();
+    if(wasOpen&& (event.state?.snapshot||background)){
+      restore(event.state?.snapshot||background);
+    }else if(event.state?.selectedUnits||event.state?.activeCaseId!==undefined){
+      state.selectedUnits=new Set(event.state.selectedUnits||[]);
+      state.activeCaseId=event.state.activeCaseId||null;
+      syncUI();
+    }
   });
-  try{const response=await fetch(`${base}data/case-index.zh.json`);if(!response.ok)throw Error('index');cases=(await response.json()).cases;render();history.replaceState({kind:'home',unit},'',location.href);}
-  catch{started=false;mount.innerHTML='<p role="alert">作品索引暫時無法載入。</p><button type="button" data-index-retry>重新載入</button>';mount.querySelector('button').addEventListener('click',()=>location.reload());return;}
+
+  try{
+    await ensureLocaleIndex(state.locale);
+    mountSkeleton();
+    syncUI();
+    history.replaceState({kind:'home',selectedUnits:[...state.selectedUnits],activeCaseId:state.activeCaseId},'',location.href);
+  }catch{
+    started=false;
+    mount.innerHTML='<p role="alert">作品索引暫時無法載入。</p><button type="button" data-index-retry>重新載入</button>';
+    mount.querySelector('button').addEventListener('click',()=>location.reload());
+    return;
+  }
+
   const sceneLink=document.getElementById('pf-scene-works'),hero=document.getElementById('hero');
   const targets={idea:'U4',producer:'U4',game:'U6',world:'U2',builder:'U6'};
-  function syncScene(){sceneLink.hidden=hero.dataset.mode!=='stage';sceneLink.href=`${base}?unit=${targets[hero.dataset.scene]?.slice(1).padStart(2,'0')||'04'}#works`;}
-  sceneLink.addEventListener('click',event=>{event.preventDefault();const target=targets[hero.dataset.scene];if(unit!==target)selectUnit(target);mount.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});});
-  new MutationObserver(syncScene).observe(hero,{attributes:true,attributeFilter:['data-scene','data-mode']});syncScene();
+  function syncScene(){if(!sceneLink||!hero)return;sceneLink.hidden=hero.dataset.mode!=='stage';sceneLink.href=`${base}?unit=${targets[hero.dataset.scene]?.slice(1).padStart(2,'0')||'04'}#works`;}
+  if(sceneLink&&hero){
+    sceneLink.addEventListener('click',event=>{
+      event.preventDefault();
+      const target=targets[hero.dataset.scene]||'U4';
+      state.activeCaseId=null;state.hoveredCaseId=null;state.selectedUnits=new Set([target]);
+      history.pushState({kind:'home',selectedUnits:[target],activeCaseId:null},'',homeURL());
+      syncUI({resetListScroll:true});
+      mount.scrollIntoView({behavior:motionPreference.matches?'instant':'smooth'});
+    });
+    new MutationObserver(syncScene).observe(hero,{attributes:true,attributeFilter:['data-scene','data-mode']});
+    syncScene();
+  }
   addEventListener('pagehide',()=>drawer.hide());
 }
