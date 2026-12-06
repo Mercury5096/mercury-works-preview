@@ -1,0 +1,16 @@
+/* MW-002 review: shorter header rhythm for a two-file magazine case. */
+@media(min-width:1024px){
+ .pf-case-page:has(.pf-case[data-case-id="MW-002"][data-review="true"]) .pf-shell-toolbar,
+ .pf-dialog:has(.pf-case[data-case-id="MW-002"][data-review="true"]) .pf-shell-toolbar{padding-top:12px;padding-bottom:12px}
+ .pf-case-page:has(.pf-case[data-case-id="MW-002"][data-review="true"]) .pf-case-body,
+ .pf-dialog:has(.pf-case[data-case-id="MW-002"][data-review="true"]) .pf-case-body{padding-top:20px}
+ .pf-case[data-case-id="MW-002"][data-review="true"] .pf-review-notice{padding-top:3px;padding-bottom:3px;margin-bottom:14px}
+ .pf-case[data-case-id="MW-002"][data-review="true"] .pf-case-header>.pf-kicker{margin-bottom:8px}
+ .pf-case[data-case-id="MW-002"][data-review="true"] .pf-case-title{margin-bottom:16px}
+ .pf-case[data-case-id="MW-002"][data-review="true"] .pf-summary{margin-top:0;margin-bottom:20px}
+ .pf-case[data-case-id="MW-002"][data-review="true"] .pf-meta{padding-top:16px;padding-bottom:16px;margin-bottom:24px}
+ .pf-case[data-case-id="MW-002"][data-review="true"] .pf-signature--golden{padding-top:18px;margin-bottom:24px}
+ .pf-case[data-case-id="MW-002"][data-review="true"] .gf-header{margin-bottom:18px}
+ .pf-case[data-case-id="MW-002"][data-review="true"] .gf-contribution{height:80px;margin-top:14px;padding-top:12px;padding-bottom:10px}
+ .pf-dialog:has(.pf-case[data-case-id="MW-002"][data-review="true"]) .pf-lens-bar{top:67px}
+}

@@ -1,0 +1,25 @@
+/* VP-001: paint only; all existing title metrics remain inherited. */
+@supports (background-clip:text){
+  .hero-intro h1 em,.pf-root .pf-heading h2 em{background-image:linear-gradient(110deg,#843b27 0%,#c85a32 22%,#e2b96b 43%,#ad492c 65%,#843b27 85%,#c85a32 100%);background-size:250% 100%;background-clip:text;-webkit-background-clip:text;color:transparent;animation:type-gradient-flow 6s ease-in-out infinite;animation-play-state:paused}
+  .hero-intro.type-motion-running h1 em,.pf-root.pf-type-motion-running .pf-heading h2 em{animation-play-state:running}
+}
+@keyframes type-gradient-flow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+
+/* VP-002: repeat the brief ignition, with a long steady interval. */
+.scene-heading h2 em.type-sign-lit{text-shadow:0 0 3px #c85a3266,0 0 11px #df94545c,0 0 24px #c85a3233}
+.scene-heading h2 em.type-sign-ignition{animation:type-sign-ignite 8s linear .25s infinite both;animation-play-state:paused}
+.scene-heading.type-motion-running h2 em.type-sign-ignition{animation-play-state:running}
+@keyframes type-sign-ignite{
+  0%,100%{opacity:1;text-shadow:0 0 3px #c85a3266,0 0 11px #df94545c,0 0 24px #c85a3233}
+  2%{opacity:.48;text-shadow:none}
+  4%{opacity:1;text-shadow:0 0 4px #e19b5399,0 0 14px #df94547a,0 0 28px #c85a3247}
+  6%{opacity:.55;text-shadow:none}
+  9%{opacity:1;text-shadow:0 0 4px #e19b538f,0 0 15px #df945470,0 0 30px #c85a3240}
+  12%{opacity:.7;text-shadow:0 0 2px #c85a3218}
+  15%,35%,85%{opacity:1;text-shadow:0 0 3px #c85a3266,0 0 11px #df94545c,0 0 24px #c85a3233}
+  60%{opacity:1;text-shadow:0 0 4px #c85a327a,0 0 14px #df94546b,0 0 30px #c85a3240}
+}
+
+/* Reduced motion keeps the original brand orange. */
+html.reduce-motion .hero-intro h1 em,html.reduce-motion .pf-root .pf-heading h2 em{background:none;color:var(--orange)}
+@media(prefers-reduced-motion:reduce){.hero-intro h1 em,.pf-root .pf-heading h2 em{background:none;color:var(--orange)}}

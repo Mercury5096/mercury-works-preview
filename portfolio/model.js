@@ -1,0 +1,27 @@
+// Shared, pure contracts: no internal Registry or private source is imported here.
+export const units = [
+  ['U1','Publishing & Content','出版與內容策劃','讓內容找到合適的形式。'],
+  ['U2','Story & Original IP','原創敘事與世界觀','從角色與故事，展開一個世界。'],
+  ['U3','Cross-media Production','跨媒介視覺與製作','讓作品在不同媒介裡說話。'],
+  ['U4','Creative Operations','創意營運與專案統籌','把想法、分工與交付接起來。'],
+  ['U5','AI Workflow & Research','AI 工作流與研究','探索方法，也負責驗證。'],
+  ['U6','Digital Product Practice','數位產品與互動實作','讓構想成為可操作的體驗。']
+].map(([id,en,zh,note])=>({id,en,zh,note}));
+export const moduleNames = {'01':'接觸印樣燈箱','02':'無酸卡紙襯底','03':'多軌影音與互動放映框','04':'彈性數位產品框','05':'編輯數據與文件卡'};
+export const escapeHTML = value => String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+export function baseURL(value='/'){ return '/'+value.split('/').filter(Boolean).join('/')+(value.split('/').filter(Boolean).length?'/':''); }
+export function caseURL(id,lens='showcase',base='/'){return `${baseURL(base)}works/${encodeURIComponent(id)}/${lens==='behind'?'?lens=behind':''}`;}
+export function parseRoute(input,base='/'){
+  const url=new URL(input,'http://localhost'); const prefix=baseURL(base);
+  const path=url.pathname.startsWith(prefix)?url.pathname.slice(prefix.length):url.pathname;
+  const match=path.match(/^works\/([^/]+)\/?$/);
+  let id=match?decodeURIComponent(match[1]):url.searchParams.get('case');
+  if(id==='MW-019')id='MW-016';
+  const unitValue=url.searchParams.get('unit')||'';
+  const n=Number(unitValue.replace(/^U/i,''));
+  return {id:id||null,lens:url.searchParams.get('lens')==='behind'?'behind':'showcase',unit:n>=1&&n<=6?`U${n}`:null};
+}
+// Legacy cases keep their existing mapping until individually reviewed.
+export function capabilityState(c,id){return (c.primaryUnits||c.units.slice(0,1)).includes(id)?'primary':(c.secondaryUnits||c.units.slice(1)).includes(id)?'secondary':'inactive';}
+export function unitCounts(cases){return units.map(u=>({...u,primary:cases.filter(c=>capabilityState(c,u.id)==='primary').length,secondary:cases.filter(c=>capabilityState(c,u.id)==='secondary').length,count:cases.filter(c=>capabilityState(c,u.id)!=='inactive').length}));}
+export function orderCases(cases,unit){const rank=c=>!unit?0:capabilityState(c,unit)==='primary'?0:capabilityState(c,unit)==='secondary'?1:2;return [...cases].filter(c=>!unit||capabilityState(c,unit)!=='inactive').sort((a,b)=>rank(a)-rank(b)||a.id.localeCompare(b.id));}

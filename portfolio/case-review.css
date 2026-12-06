@@ -1,0 +1,7 @@
+/* v3 review cases contain textual outcomes as well as numbers. Keep MW-001 intact. */
+.pf-case[data-review="true"]:not([data-case-id="MW-001"]) .pn-value{white-space:normal;overflow-wrap:anywhere;font-size:clamp(26px,3vw,44px);max-width:100%}
+.pf-case[data-review="true"]:not([data-case-id="MW-001"]) .pn-item{min-width:0}
+.pf-case[data-review="true"]:not([data-case-id="MW-001"]) .pa-index span{white-space:normal;overflow-wrap:anywhere;line-height:1.55}
+@media(max-width:767px){
+ .pf-case[data-review="true"]:not([data-case-id="MW-001"]) .pn-value{font-size:clamp(26px,8vw,34px)}
+}

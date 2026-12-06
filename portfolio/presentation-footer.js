@@ -1,0 +1,3 @@
+import {escapeHTML as e} from './model.js';
+export const presentationCopy={title:'About Portfolio Presentation',zh:'本網站部分展示情境與策展視覺，採用 AI 輔助製作，以重新呈現歷年實際作品與專案成果。情境重構並非原始工作紀錄，部分案例另附原始作品及製作資料供參考。',en:'Selected portfolio visuals and presentation scenes are created with AI assistance to showcase past work and project outcomes. Reconstructed scenes are not original work records. Original artwork and production materials are available in selected case studies.'};
+export function renderPresentationFooter(){return `<footer class="pf-presentation-footer" data-presentation-footer><h2>${e(presentationCopy.title)}</h2><p class="pf-presentation-zh" lang="zh-Hant">${e(presentationCopy.zh)}</p><p class="pf-presentation-en" lang="en">${e(presentationCopy.en)}</p></footer>`;}

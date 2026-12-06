@@ -1,0 +1,35 @@
+/* MW-011: film posters and embedded screenings; review scope only. */
+.pf-case[data-case-id="MW-011"][data-review="true"] .pf-media-group{grid-template-columns:minmax(0,1fr);max-width:800px;margin-inline:auto;gap:32px}
+@media(min-width:1024px){
+ .pf-case-page:has(.pf-case[data-case-id="MW-011"][data-review="true"]) .pf-shell-toolbar{padding-top:11px;padding-bottom:11px}
+ .pf-dialog:has(.pf-case[data-case-id="MW-011"][data-review="true"]) .pf-shell-toolbar{padding-top:10px;padding-bottom:10px}
+ .pf-case-page:has(.pf-case[data-case-id="MW-011"][data-review="true"]) .pf-case-body,
+ .pf-dialog:has(.pf-case[data-case-id="MW-011"][data-review="true"]) .pf-case-body{padding-top:18px}
+ .pf-case[data-case-id="MW-011"][data-review="true"] .pf-review-notice{padding-top:2px;padding-bottom:2px;margin-bottom:10px}
+ .pf-case[data-case-id="MW-011"][data-review="true"] .pf-case-header>.pf-kicker{margin-bottom:8px}
+ .pf-case[data-case-id="MW-011"][data-review="true"] .pf-case-title{margin-bottom:16px}
+ .pf-case[data-case-id="MW-011"][data-review="true"] .pf-summary{margin-top:0;margin-bottom:18px}
+ .pf-case[data-case-id="MW-011"][data-review="true"] .pf-meta{padding-top:16px;padding-bottom:16px;margin-bottom:22px}
+ .pf-case[data-case-id="MW-011"][data-review="true"] .pf-signature--golden{padding-top:18px;margin-bottom:22px}
+ .pf-case[data-case-id="MW-011"][data-review="true"] .gf-header{margin-bottom:18px}
+ .pf-case[data-case-id="MW-011"][data-review="true"] .gf-layout{padding-top:0;padding-bottom:4px}
+ .pf-case[data-case-id="MW-011"][data-review="true"] .gf-gem-wrap{gap:10px}
+ .pf-case[data-case-id="MW-011"][data-review="true"] .gf-contribution{height:80px;margin-top:12px;padding-top:12px;padding-bottom:10px}
+ .pf-case[data-case-id="MW-011"][data-review="true"] .pn-outcomes .pn-items,
+ .pf-case[data-case-id="MW-011"][data-review="true"] .pn-roles .pn-items{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pf-dialog:has(.pf-case[data-case-id="MW-011"][data-review="true"]) .pf-lens-bar{top:63px}
+}
+
+/* Only MW-011's explicitly requested poster / screening presentation. */
+.pf-case[data-case-id="MW-011"][data-review="true"] .pf-media-group[data-group="posters"]{grid-template-columns:repeat(2,minmax(0,1fr));max-width:900px;gap:28px}
+.pf-case[data-case-id="MW-011"] .pf-screening{max-width:900px;margin:44px auto}
+.pf-case[data-case-id="MW-011"] .pf-screening h3{font:400 23px/1.5 Georgia,'Noto Serif TC',serif;margin-bottom:16px}
+.pf-case[data-case-id="MW-011"] .pf-video--screening{margin:0;background:var(--pf-ink);color:var(--pf-paper)}
+.pf-case[data-case-id="MW-011"] .pf-video--screening button{display:flex;align-items:center;justify-content:center;gap:20px;background:transparent;color:var(--pf-paper);padding:24px}
+.pf-case[data-case-id="MW-011"] .pf-video--screening span{position:static;inset:auto;background:transparent;padding:0}
+.pf-case[data-case-id="MW-011"] .pf-screening-play{font:64px/1 Georgia,serif}
+.pf-case[data-case-id="MW-011"] .pf-screening-label{text-align:left;font-size:18px;line-height:1.7}
+.pf-case[data-case-id="MW-011"] .pf-screening-label small{display:block;font-size:12px;opacity:.7}
+.pf-case[data-case-id="MW-011"] .pf-screening-fallback{display:inline-block;font-size:12px;color:var(--pf-muted);text-decoration:underline;text-underline-offset:4px;margin-top:12px}
+@media(max-width:600px){.pf-case[data-case-id="MW-011"][data-review="true"] .pf-media-group[data-group="posters"]{grid-template-columns:minmax(0,1fr)}.pf-case[data-case-id="MW-011"] .pf-screening-play{font-size:36px}.pf-case[data-case-id="MW-011"] .pf-screening-label{font-size:14px}}
+.pf-case[data-case-id="MW-011"] .pf-video--screening iframe{display:block}

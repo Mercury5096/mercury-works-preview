@@ -1,0 +1,56 @@
+/* MW-001 Golden Sample only. No changes to the other case signatures. */
+.pf-signature.pf-signature--golden{display:block;margin:0 0 36px;padding:24px 0 0;border-top:1px solid #d7d0c3;border-bottom:1px solid #d7d0c3;background:transparent}
+.pf-signature--golden .gf-header{display:flex;justify-content:space-between;gap:18px;align-items:baseline;margin-bottom:25px}
+.pf-signature--golden .pf-kicker{font-size:11px;letter-spacing:.16em;margin:0 0 7px;color:#427354}
+.pf-signature--golden .gf-intro{font:400 19px/1.5 Georgia,'Noto Serif TC',serif;color:#494b40;margin:0}
+.pf-signature--golden .gf-key{display:flex;align-items:center;gap:7px;white-space:nowrap;font-size:11px;color:#7d7d6e}
+.pf-signature--golden .gf-key i{width:6px;height:6px;border-radius:50%;background:#68cd8b;box-shadow:0 0 5px #63cf8738}
+.pf-signature--golden .gf-key>span{color:#b3b1a7}
+.pf-signature--golden .gf-layout{display:grid;grid-template-columns:224px minmax(0,1fr);gap:42px;align-items:center;padding:2px 14px 6px}
+.pf-signature--golden .gf-gem-wrap{display:flex;align-items:center;flex-direction:column;gap:12px}
+.pf-signature--golden .gf-gem{display:block;width:224px;height:200px;overflow:visible}
+.pf-signature--golden .gf-gem-note{font-size:10px;letter-spacing:.12em;color:#99978b}
+.pf-signature--golden .gf-piece{cursor:pointer;outline:none}
+.pf-signature--golden .gf-matte{stroke:#c3c5b9;stroke-width:.6}
+.pf-signature--golden .gf-cut{pointer-events:none}
+.pf-signature--golden .gf-cut-bright{opacity:.47}
+.pf-signature--golden .gf-cut-shade{fill:#52674e;opacity:.08}
+.pf-signature--golden .gf-cut-line{stroke:#fff;stroke-width:.55;stroke-opacity:.42;fill:none}
+.pf-signature--golden .gf-edge{fill:none;stroke:#b9bcb0;stroke-width:.55;transition:stroke .18s,stroke-width .18s}
+.pf-signature--golden .gf-light{opacity:0;transition:opacity .22s ease,filter .22s ease}
+.pf-signature--golden .gf-piece[data-lit=true] .gf-light{opacity:.68;filter:drop-shadow(0 0 3px #55c47d38)}
+.pf-signature--golden .gf-piece[data-lit=true][data-kind=primary] .gf-light{opacity:1;filter:drop-shadow(0 0 5px #59cf8266)}
+.pf-signature--golden .gf-piece[data-lit=true] .gf-edge{stroke:#5fa873;stroke-width:.7}
+.pf-signature--golden .gf-piece[data-lit=true][data-kind=primary] .gf-edge{stroke:#3f9459;stroke-width:1}
+.pf-signature--golden .gf-piece[data-emphasis=true] .gf-edge,.pf-signature--golden .gf-piece:focus-visible .gf-edge{stroke:#81947c;stroke-width:1.6}
+.pf-signature--golden .gf-piece[data-lit=true][data-emphasis=true] .gf-light{filter:drop-shadow(0 0 7px #59cf8273)}
+.pf-signature--golden .gf-labels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 28px}
+.pf-signature--golden .gf-label-button{position:relative;display:grid;grid-template-columns:10px minmax(0,1fr);gap:0 12px;align-items:center;min-height:61px;padding:10px 0;background:transparent;border:0;border-bottom:1px solid #e2dfd5;text-align:left;color:#8a8b7e;font:400 14px/1.55 'Noto Sans TC','Microsoft JhengHei',sans-serif;transition:color .18s,background .18s;touch-action:manipulation}
+.pf-signature--golden .gf-label-name{min-width:0}
+.pf-signature--golden .gf-label-kind{grid-column:2;font:400 10px/1.5 'Noto Sans TC','Microsoft JhengHei',sans-serif;letter-spacing:.05em;color:#88917d}
+.pf-signature--golden .gf-led{display:block;align-self:center;width:8px;height:8px;border-radius:50%;border:1px solid #c2c4b8;background:radial-gradient(circle at 35% 30%,#e8e9dd,#c7c9ba);box-shadow:inset 0 0 2px #a2ab9226;transition:background .22s,box-shadow .22s,border-color .22s}
+.pf-signature--golden .gf-label-button[data-lit=true]{color:#56694e}
+.pf-signature--golden .gf-label-button[data-lit=true][data-kind=primary]{color:#335e3c}
+.pf-signature--golden .gf-label-button[data-lit=true] .gf-led{border-color:#76b988;background:radial-gradient(circle at 32% 28%,#e6ffe8,#7be69a 45%,#48a969);box-shadow:0 0 5px #64d48a4d,0 0 11px #64d48a1a}
+.pf-signature--golden .gf-label-button[data-lit=true][data-kind=primary] .gf-led{border-color:#50a86a;box-shadow:0 0 5px #64d48a99,0 0 13px #64d48a4d}
+.pf-signature--golden .gf-label-button[data-emphasis=true]{background:linear-gradient(90deg,transparent,#77bc8a0d,transparent);color:#53644c}
+.pf-signature--golden .gf-label-button:focus-visible{outline:1px solid #78a783;outline-offset:4px}
+.pf-signature--golden .gf-contribution{height:96px;overflow:auto;margin:24px 0 0;padding:15px 0 12px;border-top:1px solid #e1ddd2;scrollbar-width:thin}
+.pf-signature--golden .gf-contribution-title{margin:0 0 8px;font-size:12px;color:#58614f;line-height:1.6}
+.pf-signature--golden .gf-contribution-body{display:flex;flex-wrap:wrap;gap:7px 16px;font-size:12px;line-height:1.7;color:#96958a}
+.pf-signature--golden .gf-keyword{display:inline-block;color:#3d6c4a}
+.pf-signature--golden .gf-keyword+.gf-keyword::before{content:'·';color:#b0baaa;margin-right:14px}
+.pf-signature--golden[data-reduced-motion=true] .gf-light,.pf-signature--golden[data-reduced-motion=true] .gf-led,.pf-signature--golden[data-reduced-motion=true] .gf-edge{transition:none}
+@media(max-width:767px){
+ .pf-signature.pf-signature--golden{padding-top:20px}
+ .pf-signature--golden .gf-header{display:block;margin-bottom:23px}
+ .pf-signature--golden .gf-intro{font-size:17px}
+ .pf-signature--golden .gf-key{margin-top:10px;font-size:10px}
+ .pf-signature--golden .gf-layout{grid-template-columns:1fr;gap:20px;padding:0}
+ .pf-signature--golden .gf-gem{width:196px;height:176px}
+ .pf-signature--golden .gf-gem-wrap{gap:10px}
+ .pf-signature--golden .gf-labels{gap:4px 17px}
+ .pf-signature--golden .gf-label-button{font-size:12px;gap:0 9px;min-height:62px}
+ .pf-signature--golden .gf-label-kind{font-size:9px}
+ .pf-signature--golden .gf-contribution{height:108px;margin-top:20px}
+}

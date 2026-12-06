@@ -1,0 +1,11 @@
+/* M3 final G-01: shared MW-016 delivery scale, desktop only. */
+@media(min-width:1024px){
+ .pf-case[data-case-id] .pn-outcomes .pn-items,
+ .pf-case[data-case-id][data-review] .pn-outcomes .pn-items{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;align-items:start}
+ .pf-case[data-case-id] .pn-outcomes .pn-item{min-width:0;text-align:left;padding:0;border:0}
+ .pf-case[data-case-id] .pn-outcomes .pn-value{font:400 clamp(26px,3vw,44px)/1.15 Georgia,'Noto Serif TC',serif;letter-spacing:normal;white-space:normal;overflow-wrap:anywhere;margin:0 0 12px}
+ .pf-case[data-case-id] .pn-outcomes h3{font-size:15px;font-weight:500;line-height:1.7;letter-spacing:normal;margin:0 0 10px}
+ .pf-case[data-case-id] .pn-outcomes .pn-item p{font-size:13px;font-weight:400;line-height:1.85;letter-spacing:normal;margin:0}
+}
+/* The director requested a line break only, with no sticker or new layout. */
+.pf-case[data-case-id="MW-023"] .pf-case-title>span{display:block;overflow-wrap:anywhere}
