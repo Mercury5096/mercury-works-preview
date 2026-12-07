@@ -296,6 +296,17 @@ html.reduce-motion *,html.reduce-motion *::before,html.reduce-motion *::after{an
 html,body{scroll-snap-type:none!important}
 main>*,.hero,.scene-detail,.manifesto,#works,.site-footer{scroll-snap-align:none!important;scroll-snap-stop:normal!important}
 
+/* M4 Tighten spacing below NOW EXPLORING (.scene-detail) in stage mode to match main stage rhythm */
+.hero[data-mode=stage]~.scene-detail{padding:22px 0;border-bottom:1px solid var(--line)}
+.hero[data-mode=stage]~.pf-quick-link{display:none}
+.hero[data-mode=stage]~.pf-scene-works{margin:14px auto 0;padding:8px 20px}
+.hero[data-mode=stage]~#works.pf-root{padding-top:42px}
+@media(max-width:700px){
+  .hero[data-mode=stage]~.scene-detail{padding:18px 0 20px}
+  .hero[data-mode=stage]~.pf-scene-works{margin-top:10px;padding:6px 16px}
+  .hero[data-mode=stage]~#works.pf-root{padding-top:30px}
+}
+
 /* M4 Editorial Professional Contact Footer */
 .site-footer{max-width:1392px;margin:16px auto 0;padding:0 4% 56px;color:var(--ink)}
 .sf-inner{border-top:1px solid var(--line);padding-top:64px}

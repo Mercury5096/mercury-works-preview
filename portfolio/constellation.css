@@ -38,7 +38,9 @@
 
 /* Left Column (Desktop) / Top Panel (Mobile): Astrolabe / Constellation Canvas */
 .cw-astrolabe-panel{position:relative;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(circle at 50% 50%,#faf8f3 0%,#f2efe7 100%);border:1px solid #dfdace;border-radius:18px;padding:18px 20px 16px;box-shadow:0 12px 36px -18px rgba(26,26,26,.07);min-width:0}
-.cw-astro-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin-bottom:8px}
+.cw-astro-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin-bottom:10px}
+.cw-guide-banner{display:flex;align-items:flex-start;gap:8px;margin:0 0 10px;padding:9px 13px;border-radius:10px;border:1px solid #ded5c4;background:#f4efe4;font-size:12.5px;line-height:1.5;font-weight:500;color:#2b2722}
+.cw-guide-mark{flex-shrink:0;color:#c85a32;font-size:13px;line-height:1.4}
 .cw-astro-legend{display:inline-flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:11px;color:#68645a}
 .cw-legend-item{display:inline-flex;align-items:center;gap:5px}
 .cw-legend-dot{width:8px;height:8px;border-radius:50%;display:inline-block}
@@ -70,8 +72,6 @@
 .cw-dial-action{margin-top:3px;padding:3px 9px;border-radius:999px;border:1px solid #c85a32 !important;background:#f6f4ef;color:#c85a32 !important;font-size:10.5px;font-weight:500;text-decoration:none !important;transition:background .18s,color .18s}
 .cw-dial-action:hover{background:#c85a32;color:#f6f4ef !important}
 
-.cw-astro-hint{margin:8px 0 0;text-align:center;font-size:11.5px;color:#736e63;line-height:1.5}
-
 @media (prefers-reduced-motion: reduce){
   .cw-orbit-spin{animation:none}
   .cw-bezier,.cw-bridge-arc,.cw-node{transition:none}
@@ -82,6 +82,7 @@ html.reduce-motion .cw-orbit-spin{animation:none}
 @media (max-width: 1023px){
   .cw-stage{grid-template-columns:1fr;gap:14px}
   .cw-astrolabe-panel{padding:14px 12px 12px}
+  .cw-guide-banner{font-size:12px;padding:8px 11px;margin-bottom:8px}
   .cw-works-panel{max-height:none;padding:15px 14px}
   .cw-list{flex:none;max-height:none;overflow:visible;padding-right:0}
   .cw-svg-wrap{max-width:460px}

@@ -31,7 +31,7 @@ export const cwCopy={
     dialIdleSub:n=>`6 大能力 · ${n} 件案例`,
     dialFilterTop:'CAPABILITY UNION',
     dialFilterCount:n=>`符合 ${n} 件跨界案例`,
-    astroHint:'點選能力節點進行聯集（OR）複選；點選作品項目同步點亮能力節點。',
+    astroGuide:'操作引導：點選能力星球可複選篩選作品（OR 聯集）；點選右側作品可同步點亮對應能力。',
     empty:'目前沒有符合條件的作品。'
   },
   en:{
@@ -55,7 +55,7 @@ export const cwCopy={
     dialIdleSub:n=>`6 Disciplines · ${n} Works`,
     dialFilterTop:'CAPABILITY UNION',
     dialFilterCount:n=>`${n} Matching Works`,
-    astroHint:'Select capability nodes for OR multi-select; click any work card to light its capabilities.',
+    astroGuide:'How to explore: Select capability nodes for OR multi-select filtering; click any work card to light its capabilities.',
     empty:'No matching works found.'
   }
 };

@@ -107,6 +107,7 @@ export async function initHome(){
               <span class="cw-legend-item"><i class="cw-legend-dot cw-legend-dot--idle"></i><span data-cw-leg-idle>${e(t.legendIdle)}</span></span>
             </div>
           </div>
+          <p class="cw-guide-banner" data-cw-guide><span class="cw-guide-mark" aria-hidden="true">✦</span><span data-cw-guide-text>${e(t.astroGuide)}</span></p>
           <div class="cw-svg-wrap">
             <svg class="cw-svg" viewBox="100 16 500 478" role="group" aria-label="Connected Works Constellation">
               <defs>
@@ -134,7 +135,6 @@ export async function initHome(){
             </svg>
             <div class="cw-center-overlay"><div class="cw-center-dial" data-cw-dial></div></div>
           </div>
-          <p class="cw-astro-hint" data-cw-hint>${e(t.astroHint)}</p>
         </div>
         <div class="cw-works-panel" id="cw-works-panel">
           <div class="cw-toolbar">
@@ -170,7 +170,7 @@ export async function initHome(){
     const lp=mount.querySelector('[data-cw-leg-primary]');if(lp)lp.textContent=t.legendPrimary;
     const ls=mount.querySelector('[data-cw-leg-secondary]');if(ls)ls.textContent=t.legendSecondary;
     const li=mount.querySelector('[data-cw-leg-idle]');if(li)li.textContent=t.legendIdle;
-    const hint=mount.querySelector('[data-cw-hint]');if(hint)hint.textContent=t.astroHint;
+    const guide=mount.querySelector('[data-cw-guide-text]');if(guide)guide.textContent=t.astroGuide;
 
     const visible=filterAndOrderCases(cases,state.selectedUnits);
     const statusEl=mount.querySelector('[data-cw-status]');
@@ -208,7 +208,7 @@ export async function initHome(){
     if(!panel)return;
     const rect=panel.getBoundingClientRect();
     const mastheadH=document.querySelector('.masthead')?.getBoundingClientRect().height||76;
-    if(rect.top>window.innerHeight-150||rect.top<mastheadH){
+    if(rect.top>window.innerHeight-280||rect.top<mastheadH){
       const targetTop=Math.max(0,window.scrollY+rect.top-mastheadH-12);
       window.scrollTo({top:targetTop,behavior:motionPreference.matches?'instant':'smooth'});
     }
