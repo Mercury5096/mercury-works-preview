@@ -5,6 +5,7 @@ import {createGameSession,jumpPoint} from './game-maker.js';
 import { createIdeaSequence } from './idea-catcher.js';
 import { createProducerSession } from './producer.js';
 import {initTypographyMotion} from './typography-motion.js';
+import {preferredLanguage,onSiteLanguage} from './portfolio/site-language.js';
 const $ = id => document.getElementById(id);
 const hero=$('hero'),track=$('character-track'),character=$('character'),image=$('character-image');
 const motionQuery=matchMedia('(prefers-reduced-motion: reduce)'),mobileQuery=matchMedia('(max-width: 700px)');
@@ -37,7 +38,105 @@ const props=[...document.querySelectorAll('.prop')];
 const arrival=createArrivalGate();let pointerIntent=null,keyboardIntent=null,cueAnimations=[];
 const reduced=()=>motionQuery.matches||userReduced;
 const idleLine='創意可以天馬行空，<br>但交付不能靠運氣。';
-const announce=text=>{$('status').textContent=text;};
+const runtimeCopy={
+  "一個人，可以不只一種可能。": "One person. More possibilities than one.",
+  "我是 Mercury。從出版、敘事到跨媒介製作，": "I’m Mercury. From publishing and storytelling to cross-media production,",
+  "把散落的想法，整理成能準時交付的成果。": "I turn scattered ideas into work that gets delivered on time.",
+  "先抓住靈感，再替它找到能實現的路徑。": "Catch an idea first, then find a way to make it real.",
+  "把企劃、分工與製作節奏接起來，讓每個人都知道下一步。": "Connect planning, responsibilities and production rhythm so everyone knows what comes next.",
+  "讓觀看變成參與，讓一個動作帶出下一段體驗。": "Turn watching into participation, where each action unlocks the next experience.",
+  "從人物、關係到世界規則，把想像編成可以走進去的故事。": "Weave characters, relationships and world rules into stories people can step into.",
+  "Turning ideas into working systems. 將零碎的想法，搭成可以運行的系統。": "Turning ideas into working systems. Assemble scattered thoughts into systems that work.",
+  "抓住一朵靈感": "Catch an idea",
+  "全員協作，開工！": "Everyone’s here. Let’s make it happen!",
+  "踩一下互動按鍵": "Tap a game key",
+  "翻開想像的那一頁": "Turn the page",
+  "搭起下一個構想": "Build the next idea",
+  "好點子很多。<br>先抓住一個，再把它做完。": "There are plenty of good ideas.<br>Catch one, then see it through.",
+  "各有所長，才好一起上場。<br>摸摸我的 AI 小夥伴。": "Different strengths make a great team.<br>Say hello to my AI collaborators.",
+  "看懂是一回事，<br>親手玩一下，又是另一回事。": "Understanding is one thing.<br>Trying it yourself is another.",
+  "世界可以很大，<br>故事要先讓人想留下來。": "A world can be vast.<br>A story must first make people want to stay.",
+  "選一個構想，<br>一起把它搭起來。": "Choose an idea.<br>Let’s build it together.",
+  "創意可以天馬行空，<br>但交付不能靠運氣。": "Creativity can roam freely,<br>but delivery should never rely on luck.",
+  "走吧，帶你看看。<br>好奇心，請自備。": "Come along. I’ll show you around.<br>Bring your curiosity.",
+  "這朵不錯。<br>等我把它抓下來。": "This one looks promising.<br>Let me catch it.",
+  "抓到了。<br>好點子，要抱緊一點。": "Got it.<br>Good ideas are worth holding on to.",
+  "來吧，集合！<br>一起把好點子做出來。": "Come on, team!<br>Let’s bring this good idea to life.",
+  "各有所長，全員就位。<br>好啦，這一局一起完成！": "Everyone brings something different.<br>All set — let’s make this happen together!",
+  "遊戲按鍵就位，準備起跳！": "Game controls are ready. Time to jump!",
+  "故事線啟動！下一關準備。": "Story sequence activated. Ready for the next level.",
+  "先暫停一下，讓我調整節奏。": "Let’s pause for a moment and reset the pace.",
+  "抓到了。接下來，替它排個時程。": "Caught it. Now let’s give the idea a timeline.",
+  "各就各位。好的交付，從清楚的分工開始。": "Everyone, take your places. Great delivery starts with clear ownership.",
+  "觸發成功！你的動作，就是故事的下一步。": "Triggered! Your move becomes the next step in the story.",
+  "新的一頁打開了。角色的選擇，才讓世界有重量。": "A new page opens. Character choices are what give a world its weight.",
+  "構想已經搭起來了。": "The idea is taking shape.",
+  "召集 AI 小夥伴": "Call in the AI team",
+  "抬頭仰望，選中第 朵雲。": "Look up and choose a cloud.",
+  "互動狀態機已接通！": "The interaction state machine is connected!",
+  "色票與留白已校準！": "The palette and spacing are calibrated!",
+  "首頁版面已就位！": "The homepage layout is in place!",
+  "已摸過 位小夥伴。": "Collaborators greeted: ",
+  "三位 AI 小夥伴全員協作！": "All three AI collaborators are working together!",
+  "AI 小夥伴正降下來，準備一起合作。": "The AI team is coming down to join the collaboration.",
+  "已抵達 。": "Arrived at ",
+  "選一位小夥伴，<br>叫大家下來一起合作。": "Choose a collaborator.<br>Call everyone down to work together.",
+  "落地抱住選中的雲朵，兩秒後歸位。": "The selected cloud is held close. Returning to the starting point in two seconds.",
+    "點一朵雲，<br>看看會抓到什麼靈感。": "Choose a cloud.<br>See what inspiration you catch.",
+  "小夥伴在等我們。<br>點一位，叫大家下來合作。": "The team is waiting.<br>Choose one collaborator to call everyone down.",
+  "準備好了。<br>點一顆按鍵，開始這一關。": "Ready when you are.<br>Choose a key to start this level.",
+  "故事還在書裡。<br>點一下書本，喚醒世界。": "The story is still in the book.<br>Open it to awaken the world.",
+  "點一下積木，<br>一起把構想搭起來。": "Tap the blocks.<br>Let’s build an idea together.",
+  "已啟用減少動態，所有場景功能仍可使用。": "Reduced motion is enabled. All scene features remain available.",
+  "已恢復舞台動態。": "Stage motion has been restored.",
+  "Mercury：走吧，帶你看看探索舞台。": "Mercury: Come along. I’ll show you the creative stage.",
+  "Creative Playground 創意探索舞台": "Creative Playground",
+  "Gemini・衡鏡": "Gemini · Hengjing",
+  "GPT・燈玄": "GPT · Dengxuan",
+  "Codex・序舟": "Codex · Zhouzhou",
+  "已抵達 ": "Arrived at ",
+  "正在前往劇場，抵達後再點圖標開始。": "Heading to the theatre. Select its icon when Mercury arrives.",
+  "探索舞台已開啟。使用上一個、下一個或五個小劇場按鈕探索。": "The creative stage is open. Use Previous, Next, or any of the five theatre buttons to explore.",
+  "已回到人物登場。": "Back to the introduction.",
+  "雲朵正在就位，請稍候再點一次。": "The clouds are still getting ready. Please try again in a moment.",
+  "落地抱住選中的雲朵，兩秒後歸位。": "Cloud secured. Returning to the starting point in two seconds.",
+  "AI 小夥伴正降下來，準備一起合作。": "The AI team is arriving and getting ready to collaborate.",
+  "三位 AI 小夥伴全員協作！": "All three AI collaborators are working together!",
+  "遊戲按鍵就位，準備起跳！": "Game controls are ready. Time to jump!",
+  "Mercury：搭起下一個構想": "Mercury: Build the next idea",
+  "Mercury：走吧，帶你看看探索舞台。": "Mercury: Come along. I’ll show you the creative stage.",
+  "開始組裝：": "Building: ",
+  "隱藏彩蛋觸發！": "Hidden bonus unlocked!",
+  "再選一顆，接著連跳": "Choose another key to keep the combo going",
+  "探索舞台已開啟。使用上一個、下一個或五個小劇場按鈕探索。": "The creative stage is open. Use Previous, Next or the five theatre buttons to explore.",
+  "已回到人物登場。": "Back to the introduction.",
+  "雲朵正在就位，請稍候再點一次。": "The clouds are still getting ready. Please try again in a moment.",
+  "正在前往劇場，抵達後再點圖標開始。": "Moving to the theatre. Select its icon once Mercury arrives.",
+  "World Weaver 素材未能載入，請重新整理。": "World Weaver assets could not be loaded. Please refresh the page.",
+  "Builder 素材未能載入，請重新整理預覽。": "Builder assets could not be loaded. Please refresh the preview.",
+  "Game Maker 素材載入失敗，請重新整理。": "Game Maker assets failed to load. Please refresh the page.",
+  "Producer 素材未能載入，請重新啟動預覽。": "Producer assets could not be loaded. Restart the preview and try again.",
+  "Producer 素材未能載入，請重新啟動預覽服務後再試。": "Producer assets could not be loaded. Restart the preview server and try again.",
+  "部分角色素材載入失敗，請重新整理頁面。": "Some character assets failed to load. Please refresh the page.",
+  "Idea Catcher 素材未能載入，請重新啟動預覽服務後再試。": "Idea Catcher assets could not be loaded. Restart the preview server and try again."
+};
+let siteLocale=preferredLanguage();
+const tx=value=>{
+  if(siteLocale!=='en')return value;
+  if(runtimeCopy[value])return runtimeCopy[value];
+  const gameMatch=value.match(/^(故事線啟動！下一關準備。|先暫停一下，讓我調整節奏。|隱藏彩蛋觸發！)(?:連跳 (\d+) 次。)?$/);
+  if(gameMatch){const phrase=runtimeCopy[gameMatch[1]]||'Game action complete.';return phrase+(gameMatch[2]?' Combo: '+gameMatch[2]+' jumps.':'');}
+  const translated=value
+    .replace(/抬頭仰望，選中第 (\d+) 朵雲。/,'Look up and select cloud $1.')
+    .replace(/抓到第 (\d+) 朵雲，天空剩下兩朵。/,'Caught cloud $1. Two clouds remain.')
+    .replace(/已摸過 (\d+) 位小夥伴。/,'Collaborators greeted: $1.')
+    .replace(/連跳 (\d+) 次。/,'Combo: $1 jumps.')
+    .replace(/^已抵達 (Idea Catcher|Producer|Game Maker|World Weaver|Builder)。/,'Arrived at $1. ')
+    .replace(/已抵達 (.+?)。/,'Arrived at $1.');
+  if(/[\u3400-\u9fff]/.test(translated)){hero.dataset.englishFallback='true';return 'Explore the creative process.';}
+  return translated;
+};
+const announce=value=>{$('status').textContent=tx(value);};
 // Read-only presentation calibration. Files stay byte-for-byte identical to the originals.
 // Alpha bounds normalize scale and floor; no canvas is ever exported or used as a replacement image.
 const bounds=new Map();
@@ -68,11 +167,10 @@ async function preloadIdea(){
 function setPose(index){
   if(index>=20)hero.dataset.builderFacing='left';else delete hero.dataset.builderFacing;
   if(![7,8,13,14].includes(index))delete hero.dataset.jumpFacing;
-  image.src=poseAssets[index];image.dataset.pose=index<7?String(index+1):['IC-01','IC-02','IC-03','PR-01','PR-02','PR-03','GM-01','GM-02','GM-03','WW-01','WW-02','WW-03','BU-01','BU-02','BU-03','BU-04'][index-7];
-  image.alt=['Mercury 抱胸微笑的半身登場','Mercury 插袋待機','Mercury 向前跑步，第一幀','Mercury 向前跑步，第二幀','Mercury 向前跑步，第三幀','Mercury 向前跑步，第四幀','Mercury 跳躍伸手','Mercury 抬頭仰望雲朵','Mercury 起跳伸手抓雲','Mercury 得意地雙手環抱剛抓到的雲朵','Mercury 蹲下看著 AI 小精靈','Mercury 挑眉伸手摸摸小精靈','Mercury 得意地與三隻精靈一起慶祝'][index];
-  if(index>=13&&index<16)image.alt=['Mercury 拋物線跳躍','Mercury 站在按鍵上保持平衡','Mercury 比出勝利手勢'][index-13];
-  if(index>=19)image.alt=['Mercury 觀察積木','Mercury 搬運積木','Mercury 安裝積木','Mercury 滿意拍手慶祝'][index-19];
-  if(index>=16&&index<19)image.alt=['Mercury 背對訪客，張開雙手喚醒故事','Mercury 引導訪客探索故事世界','Mercury 閉眼微笑擁抱故事書'][index-16];
+  image.src=poseAssets[index];image.dataset.poseIndex=String(index);image.dataset.pose=index<7?String(index+1):['IC-01','IC-02','IC-03','PR-01','PR-02','PR-03','GM-01','GM-02','GM-03','WW-01','WW-02','WW-03','BU-01','BU-02','BU-03','BU-04'][index-7];
+  const poseAltZh=['Mercury 抱胸微笑的半身登場','Mercury 插袋待機','Mercury 向前跑步，第一幀','Mercury 向前跑步，第二幀','Mercury 向前跑步，第三幀','Mercury 向前跑步，第四幀','Mercury 跳躍伸手','Mercury 抬頭仰望雲朵','Mercury 起跳伸手抓雲','Mercury 得意地雙手環抱剛抓到的雲朵','Mercury 蹲下看著 AI 小精靈','Mercury 挑眉伸手摸摸小精靈','Mercury 得意地與三隻精靈一起慶祝','Mercury 拋物線跳躍','Mercury 站在按鍵上保持平衡','Mercury 比出勝利手勢','Mercury 背對訪客，張開雙手喚醒故事','Mercury 引導訪客探索故事世界','Mercury 閉眼微笑擁抱故事書','Mercury 觀察積木','Mercury 搬運積木','Mercury 安裝積木','Mercury 滿意拍手慶祝'];
+  const poseAltEn=['Mercury smiling with arms folded','Mercury standing with hands in pockets','Mercury running forward, frame one','Mercury running forward, frame two','Mercury running forward, frame three','Mercury running forward, frame four','Mercury jumping with one hand reaching out','Mercury looking up at a cloud','Mercury jumping to catch a cloud','Mercury proudly hugging a captured cloud','Mercury crouching to look at an AI sprite','Mercury raising an eyebrow while greeting an AI sprite','Mercury celebrating with three AI sprites','Mercury jumping along a curved path','Mercury balancing on a game key','Mercury making a victory gesture','Mercury opening both arms to awaken a story','Mercury guiding a visitor through a story world','Mercury smiling with eyes closed while embracing a storybook','Mercury examining building blocks','Mercury carrying a building block','Mercury installing a building block','Mercury clapping with satisfaction'];
+  image.alt=(siteLocale==='en'?poseAltEn:poseAltZh)[index]||'Mercury character pose';
   const b=bounds.get(index>=19?index+14:index>=16?index+9:index>=13?index+6:index>=10?index+3:index);
   if(b){const height=b.y1-b.y0+1,size=index>=19?1:index>=16?.9:index>=13?.72:index>=10?.78:1,scale=(index>=19?b.width:b.height)/height*size;image.style.width=`${scale*100}%`;image.style.left=`${(50-(b.x0+b.x1)/2/height*size*100)}%`;image.style.top=`${(1-size-b.y0/height*size)*100}%`;}
   // Running images face right. Mirroring is set only by the travel direction.
@@ -86,15 +184,15 @@ function stop(preserveBuilder=false){
   ++runToken;clearInterval(frameTimer);clearTimeout(moveTimer);clearTimeout(actionTimer);clearTimeout(zoomTimer);
   track.classList.remove('is-moving','is-jumping');props.forEach(p=>p.classList.remove('is-interacting'));character.style.transform='';
 }
-function line(text){$('character-line').innerHTML=text;}
+function line(text){$('character-line').innerHTML=tx(text);}
 function renderScene(){
   const scene=scenes[current];
   hero.dataset.scene=scene.id;
   props.forEach((p,i)=>{p.dataset.active=String(i===current);if(p.tagName==='BUTTON')p.setAttribute('aria-pressed',String(i===current));p.tabIndex=p.tagName==='BUTTON'&&(!mobileQuery.matches||i===current)?0:-1;p.inert=mobileQuery.matches&&i!==current;});
   document.querySelector('.idea-scene-entry').setAttribute('aria-pressed',String(current===0));
-  $('detail-title').textContent=scene.name;$('detail-description').textContent=scene.description;$('interaction-label').textContent=scene.action;
+  $('detail-title').textContent=scene.name;$('detail-description').textContent=tx(scene.description);$('interaction-label').textContent=tx(scene.action);
   $('scene-position').textContent=`${current+1} / 5`;
-  character.setAttribute('aria-label',`Mercury：${scene.action}`);
+  character.setAttribute('aria-label',siteLocale==='en'?`Mercury: ${tx(scene.action)}`:`Mercury：${scene.action}`);
   line(scene.line);layoutProducerFriends();layoutGameBoard();world.layout();builder.layout();
 }
 const arrivalHints=[
@@ -111,7 +209,7 @@ function hideArrivalHint(){
 function showArrivalHint(){
   if(mode!=='stage'||!arrival.ready||arrival.started)return;
   hideArrivalHint();hero.dataset.arrivalHint=scenes[current].id;line(arrivalHints[current]);
-  announce(`已抵達 ${scenes[current].name}。${arrivalHints[current].replace('<br>','')}`);
+  announce(siteLocale==='en'?`Arrived at ${scenes[current].name}. ${tx(arrivalHints[current]).replace('<br>',' ')}`:`已抵達 ${scenes[current].name}。${arrivalHints[current].replace('<br>','')}`);
   if(reduced())return;
   const selectors=['.idea-cloud img','.producer-sprite-art','.game-key-art','.ww-book-closed img','.builder-loose'];
   document.querySelectorAll(selectors[current]).forEach(node=>cueAnimations.push(node.animate([
@@ -180,7 +278,7 @@ function enter(){
   if(mode==='stage')return;
   stop();mode='stage';current=0;arrival.begin(0);hero.dataset.navigationState='moving';position=mobileQuery.matches?50:14;
   hero.dataset.mode='stage';$('scene-heading').hidden=false;$('playground').hidden=false;$('scene-controls').hidden=false;$('scene-detail').hidden=false;
-  $('intro-copy').inert=true;$('intro-copy').setAttribute('aria-hidden','true');$('hero-title').id='intro-title';hero.setAttribute('aria-label','Creative Playground 創意探索舞台');hero.removeAttribute('aria-labelledby');
+  $('intro-copy').inert=true;$('intro-copy').setAttribute('aria-hidden','true');$('hero-title').id='intro-title';hero.setAttribute('aria-label',siteLocale==='en'?'Creative Playground':'創意探索舞台');hero.removeAttribute('aria-labelledby');
   $('intro-nav').classList.remove('active');$('stage-nav').classList.add('active');$('intro-nav').setAttribute('aria-pressed','false');$('stage-nav').setAttribute('aria-pressed','true');
   track.style.left=`${position}%`;setPose(0);renderScene();
   const token=runToken;
@@ -199,7 +297,7 @@ function restart(){
     $('scene-heading').hidden=true;$('playground').hidden=true;$('scene-controls').hidden=true;$('scene-detail').hidden=true;friends.hidden=true;gameBoard.hidden=true;world.layout();builder.layout();
   $('intro-copy').inert=false;$('intro-copy').removeAttribute('aria-hidden');if($('intro-title'))$('intro-title').id='hero-title';hero.setAttribute('aria-labelledby','hero-title');hero.removeAttribute('aria-label');
   $('intro-nav').classList.add('active');$('stage-nav').classList.remove('active');$('intro-nav').setAttribute('aria-pressed','true');$('stage-nav').setAttribute('aria-pressed','false');
-  track.style.left='';track.style.transition='';character.style.transform='';setPose(0);line(idleLine);character.setAttribute('aria-label','Mercury：走吧，帶你看看探索舞台。');$('explore').focus({preventScroll:true});announce('已回到人物登場。');
+  track.style.left='';track.style.transition='';character.style.transform='';setPose(0);line(idleLine);character.setAttribute('aria-label',siteLocale==='en'?'Mercury: Come along. I’ll show you the creative stage.':'Mercury：走吧，帶你看看探索舞台。');$('explore').focus({preventScroll:true});announce('已回到人物登場。');
   if(hero.getBoundingClientRect().bottom<80)window.scrollTo({top:0,behavior:reduced()?'instant':'smooth'});
 }
 function interact(requestedCloud=1,target=current){
@@ -327,7 +425,7 @@ function layoutProducerFriends(){
 function arrivePose(){
   if(mode==='stage'&&current===4){builder.arrive();return;}
   if(mode==='stage'&&current===3){world.arrive();return;}
-  if(mode==='stage'&&current===1&&producerReady){friends.hidden=false;hero.dataset.producerState='ready';setPose(producerSession.summoned?10:1);$('interaction-label').textContent=producerSession.summoned?'全員協作，開工！':'召集 AI 小夥伴';if(!producerSession.summoned)line('選一位小夥伴，<br>叫大家下來一起合作。');layoutProducerFriends();}
+  if(mode==='stage'&&current===1&&producerReady){friends.hidden=false;hero.dataset.producerState='ready';setPose(producerSession.summoned?10:1);$('interaction-label').textContent=tx(producerSession.summoned?'全員協作，開工！':'召集 AI 小夥伴');if(!producerSession.summoned)line('選一位小夥伴，<br>叫大家下來一起合作。');layoutProducerFriends();}
   else {setPose(1);if(mode==='stage'&&current===2){hero.dataset.gameState=gameReady?'ready':'loading';layoutGameBoard();}}
 }
 function petSprite(index){if(!producerReady)return false;return runSceneAction(1,()=>producerSession.pet(index));}
@@ -340,13 +438,13 @@ const producerSession=createProducerSession({
   summonDuration:()=>reduced()?0:700,
   onSummon(){
     clearProducerEffects();hero.dataset.producerGathered='true';hero.dataset.producerState='summoning';setPose(10);layoutProducerFriends();
-    $('interaction-label').textContent='全員協作，開工！';
+    $('interaction-label').textContent=tx('全員協作，開工！');
     line('來吧，集合！<br>一起把好點子做出來。');announce('AI 小夥伴正降下來，準備一起合作。');
   },
   onPet(index,count){
     clearProducerEffects();setPose(11);hero.dataset.producerState='petting';hero.dataset.producerCount=String(count);hero.dataset.producerSelected=String(index);
     const sprite=sprites[index];sprite.classList.add('is-petted');sprite.setAttribute('aria-pressed','true');
-    $('producer-speaker').textContent=aiNames[index];$('producer-phrase').textContent=`「${aiPhrases[index]}」`;
+    $('producer-speaker').textContent=tx(aiNames[index]);$('producer-phrase').textContent=siteLocale==='en'?`“${tx(aiPhrases[index])}”`:`「${tx(aiPhrases[index])}」`;
     const box=sprite.getBoundingClientRect(),stage=hero.getBoundingClientRect(),actor=character.getBoundingClientRect(),w=Math.min(200,stage.width-32);
     // Original PR-02 palm underside. Same image-space anchor on desktop and phone.
     const b=bounds.get(14),h=b.y1-b.y0+1,size=.78;
@@ -355,7 +453,7 @@ const producerSession=createProducerSession({
     sprite.style.transform=`translate(${palmX-box.left-box.width/2}px,${palmY-4-box.top}px)`;
     hero.dataset.producerPalmX=String(palmX-stage.left);hero.dataset.producerPalmY=String(palmY-stage.top);
     reaction.style.width=`${w}px`;reaction.style.left=`${Math.max(16,Math.min(stage.width-w-16,palmX-stage.left+28))}px`;reaction.style.top=`${actor.top-stage.top-48}px`;reaction.hidden=false;
-    announce(`${aiNames[index]}：${aiPhrases[index]}，已摸過 ${count} 位小夥伴。`);
+    announce(siteLocale==='en'?`${tx(aiNames[index])}: ${tx(aiPhrases[index])} Collaborators greeted: ${count}.`:`${aiNames[index]}：${aiPhrases[index]}，已摸過 ${count} 位小夥伴。`);
   },
   onIdle(){clearProducerEffects();hero.dataset.producerCount=String(producerSession.count);delete hero.dataset.producerSelected;arrivePose();},
   onCelebrate(){
@@ -472,8 +570,8 @@ const gameSession=createGameSession({
       gameMotion.push(character.animate([{transform:base},{transform:base+' translateY(6px)',offset:.24},{transform:base+' translateY(-2px)',offset:.64},{transform:base}],{duration:360,easing:'ease-out'}));
     }
     const phrase={play:'故事線啟動！下一關準備。',pause:'先暫停一下，讓我調整節奏。',star:'隱藏彩蛋觸發！'}[key];
-    gameReaction.dataset.key=key;$('game-phrase').textContent='「'+phrase+'」';
-    $('game-combo').textContent=combo>1?'COMBO ×'+combo:'再選一顆，接著連跳';
+    gameReaction.dataset.key=key;$('game-phrase').textContent=siteLocale==='en'?'“'+tx(phrase)+'”':'「'+tx(phrase)+'」';
+    $('game-combo').textContent=combo>1?'COMBO ×'+combo:tx('再選一顆，接著連跳');
     const actor=character.getBoundingClientRect(),stage=hero.getBoundingClientRect(),head=actor.top-stage.top+actor.width*.28;
     const phone=mobileQuery.matches,bubbleWidth=phone?(key==='play'?116:180):222;
     let bubbleLeft=actor.right-stage.left-12,bubbleTop=head+12;
@@ -514,16 +612,38 @@ async function preloadProducer(){
   producerReady=true;hero.dataset.producerReady='true';layoutProducerFriends();if(mode==='stage'&&current===1&&!track.classList.contains('is-moving'))arrivePose();
 }
 function requestWorld(){return runSceneAction(3,()=>world.activate());}
-const world=createWorldTheatre({hero,track,character,image,bounds,measure,setPose,reduced,isStage:()=>mode==='stage',isActive:()=>mode==='stage'&&current===3,requestAction:requestWorld,announce,setAction:text=>$('interaction-label').textContent=text});
+const world=createWorldTheatre({hero,track,character,image,bounds,measure,setPose,reduced,isStage:()=>mode==='stage',isActive:()=>mode==='stage'&&current===3,requestAction:requestWorld,announce,setAction:text=>$('interaction-label').textContent=text,locale:siteLocale});
 world.preload().catch(()=>{hero.dataset.worldReady='error';announce('World Weaver 素材未能載入，請重新整理。');});
 
-const builder=createBuilderTheatre({hero,track,character,image,bounds,measure,setPose,reduced,isStage:()=>mode==='stage',isActive:()=>mode==='stage'&&current===4,requestAction:action=>runSceneAction(4,action),announce,setAction:text=>$('interaction-label').textContent=text,line});
+const builder=createBuilderTheatre({hero,track,character,image,bounds,measure,setPose,reduced,isStage:()=>mode==='stage',isActive:()=>mode==='stage'&&current===4,requestAction:action=>runSceneAction(4,action),announce,setAction:text=>$('interaction-label').textContent=text,line,locale:siteLocale});
 builder.preload().catch(()=>{hero.dataset.builderReady='error';announce('Builder 素材未能載入，請重新整理預覽。');});
 
 preloadGame().catch(()=>{hero.dataset.gameReady='error';announce('Game Maker 素材載入失敗，請重新整理。');});
 preloadProducer().catch(()=>{hero.dataset.producerReady='error';announce('Producer 素材未能載入，請重新啟動預覽。');});
 preload().catch(()=>{announce('部分角色素材載入失敗，請重新整理頁面。');$('explore').disabled=true;$('stage-nav').disabled=true;character.disabled=true;});
 preloadIdea().catch(()=>{hero.dataset.ideaReady='error';announce('Idea Catcher 素材未能載入，請重新啟動預覽服務後再試。');});
+onSiteLanguage(next=>{
+  siteLocale=next;
+  delete hero.dataset.englishFallback;
+  if(mode==='stage')hero.setAttribute('aria-label',siteLocale==='en'?'Creative Playground':'創意探索舞台');
+  const scene=scenes[current];
+  $('detail-description').textContent=tx(scene.description);
+  $('interaction-label').textContent=tx(scene.action);
+  character.setAttribute('aria-label',siteLocale==='en'?'Mercury: '+tx(scene.action):'Mercury：'+scene.action);
+  const poseIndex=Number(image.dataset.poseIndex||0);
+  const poseAltZh=['Mercury 抱胸微笑的半身登場','Mercury 插袋待機','Mercury 向前跑步，第一幀','Mercury 向前跑步，第二幀','Mercury 向前跑步，第三幀','Mercury 向前跑步，第四幀','Mercury 跳躍伸手','Mercury 抬頭仰望雲朵','Mercury 起跳伸手抓雲','Mercury 得意地雙手環抱剛抓到的雲朵','Mercury 蹲下看著 AI 小精靈','Mercury 挑眉伸手摸摸小精靈','Mercury 得意地與三隻精靈一起慶祝','Mercury 拋物線跳躍','Mercury 站在按鍵上保持平衡','Mercury 比出勝利手勢','Mercury 背對訪客，張開雙手喚醒故事','Mercury 引導訪客探索故事世界','Mercury 閉眼微笑擁抱故事書','Mercury 觀察積木','Mercury 搬運積木','Mercury 安裝積木','Mercury 滿意拍手慶祝'];
+  const poseAltEn=['Mercury smiling with arms folded','Mercury standing with hands in pockets','Mercury running forward, frame one','Mercury running forward, frame two','Mercury running forward, frame three','Mercury running forward, frame four','Mercury jumping with one hand reaching out','Mercury looking up at a cloud','Mercury jumping to catch a cloud','Mercury proudly hugging a captured cloud','Mercury crouching to look at an AI sprite','Mercury raising an eyebrow while greeting an AI sprite','Mercury celebrating with three AI sprites','Mercury jumping along a curved path','Mercury balancing on a game key','Mercury making a victory gesture','Mercury opening both arms to awaken a story','Mercury guiding a visitor through a story world','Mercury smiling with eyes closed while embracing a storybook','Mercury examining building blocks','Mercury carrying a building block','Mercury installing a building block','Mercury clapping with satisfaction'];
+  image.alt=(siteLocale==='en'?poseAltEn:poseAltZh)[poseIndex]||'Mercury character pose';
+  if(mode==='intro'){line(idleLine);character.setAttribute('aria-label',siteLocale==='en'?'Mercury: Come along. I’ll show you the creative stage.':'Mercury：走吧，帶你看看探索舞台。');}
+  else{
+    line(scene.line);
+    if(current===1&&producerReady&&!reaction.hidden){const selected=Number(hero.dataset.producerSelected||0);$('producer-speaker').textContent=tx(aiNames[selected]);$('producer-phrase').textContent=siteLocale==='en'?'“'+tx(aiPhrases[selected])+'”':'「'+tx(aiPhrases[selected])+'」';}
+    if(current===2&&!gameReaction.hidden){const key=gameReaction.dataset.key,phrases={play:'故事線啟動！下一關準備。',pause:'先暫停一下，讓我調整節奏。',star:'隱藏彩蛋觸發！'},combo=Number(hero.dataset.gameCombo||1);$('game-phrase').textContent=siteLocale==='en'?'“'+tx(phrases[key])+'”':'「'+tx(phrases[key])+'」';$('game-combo').textContent=combo>1?'COMBO ×'+combo:tx('再選一顆，接著連跳');}
+  }
+  world.setLanguage(next);builder.setLanguage(next);
+  $('status').textContent='';
+});
+character.setAttribute('aria-label',siteLocale==='en'?'Mercury: Come along. I’ll show you the creative stage.':'Mercury：走吧，帶你看看探索舞台。');
 updateMotion();
 initTypographyMotion();
 

@@ -5,19 +5,32 @@ if(!['zh','en'].includes(language))language='zh';
 export const preferredLanguage=()=>language;
 export function onSiteLanguage(callback){subscribers.add(callback);return()=>subscribers.delete(callback);}
 export function showLanguageAvailability(available=true,partial=false){
-  for(const control of controls){const status=control.querySelector('[data-language-status]');status.textContent=language==='en'&&partial?'英文摘要已切換；詳細內容待接通（保留中文）':language==='en'&&!available?'此內容英文整理中 · Showing Chinese':'';status.hidden=!status.textContent;}
+  for(const control of controls){const status=control.querySelector('[data-language-status]');status.textContent=language==='en'&&partial?'Some detailed case content is still being translated.':language==='en'&&!available?'English translation in progress.':'';status.hidden=!status.textContent;}
 }
 function sync(){
-  for(const control of controls)for(const button of control.querySelectorAll('[data-case-language]'))button.setAttribute('aria-pressed',String(button.dataset.caseLanguage===language));
-  const intro=document.getElementById('intro-nav'),stage=document.getElementById('stage-nav');
-  if(intro)intro.textContent=language==='en'?'Meet Mercury':'人物登場';if(stage)stage.textContent=language==='en'?'Explore the stage':'探索舞台';
-  if(!document.body.classList.contains('pf-case-page'))document.documentElement.lang=language==='en'?'en':'zh-Hant';
+  for(const control of controls){
+    control.setAttribute('aria-label',language==='en'?'Language':'語言');
+    for(const button of control.querySelectorAll('[data-case-language]')){
+      const target=button.dataset.caseLanguage;
+      button.textContent=target==='zh'?(language==='en'?'ZH':'繁中'):'EN';
+      button.setAttribute('aria-pressed',String(target===language));
+      button.setAttribute('aria-label',language==='en'?(target==='zh'?'Switch to Traditional Chinese':'Switch to English'):(target==='zh'?'切換至繁中':'切換至英文'));
+    }
+  }
+  const locale=language==='en'?'en':'zh';
+
+  document.querySelectorAll('[data-i18n-zh][data-i18n-en]').forEach(node=>{node.textContent=node.dataset['i18n'+(locale==='en'?'En':'Zh')];});
+  document.querySelectorAll('[data-i18n-html-zh][data-i18n-html-en]').forEach(node=>{node.innerHTML=node.dataset['i18nHtml'+(locale==='en'?'En':'Zh')];});
+  document.querySelectorAll('[data-i18n-aria-label-zh][data-i18n-aria-label-en]').forEach(node=>{node.setAttribute('aria-label',node.dataset['i18nAriaLabel'+(locale==='en'?'En':'Zh')]);});
+  document.querySelectorAll('[data-i18n-content-zh][data-i18n-content-en]').forEach(node=>{node.setAttribute('content',node.dataset['i18nContent'+(locale==='en'?'En':'Zh')]);});
+  document.querySelectorAll('[data-i18n-alt-zh][data-i18n-alt-en]').forEach(node=>{node.setAttribute('alt',node.dataset['i18nAlt'+(locale==='en'?'En':'Zh')]);});
+  document.documentElement.lang=language==='en'?'en':'zh-Hant';
 }
 export function mountLanguageControls(host){
   if(!host||host.querySelector(':scope > .site-language'))return;
-  const control=document.createElement('div');control.className='site-language';control.setAttribute('role','group');control.setAttribute('aria-label','Language / 語言');
-  control.innerHTML='<button type="button" data-case-language="zh" lang="zh-Hant">繁中</button><button type="button" data-case-language="en" lang="en">EN</button><span data-language-status role="status" hidden></span>';
+  const control=document.createElement('div');control.className='site-language';control.setAttribute('role','group');control.setAttribute('aria-label',language==='en'?'Language':'語言');
+  control.innerHTML='<button type="button" data-case-language="zh" lang="zh-Hant">'+(language==='en'?'ZH':'繁中')+'</button><button type="button" data-case-language="en" lang="en">EN</button><span data-language-status role="status" hidden></span>';
   control.addEventListener('click',event=>{const button=event.target.closest('[data-case-language]');if(!button)return;const next=button.dataset.caseLanguage;if(next===language)return;language=next;storage.set(next);const url=new URL(location.href);url.searchParams.set('lang',next);history.replaceState(history.state,'',url);sync();showLanguageAvailability(false);for(const callback of subscribers)Promise.resolve(callback(next)).catch(()=>showLanguageAvailability(false));});
-  const close=host.querySelector('[data-close]');if(close)host.insertBefore(control,close);else host.append(control);controls.add(control);sync();showLanguageAvailability(false);
+  const close=host.querySelector('[data-close]');if(close)host.insertBefore(control,close);else host.append(control);controls.add(control);sync();showLanguageAvailability(!host.matches('.pf-shell-toolbar'));
   if(host.matches('.pf-shell-toolbar')){const scope=host.closest('dialog')||document.documentElement;const measure=()=>{const height=host.getBoundingClientRect().height;if(height>0)scope.style.setProperty('--case-toolbar-height',height+'px');};new ResizeObserver(measure).observe(host);measure();}
 }

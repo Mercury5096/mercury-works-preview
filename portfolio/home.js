@@ -30,7 +30,7 @@ export async function initHome(){
     const params=new URLSearchParams(location.search);
     if(state.selectedUnits.size===1&&firstUnit)params.set('unit',firstUnit.slice(1).padStart(2,'0'));
     else params.delete('unit');
-    if(state.locale==='en')params.set('lang','en');
+    if(state.locale==='en')params.set('lang','en');else params.delete('lang');
     const q=params.toString();
     return `${base}${q?'?'+q:''}#works`;
   }
@@ -109,7 +109,7 @@ export async function initHome(){
           </div>
           <p class="cw-guide-banner" data-cw-guide><span class="cw-guide-mark" aria-hidden="true">✦</span><span data-cw-guide-text>${e(t.astroGuide)}</span></p>
           <div class="cw-svg-wrap">
-            <svg class="cw-svg" viewBox="100 16 500 478" role="group" aria-label="Connected Works Constellation">
+            <svg class="cw-svg" viewBox="100 16 500 478" role="group" aria-label="Connected Works Constellation" data-cw-constellation>
               <defs>
                 <filter id="cwNodeGlow" x="-40%" y="-40%" width="180%" height="180%">
                   <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#C85A32" flood-opacity="0.34"/>
@@ -171,6 +171,7 @@ export async function initHome(){
     const ls=mount.querySelector('[data-cw-leg-secondary]');if(ls)ls.textContent=t.legendSecondary;
     const li=mount.querySelector('[data-cw-leg-idle]');if(li)li.textContent=t.legendIdle;
     const guide=mount.querySelector('[data-cw-guide-text]');if(guide)guide.textContent=t.astroGuide;
+    const constellation=mount.querySelector('[data-cw-constellation]');if(constellation)constellation.setAttribute('aria-label',t.constellationAria);
 
     const visible=filterAndOrderCases(cases,state.selectedUnits);
     const statusEl=mount.querySelector('[data-cw-status]');
@@ -303,7 +304,14 @@ export async function initHome(){
       await ensureLocaleIndex(target);
       state.locale=target;
       syncUI();
-    }catch{}
+    }catch{
+      if(target==='en'){
+        state.locale='en';
+        const list=mount.querySelector('[data-cw-list]'),status=mount.querySelector('[data-cw-status]');
+        if(list)list.innerHTML='<p class="cw-empty">The English case index is not available yet.</p>';
+        if(status)status.textContent='English content could not be loaded. Please try again later.';
+      }
+    }
   });
 
   addEventListener('popstate',async event=>{
@@ -331,7 +339,7 @@ export async function initHome(){
     history.replaceState({kind:'home',selectedUnits:[...state.selectedUnits],activeCaseId:state.activeCaseId},'',location.href);
   }catch{
     started=false;
-    mount.innerHTML='<p role="alert">作品索引暫時無法載入。</p><button type="button" data-index-retry>重新載入</button>';
+    mount.innerHTML=state.locale==='en'?'<p role="alert">The works index could not be loaded.</p><button type="button" data-index-retry>Try again</button>':'<p role="alert">作品索引暫時無法載入。</p><button type="button" data-index-retry>重新載入</button>';
     mount.querySelector('button').addEventListener('click',()=>location.reload());
     return;
   }

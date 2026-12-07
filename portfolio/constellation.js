@@ -19,6 +19,9 @@ export const cwCopy={
     legendPrimary:'主導核心',
     legendSecondary:'關聯支援',
     legendIdle:'點擊節點篩選',
+    constellationAria:'能力星盤。可選取一個或多個能力節點，以 OR 聯集方式篩選相關作品。',
+    nodeSelected:'已選取；再次啟用可取消篩選',
+    nodeUnselected:'未選取；啟用以加入 OR 篩選',
     showAll:n=>`重置／顯示全部（${n}）`,
     statusAll:n=>`全部有效案例 · 共 <strong>${n}</strong> 案`,
     statusFilter:(labels,count)=>`能力篩選（OR）：${labels} · 符合 <strong>${count}</strong> 案`,
@@ -31,7 +34,7 @@ export const cwCopy={
     dialIdleSub:n=>`6 大能力 · ${n} 件案例`,
     dialFilterTop:'CAPABILITY UNION',
     dialFilterCount:n=>`符合 ${n} 件跨界案例`,
-    astroGuide:'操作引導：點選能力星球可複選篩選作品（OR 聯集）；點選右側作品可同步點亮對應能力。',
+    astroGuide:'操作引導：可選取一個或多個能力節點；符合任一能力的作品都會顯示（OR 聯集）。再次點選已選節點可取消該篩選；點選作品卡可點亮對應能力，按「重置／顯示全部」清除篩選。',
     empty:'目前沒有符合條件的作品。'
   },
   en:{
@@ -42,7 +45,10 @@ export const cwCopy={
     astroKicker:'EDITORIAL CONSTELLATION',
     legendPrimary:'Primary',
     legendSecondary:'Supporting',
-    legendIdle:'Click Node to Filter',
+    legendIdle:'Select nodes to filter',
+    constellationAria:'Connected Works capability constellation. Select one or more capability nodes to filter matching work using OR logic.',
+    nodeSelected:'Selected; activate again to remove this filter',
+    nodeUnselected:'Not selected; activate to add this capability to the OR filter',
     showAll:n=>`Reset / Show All (${n})`,
     statusAll:n=>`All Active Cases · <strong>${n}</strong> Works`,
     statusFilter:(labels,count)=>`Union Filter (OR): ${labels} · <strong>${count}</strong> Matching`,
@@ -55,7 +61,7 @@ export const cwCopy={
     dialIdleSub:n=>`6 Disciplines · ${n} Works`,
     dialFilterTop:'CAPABILITY UNION',
     dialFilterCount:n=>`${n} Matching Works`,
-    astroGuide:'How to explore: Select capability nodes for OR multi-select filtering; click any work card to light its capabilities.',
+    astroGuide:'How to explore: Select one or more capability nodes to show works matching any selected capability (OR logic). Select a chosen node again to remove it. Choose a work card to highlight its capabilities, or use Reset / Show All to clear filters.',
     empty:'No matching works found.'
   }
 };
@@ -113,6 +119,7 @@ export function renderAstrolabeInterior(cases,state,base){
     return {
       ...meta,
       label:lang==='en'?u.en:u.zh,
+      note:lang==='en'?u.noteEn:u.note,
       rad,
       x:cx+orbitR*Math.cos(rad),
       y:cy+orbitR*Math.sin(rad)
@@ -161,7 +168,8 @@ export function renderAstrolabeInterior(cases,state,base){
     const pillFill=isStrong?'#C85A32':(isLit?'#2F5C62':'rgba(246,244,239,0.95)');
     const pillStroke=isStrong?'#C85A32':(isLit?'#2F5C62':'#DCD6CA');
     const pillText=isLit?'#F6F4EF':'#4E4A42';
-    return `<g class="cw-node" data-cw-node="${node.id}" data-state="${st||'idle'}" role="button" tabindex="0" aria-pressed="${isSelectedFilter}" aria-label="${e(node.id)} ${e(node.label)}" style="opacity:${dimmed?'0.38':'1'}"${isStrong?' filter="url(#cwNodeGlow)"':''}>
+    return `<g class="cw-node" data-cw-node="${node.id}" data-state="${st||'idle'}" role="button" tabindex="0" aria-pressed="${isSelectedFilter}" aria-label="${e(node.id)} ${e(node.label)}. ${e(node.note)} ${e(isSelectedFilter?t.nodeSelected:t.nodeUnselected)}" style="opacity:${dimmed?'0.38':'1'}"${isStrong?' filter="url(#cwNodeGlow)"':''}>
+      <title>${e(node.label)}: ${e(node.note)}</title>
       <circle class="cw-node-hit" cx="${node.x.toFixed(1)}" cy="${node.y.toFixed(1)}" r="44"/>
       <circle class="cw-node-outer" cx="${node.x.toFixed(1)}" cy="${node.y.toFixed(1)}" r="${isStrong?34:31}" fill="${outerFill}" stroke="${strokeColor}" stroke-width="${isStrong?1.8:1.1}"/>
       <circle class="cw-node-inner" cx="${node.x.toFixed(1)}" cy="${node.y.toFixed(1)}" r="${isStrong?27:25}" fill="#F6F4EF" stroke="${isLit?strokeColor:'#E2DDD5'}" stroke-width="${isLit?1.35:0.9}"/>
@@ -208,6 +216,7 @@ export function renderWorksCards(visibleCases,state,base){
         <div class="cw-card-thumb">${c.cover?`<img src="${e(c.cover)}" width="112" height="84" loading="lazy" decoding="async" alt="">`:'<span>—</span>'}</div>
         <div class="cw-card-main">
           <div class="cw-card-id-row"><span class="cw-card-id">${e(c.id)}</span><span class="cw-card-tier">${e(c.tier)}</span></div>
+          ${c.subtitle?`<p class="cw-card-subtitle">${e(c.subtitle)}</p>`:''}
           <h3 class="cw-card-title">${e(c.title)}</h3>
         </div>
         <a class="cw-open-btn" data-open-case="${e(c.id)}" href="${e(caseURL(c.id,'showcase',base))}">${e(t.openCase)}</a>

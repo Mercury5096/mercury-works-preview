@@ -4,7 +4,7 @@ import {orderEvidence,layoutEvidence} from './evidence-layout.js';
 const text={zh:{title:'原始作品檔案',more:'顯示更多',all:'已顯示全部',count:(shown,total)=>`已顯示 ${shown} / ${total} 張`},en:{title:'Original Work Archive',more:'Show More',all:'All images shown',count:(shown,total)=>`${shown} of ${total} images shown`}};
 const natureLabels={zh:{'finished-work':'實際完成品','work-record':'真實工作紀錄',process:'創作過程',concept:'Concept Presentation'},en:{'finished-work':'Original Artwork','work-record':'Work Record',process:'Creative Process',concept:'Concept Presentation'}};
 export {natureLabels as evidenceNatureLabels};
-function localized(group,locale,key){return group.locales?.[locale]?.[key]||group.locales?.zh?.[key]||'';}
+function localized(group,locale,key){return locale==='en'?(group.locales?.en?.[key]||''):(group.locales?.zh?.[key]||'');}
 function tile(a,prefix){
   const candidates=[...new Map([[Math.min(a.width,420),a.thumb],[Math.min(a.width,1200),a.src]]).entries()];
   return `<figure class="ae-item" data-evidence-item="${e(a.id)}" style="--ae-ratio:${a.width/a.height}"><button type="button" data-evidence-lightbox="${e(a.id)}" data-evidence-group="${e(prefix)}" aria-label="${e(a.alt)}"><img src="${e(a.thumb)}" srcset="${candidates.map(([w,url])=>`${e(url)} ${w}w`).join(', ')}" sizes="(max-width:767px) 45vw, 240px" width="${a.width}" height="${a.height}" loading="lazy" decoding="async" alt="${e(a.alt)}" style="max-width:min(100%,${a.width}px);max-height:min(100%,${a.height}px)"></button>${a.caption?`<figcaption>${e(a.caption)}</figcaption>`:''}</figure>`;

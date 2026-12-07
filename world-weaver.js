@@ -2,11 +2,11 @@ import {createWorldSession} from './world-state.js';
 export const worldNames=['WW-01-open.webp','WW-02-guide.webp','WW-03-embrace.webp','WW-Book-closed.webp','WW-Book-open.webp','WW-Elem-01-world.webp','WW-Elem-02-hengdeng.webp','WW-Elem-03-relic.webp'];
 export const worldAssets=worldNames.map(n=>'/mercury-works-preview/web-assets/characters/MercuryPic/World-Weaver/'+n);
 const copy=[
-  {zh:['世界與舞台','《獵影》・東方奇幻世界觀','先創造一個世界，讓故事有地方發生。'],en:['Worlds & stages','Inspired by《獵影》','Build a world where stories can unfold.']},
-  {zh:['人物與靈魂','《衡燈問世》・衡燈','賦予角色性格、信念，以及必須面對的矛盾。'],en:['Characters & souls','《衡燈問世》 · Hengdeng','Give characters beliefs, personalities, and conflicts to confront.']},
-  {zh:['規則與道具','《衡燈問世》・衡杖','每一件道具，都可以藏著推動故事的規則。'],en:['Rules & artifacts','《衡燈問世》 · The balance staff','Every artifact can carry a rule that shapes the story.']}
+  {zh:['世界與舞台','《獵影》・東方奇幻世界觀','先創造一個世界，讓故事有地方發生。'],en:['Worlds & stages','Inspired by Lieying','Build a world where stories can unfold.']},
+  {zh:['人物與靈魂','《衡燈問世》・衡燈','賦予角色性格、信念，以及必須面對的矛盾。'],en:['Characters & souls','Hengdeng · Character design','Give characters beliefs, personalities, and conflicts to confront.']},
+  {zh:['規則與道具','《衡燈問世》・衡杖','每一件道具，都可以藏著推動故事的規則。'],en:['Rules & artifacts','Hengdeng · The Balance Staff','Every artifact can carry a rule that shapes the story.']}
 ];
-export function createWorldTheatre({hero,track,character,image,bounds,measure,setPose,reduced,isStage,isActive,requestAction,announce,setAction}){
+export function createWorldTheatre({hero,track,character,image,bounds,measure,setPose,reduced,isStage,isActive,requestAction,announce,setAction,locale='zh'}){
   const root=document.createElement('div');root.className='ww-layer';root.id='world-theatre';root.hidden=true;
   root.innerHTML=`    <span class="ww-book" id="ww-book" role="button" tabindex="0" aria-label="喚醒故事書">
       <span class="ww-book-closed ww-book-image"><img src="${worldAssets[3]}" alt=""/></span>
@@ -28,7 +28,7 @@ export function createWorldTheatre({hero,track,character,image,bounds,measure,se
   const elements=[...root.querySelectorAll('.ww-element')],card=root.querySelector('.ww-card'),controls=root.querySelector('.ww-controls'),ending=root.querySelector('.ww-ending'),dust=root.querySelector('.ww-dust');
   const ghost=document.createElement('img');ghost.className='ww-pose-ghost';ghost.alt='';ghost.hidden=true;ghost.setAttribute('aria-hidden','true');
   character.querySelector('.character-image-box').append(ghost);
-  let ready=false,arrived=false,epoch=0,language=document.documentElement.lang.startsWith('en')?'en':'zh',lastElement=0;
+  let ready=false,arrived=false,epoch=0,language=locale==='en'?'en':'zh',lastElement=0;
   const animations=new Set();
   function anim(node,frames,ms,after,easing='cubic-bezier(.22,.61,.36,1)'){
     if(reduced()){Object.assign(node.style,Object.fromEntries(Object.entries(frames.at(-1)).filter(([k])=>k!=='offset')));after?.();return;}
@@ -105,6 +105,10 @@ export function createWorldTheatre({hero,track,character,image,bounds,measure,se
   }
   function labels(){
     root.querySelector('.ww-finish').textContent=language==='en'?'Close & keep this world':'闔書，收藏世界';
+    root.querySelector('.ww-elements').setAttribute('aria-label',language==='en'?'Explore three story elements':'探索三個故事元素');
+    root.querySelector('.ww-controls').setAttribute('aria-label',language==='en'?'Story exploration controls':'故事探索操作');
+    root.querySelector('.ww-ending').setAttribute('aria-label',language==='en'?'Every world begins with a story.':'每一個世界，都始於一個故事。');
+    const endingNote=root.querySelector('.ww-ending small');if(endingNote){endingNote.hidden=language==='en';endingNote.style.display=language==='en'?'none':'';}
     const idle=['idle','embraced'].includes(session.phase),replay=session.phase==='embraced';
     book.setAttribute('aria-label',language==='en'?(replay?'Explore this story again':idle?'Awaken the storybook':'Close this storybook'):(replay?'再次開書探索':idle?'喚醒故事書':'闔書收藏世界'));
     if(isActive()&&replay)character.setAttribute('aria-label',language==='en'?'Mercury: explore this story again':'Mercury：再次開書探索');
@@ -162,7 +166,7 @@ export function createWorldTheatre({hero,track,character,image,bounds,measure,se
     else if(type==='embrace')embrace();
     else if(type==='embrace-pose')crossPose(18);
     else if(type==='complete'){
-      book.hidden=true;ghost.hidden=true;setPose(18);image.style.opacity='1';ending.hidden=false;layout();labels();character.focus({preventScroll:true});announce('Every world begins with a story. 每一個世界，都始於一個故事。');
+      book.hidden=true;ghost.hidden=true;setPose(18);image.style.opacity='1';ending.hidden=false;layout();labels();character.focus({preventScroll:true});announce(language==='en'?'Every world begins with a story.':'每一個世界，都始於一個故事。');
     }else if(type==='replay'){moveBookToStage();}
     else if(type==='reset'){
       arrived=false;delete hero.dataset.worldArrival;clearAnimations();book.style.transition='none';stageBook();book.classList.remove('is-open');book.style.transform='';card.hidden=true;controls.hidden=true;ending.hidden=true;

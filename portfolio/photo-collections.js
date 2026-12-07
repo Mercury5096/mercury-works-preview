@@ -1,15 +1,44 @@
 import {escapeHTML as e} from './model.js';
-const angles=[-9,6,-4,10,-7,3];
-function assetsFor(g,index){const ids=new Set(g.collections[index]?.assetIds||[]);return g.assets.filter(a=>ids.has(a.id));}
-function cards(assets,prefix,collection){return assets.map((a,i)=>`<figure class="ps-card" data-ps-card><button type="button" data-evidence-lightbox="${e(a.id)}" data-evidence-group="${e(prefix)}" data-evidence-collection="${e(collection)}" aria-label="${e(a.alt)}"><img src="${e(a.thumb)}" width="${a.width}" height="${a.height}" loading="lazy" decoding="async" alt="${e(a.alt)}"></button><figcaption>${e(a.caption||a.alt)}${a.credit?`<span>${e(a.credit)}</span>`:''}</figcaption></figure>`).join('');}
-export function renderPhotoCollections(g,prefix,locale){const l=g.locales[locale]||g.locales.zh,first=g.collections[0],assets=assetsFor(g,0);return `<section class="ae-gallery ps-gallery pc-gallery" data-photo-stack="${e(prefix)}" data-photo-collections="${e(prefix)}" data-pc-index="0" data-ps-open="false" aria-labelledby="${prefix}-title"><header class="ae-heading"><h3 id="${prefix}-title">${e(l.title)}</h3><p>${e(l.description)}</p></header><div class="pc-region-control"><label for="${prefix}-region">選擇地區</label><select id="${prefix}-region" data-pc-region>${g.collections.map((v,i)=>`<option value="${i}">${e(v.title)} · ${v.assetIds.length} 張</option>`).join('')}</select></div><div class="ps-controls"><button type="button" data-ps-toggle aria-expanded="false" aria-controls="${prefix}-grid">展開插畫</button><div><button type="button" data-pc-prev>上一地區</button><span data-ps-count role="status" aria-live="polite"></span><button type="button" data-pc-next>下一地區</button></div></div><div class="ps-stage pc-stage" id="${prefix}-grid" data-card-count="${assets.length}" style="--pc-columns:${assets.length}">${cards(assets,prefix,first.id)}</div><p class="pc-hint">點擊插畫堆展開；展開後可逐張放大。</p></section>`;}
-export function bindPhotoCollections(root,c){const cleanup=[];
- for(const g of c.evidenceGalleries||[]){if(!g.collections?.length)continue;const prefix=`ae-${c.id.toLowerCase()}-${g.id}`,host=[...root.querySelectorAll('[data-photo-collections]')].find(n=>n.dataset.photoCollections===prefix);if(!host)continue;const stage=host.querySelector('.pc-stage'),toggle=host.querySelector('[data-ps-toggle]'),select=host.querySelector('[data-pc-region]'),reduce=matchMedia('(prefers-reduced-motion:reduce)');let animations=[],raf=null,disposed=false;
-  const stop=()=>{animations.forEach(a=>a.cancel());animations=[];};
-  function position(){if(disposed||!stage.getBoundingClientRect().width)return;stop();const rect=stage.getBoundingClientRect(),open=host.dataset.psOpen==='true',middle=(stage.children.length-1)/2;for(const [i,card] of [...stage.children].entries()){const x=(rect.width-card.offsetWidth)/2-card.offsetLeft+(i-middle)*4,y=(rect.height-card.offsetHeight)/2-card.offsetTop+(i-middle)*3;card.style.transform=open?'none':`translate(${x}px,${y}px) rotate(${angles[i]}deg)`;card.style.zIndex=open?'auto':String(i+1);card.querySelector('button').tabIndex=open?0:-1;}toggle.setAttribute('aria-expanded',String(open));toggle.textContent=open?'收回插畫':'展開插畫';}
-  function open(value){const before=[...stage.children].map(n=>getComputedStyle(n).transform);stop();host.dataset.psOpen=String(value);position();if(!reduce.matches)for(const [i,card] of [...stage.children].entries())animations.push(card.animate([{transform:before[i]},{transform:card.style.transform}],{duration:700,delay:i*40,easing:'cubic-bezier(.45,0,.25,1)',fill:'backwards'}));}
-  function show(index){index=Math.max(0,Math.min(g.collections.length-1,index));stop();host.dataset.pcIndex=String(index);select.value=String(index);const collection=g.collections[index],assets=assetsFor(g,index);stage.innerHTML=cards(assets,prefix,collection.id);stage.dataset.cardCount=String(assets.length);stage.style.setProperty('--pc-columns',assets.length);host.querySelector('[data-ps-count]').textContent=`${index+1} / ${g.collections.length} · ${assets.length} 張`;host.querySelector('[data-pc-prev]').disabled=index===0;host.querySelector('[data-pc-next]').disabled=index===g.collections.length-1;position();}
-  const click=event=>{if(event.target.closest('[data-ps-toggle]'))open(host.dataset.psOpen!=='true');else if(event.target.closest('[data-pc-prev]'))show(Number(host.dataset.pcIndex)-1);else if(event.target.closest('[data-pc-next]'))show(Number(host.dataset.pcIndex)+1);else if(event.target.closest('.pc-stage')&&host.dataset.psOpen!=='true'){event.preventDefault();event.stopPropagation();open(true);}},change=()=>show(Number(select.value)),key=event=>{if(event.key==='Escape'&&host.dataset.psOpen==='true'){event.preventDefault();event.stopPropagation();open(false);toggle.focus({preventScroll:true});}};
-  const observer=new ResizeObserver(()=>{if(raf!==null)cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{raf=null;position();});});observer.observe(stage);host.addEventListener('click',click);host.addEventListener('keydown',key);select.addEventListener('change',change);reduce.addEventListener('change',position);show(Number(host.dataset.pcIndex)||0);cleanup.push(()=>{disposed=true;stop();observer.disconnect();if(raf!==null)cancelAnimationFrame(raf);host.removeEventListener('click',click);host.removeEventListener('keydown',key);select.removeEventListener('change',change);reduce.removeEventListener('change',position);});
- }return()=>cleanup.forEach(fn=>fn());
+
+const ui={
+  zh:{
+    title:'美食插畫原稿',
+    description:'Mercury 繪製的 41 張馬來西亞美食插畫，依序展開陳列；點擊任一圖卡可放大檢視細節。',
+    count:n=>`共 ${n} 張美食插畫`
+  },
+  en:{
+    title:'Food Illustrations',
+    description:'A curated wall of 41 original food illustrations across Malaysia. Click any card to inspect full details.',
+    count:n=>`${n} Food Illustrations`
+  }
+};
+
+function wallCards(assets,prefix){
+  return assets.map(a=>`<figure class="pc-wall-card" data-ps-card>
+    <button type="button" class="pc-wall-btn" data-evidence-lightbox="${e(a.id)}" data-evidence-group="${e(prefix)}" aria-label="${e(a.alt)}">
+      <img src="${e(a.thumb)}" width="${a.width}" height="${a.height}" loading="lazy" decoding="async" alt="${e(a.alt)}">
+    </button>
+    <figcaption class="pc-wall-caption">${e(a.caption||a.alt)}</figcaption>
+  </figure>`).join('');
+}
+
+export function renderPhotoCollections(g,prefix,locale){
+  const en=locale==='en',t=ui[en?'en':'zh'];
+  const l=en
+    ?{title:g.locales?.en?.title||t.title,description:g.locales?.en?.description||t.description}
+    :{title:g.locales?.zh?.title||t.title,description:t.description};
+  return `<section class="ae-gallery pc-wall-gallery" data-photo-collections="${e(prefix)}" aria-labelledby="${prefix}-title">
+    <header class="ae-heading pc-wall-head">
+      <div>
+        <h3 id="${prefix}-title">${e(l.title)}</h3>
+        <p>${e(l.description)}</p>
+      </div>
+      <span class="pc-wall-count">${e(t.count(g.assets.length))}</span>
+    </header>
+    <div class="pc-wall-grid" id="${prefix}-grid">${wallCards(g.assets,prefix)}</div>
+  </section>`;
+}
+
+export function bindPhotoCollections(){
+  return ()=>{};
 }

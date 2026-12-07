@@ -1,12 +1,12 @@
 // Shared, pure contracts: no internal Registry or private source is imported here.
 export const units = [
-  ['U1','Publishing & Content','出版與內容策劃','讓內容找到合適的形式。'],
-  ['U2','Story & Original IP','原創敘事與世界觀','從角色與故事，展開一個世界。'],
-  ['U3','Cross-media Production','跨媒介視覺與製作','讓作品在不同媒介裡說話。'],
-  ['U4','Creative Operations','創意營運與專案統籌','把想法、分工與交付接起來。'],
-  ['U5','AI Workflow & Research','AI 工作流與研究','探索方法，也負責驗證。'],
-  ['U6','Digital Product Practice','數位產品與互動實作','讓構想成為可操作的體驗。']
-].map(([id,en,zh,note])=>({id,en,zh,note}));
+  ['U1','Publishing & Content','出版與內容策劃','讓內容找到合適的形式。','Shape content into the right format for its audience and purpose.'],
+  ['U2','Story & Original IP','原創敘事與世界觀','從角色與故事，展開一個世界。','Build original stories, characters and worlds with coherent rules.'],
+  ['U3','Cross-media Production','跨媒介視覺與製作','讓作品在不同媒介裡說話。','Translate ideas into visual work and experiences across media.'],
+  ['U4','Creative Operations','創意營運與專案統籌','把想法、分工與交付接起來。','Connect ideas, people, schedules and delivery into a workable process.'],
+  ['U5','AI Workflow & Research','AI 工作流與研究','探索方法，也負責驗證。','Explore AI-assisted methods, design workflows and validate the results.'],
+  ['U6','Digital Product Practice','數位產品與互動實作','讓構想成為可操作的體驗。','Turn concepts into usable digital products and interactive experiences.']
+].map(([id,en,zh,note,noteEn])=>({id,en,zh,note,noteEn}));
 export const moduleNames = {'01':'接觸印樣燈箱','02':'無酸卡紙襯底','03':'多軌影音與互動放映框','04':'彈性數位產品框','05':'編輯數據與文件卡'};
 export const escapeHTML = value => String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function baseURL(value='/'){ return '/'+value.split('/').filter(Boolean).join('/')+(value.split('/').filter(Boolean).length?'/':''); }

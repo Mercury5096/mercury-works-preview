@@ -2,7 +2,7 @@ import {builderAssets,builderForms,builderMeanings,formOrder} from './builder-co
 import {createBuilderSession} from './builder-state.js';
 export {builderAssets};
 const icons={heart:'<path d="M12 20 3.6 11.6C-2 6 6-1 12 5c6-6 14 1 8.4 6.6Z"/>',house:'<path d="m2 11 10-9 10 9M5 9v13h14V9M10 22v-7h4v7"/>',rocket:'<path d="M8 16C5 9 9 4 17 2c3 8-2 13-9 14ZM8 11l-5 2-1 6 6-3m5-3-2 7 6-1 2-6M6 18l-3 4"/><circle cx="13" cy="7" r="2"/>'};
-export function createBuilderTheatre({hero,track,character,image,bounds,measure,setPose,reduced,isStage,isActive,requestAction,announce,setAction,line}){
+export function createBuilderTheatre({hero,track,character,image,bounds,measure,setPose,reduced,isStage,isActive,requestAction,announce,setAction,line,locale='zh'}){
   const root=document.createElement('div');root.id='builder-theatre';root.className='builder-layer';root.hidden=true;
   root.innerHTML=`<button type="button" class="builder-pile" aria-label="點積木，選擇要組裝的構想" aria-expanded="false" aria-controls="builder-picker">${builderAssets.slice(5,11).map((s,i)=>`<span class="builder-loose" data-kind="${i}"><img src="${s}" alt=""></span>`).join('')}</button>
   <div class="builder-picker" id="builder-picker" role="group" aria-label="選擇組裝目標" hidden>${formOrder.map(f=>`<button type="button" class="builder-target" data-form="${f}" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true">${icons[f]}</svg><span></span><i aria-hidden="true"></i></button>`).join('')}<button type="button" class="builder-disassemble" hidden></button></div>
@@ -12,7 +12,7 @@ export function createBuilderTheatre({hero,track,character,image,bounds,measure,
   const pile=root.querySelector('.builder-pile'),loose=[...pile.children],workspace=root.querySelector('.builder-workspace'),outline=root.querySelector('.builder-outline'),parts=root.querySelector('.builder-pieces'),feedback=root.querySelector('.builder-feedback'),effects=root.querySelector('.builder-effects'),scan=root.querySelector('.builder-house-scan'),exhaust=root.querySelector('.builder-exhaust'),launchButton=root.querySelector('.builder-launch'),dismantleButton=root.querySelector('.builder-disassemble');
   const picker=root.querySelector('.builder-picker'),ending=root.querySelector('.builder-ending');
   const handOverlay=document.createElement('img');handOverlay.src=builderAssets[4];handOverlay.alt='';handOverlay.className='builder-hand-overlay';handOverlay.hidden=true;handOverlay.setAttribute('aria-hidden','true');character.querySelector('.character-image-box').append(handOverlay);
-  let ready=false,arrived=false,epoch=0,language=document.documentElement.lang.startsWith('en')?'en':'zh',pieces=[],held=null,carryOffset=0,launched=false,revealed=false;
+  let ready=false,arrived=false,epoch=0,language=locale==='en'?'en':'zh',pieces=[],held=null,carryOffset=0,launched=false,revealed=false;
   const animations=new Set(),nodeVersions=new WeakMap();
   function cancelNode(node){nodeVersions.set(node,(nodeVersions.get(node)||0)+1);node.getAnimations().forEach(a=>{a.cancel();animations.delete(a);});}
   const text=(zh,en)=>language==='en'?en:zh;

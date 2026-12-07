@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-07T00:13:03.501Z",
+  "generatedAt": "2026-12-07T07:52:31.197Z",
   "mode": "m4-preview",
   "sourceProfile": "https://mercury5096.github.io/mercury-lab/ai-profile.json",
   "siteUrl": "https://mercury5096.github.io/mercury-works-preview/",
@@ -11,6 +11,10 @@
       "name": {
         "zh": "食譜系列出版",
         "en": "Cookbook Publishing Series"
+      },
+      "subtitle": {
+        "zh": "",
+        "en": ""
       },
       "category": "Publishing & Content Operations",
       "summary": {
@@ -38,12 +42,12 @@
         "en": "Cookbook publications, series layouts, interview and photography materials, and production delivery"
       },
       "collaboration": {
-        "zh": "Mercury、編輯同事、外包廚師、外包攝影團隊及資方／印刷廠共同協作，各自權責分列。",
-        "en": "Delivered in collaboration with Mercury, an editorial colleague, outsourced chefs, an outsourced photography team and the client / printer, with responsibilities defined by role."
+        "zh": "Mercury 與編輯 Stephanie Lim、外包廚師及外包攝影團隊共同協作；資方／印刷廠負責印刷與發行，各自權責分列。",
+        "en": "Mercury collaborated with editor Stephanie Lim, outsourced chefs and an outsourced photography team. The client / printer handled printing and distribution."
       },
       "boundaries": {
-        "zh": "編輯同事負責中英文食譜翻譯與編輯；資方負責印刷與發行。",
-        "en": "The editorial colleague handled Chinese/English recipe translation and editing; the client handled printing and distribution."
+        "zh": "編輯 Stephanie Lim 負責中英文食譜翻譯與編輯；資方負責印刷與發行。",
+        "en": "Editor Stephanie Lim handled Chinese/English recipe translation and editing; the client handled printing and distribution."
       },
       "capabilities": {
         "all": [
@@ -105,6 +109,10 @@
       "name": {
         "zh": "美味風采",
         "en": "Mei Wei Feng Cai Magazine"
+      },
+      "subtitle": {
+        "zh": "",
+        "en": ""
       },
       "category": "Magazine Publishing",
       "summary": {
@@ -184,10 +192,14 @@
         "zh": "原創世界觀與系列 IP",
         "en": "Original Worlds & Series IP"
       },
+      "subtitle": {
+        "zh": "",
+        "en": ""
+      },
       "category": "Original Fiction & IP",
       "summary": {
         "zh": "以《封神之狩》4 本與《獵影》3 本的出版作品，呈現系列世界觀、核心角色設定與長篇小說創作。",
-        "en": "A series of original fiction spanning the four-volume *封神之狩* and its three-volume prequel series *獵影*, built around interconnected worldbuilding, character development and long-form storytelling."
+        "en": "A series of original fiction spanning the four-volume *Fengshen Zhishou* and its three-volume prequel series *Lieying*, built around interconnected worldbuilding, character development and long-form storytelling."
       },
       "showcase": {
         "zh": "Mercury 從世界觀架構與角色關係出發，發展連結多冊作品的原創故事。系列創作涵蓋核心角色設定、長篇情節推進與出版文本，讓不同作品共享同一創作脈絡，又各自保有完整的閱讀篇章。",
@@ -203,19 +215,19 @@
       },
       "completion": {
         "zh": "《封神之狩》四冊與《獵影》三冊出版作品",
-        "en": "Four published volumes of 封神之狩 and three of 獵影"
+        "en": "Four published volumes of Fengshen Zhishou and three of Lieying"
       },
       "deliverables": {
         "zh": "《封神之狩》四冊、《獵影》三冊小說文本及系列角色設定",
-        "en": "Four volumes of 封神之狩, three volumes of 獵影, and related character development"
+        "en": "Four volumes of Fengshen Zhishou, three volumes of Lieying, and related character development"
       },
       "collaboration": {
         "zh": "出版社：普天出版／凌雲文創有限公司；《封神之狩》繪師及人物設定繪師：九月紫；《獵影》繪師：雷思利。",
-        "en": "《封神之狩》 was published by 普天出版／凌雲文創有限公司, with cover and character design by 九月紫. Illustration for 《獵影》 was by 雷思利."
+        "en": "*Fengshen Zhishou* was published by Putian Publishing / Lingyun Cultural & Creative Co., Ltd., with cover and character design by Jiuyuezi. Illustration for *Lieying* was by Lei Sili."
       },
       "boundaries": {
         "zh": "《封神之狩》封面及人物設定繪師為九月紫；《獵影》繪師為雷思利。",
-        "en": "Cover and character design for 《封神之狩》 were by 九月紫; illustration for 《獵影》 was by 雷思利."
+        "en": "Cover and character design for *Fengshen Zhishou* were by Jiuyuezi; illustration for *Lieying* was by Lei Sili."
       },
       "capabilities": {
         "all": [
@@ -272,6 +284,10 @@
         "zh": "商業及獨立小說出版",
         "en": "Commercial & Independent Novel Publishing"
       },
+      "subtitle": {
+        "zh": "",
+        "en": ""
+      },
       "category": "Publishing & Writing",
       "summary": {
         "zh": "累積出版超過 20 本商業及獨立小說作品。Mercury 除了擔任小說作者外，亦負責編輯溝通、封面繪師對接及獨立出版全流程統籌。",
@@ -298,12 +314,12 @@
         "en": "More than 20 commercially and independently published novels"
       },
       "collaboration": {
-        "zh": "作者 Mercury（筆名：玖錚、水銀、墨甄）；合作出版單位包括普天出版、尖端出版、東販出版、平心出版、POPO 出版及大將出版等。",
-        "en": "Author: Mercury, publishing under the pen names 玖錚, 水銀 and 墨甄. Publishing partners included 普天出版, 尖端出版, 東販出版, 平心出版, POPO 出版 and 大將出版."
+        "zh": "作者 Mercury（筆名：玖錚、水銀、墨甄）；合作出版單位包括普天出版、尖端出版、東販出版、平心出版、POPO 出版及大將出版等。\n合作繪師：雷思利、九月紫、蕾拉、ZawarC、Mirro Ding、Ened。",
+        "en": "Author: Mercury (pen names: Jiu Zheng, Shuiyin and Mozhen). Publishing partners included Putian Publishing, Sharp Point Press, Tohan Publishing, Pingxin Publishing, POPO Publishing and Dajiang Publishing.\nCollaborating cover illustrators: Lei Sili, Jiuyuezi, Leila, ZawarC, Mirro Ding and Ened."
       },
       "boundaries": {
-        "zh": "20+ 本為商業及獨立小說的整體出版紀錄，涵蓋不同系列與出版合作。",
-        "en": "The 20+ figure represents the overall publishing record across commercial and independent fiction, including multiple series and publishing partnerships."
+        "zh": "20+ 本為整體商業及獨立小說出版紀錄，與 MW-003 展示的系列作品可能重疊，不可將兩案數量相加。合作繪師採集中署名，不逐本對應。",
+        "en": "The overall record of 20+ commercial and independently published novels may overlap with MW-003 and must not be added to that case's count. Illustrators are credited collectively rather than by title."
       },
       "capabilities": {
         "all": [
@@ -364,10 +380,14 @@
         "zh": "海外出版與版權授權",
         "en": "International Publishing & Rights Licensing"
       },
+      "subtitle": {
+        "zh": "",
+        "en": ""
+      },
       "category": "Rights & International Publishing",
       "summary": {
         "zh": "《餐桌上的愛情》泰文版已出版，《封神之狩》越南文版已授權出版；Mercury 負責著作授權與合作洽談。",
-        "en": "Extended original works into overseas publishing, with a Thai edition of *《餐桌上的愛情》* published and a Vietnamese-language publishing license secured for *《封神之狩》*."
+        "en": "Extended original works into overseas publishing, with a Thai edition of **Canzhuo Shang de Aiqing** published and a Vietnamese-language publishing license secured for **Fengshen Zhishou**."
       },
       "showcase": {
         "zh": "海外出版合作涵蓋泰國與越南兩個市場。Mercury 負責著作授權及合作洽談，讓既有中文作品得以進入不同語言的出版流程，延伸原創內容的跨市場發展。",
@@ -383,19 +403,19 @@
       },
       "completion": {
         "zh": "《餐桌上的愛情》泰文版出版及《封神之狩》越南文版授權合作",
-        "en": "Thai publication of 《餐桌上的愛情》 and Vietnamese-language licensing for 《封神之狩》"
+        "en": "Thai publication of *Canzhuo Shang de Aiqing* and Vietnamese-language licensing for *Fengshen Zhishou*"
       },
       "deliverables": {
         "zh": "泰文版《餐桌上的愛情》及《封神之狩》越南文版授權出版合作",
-        "en": "Thai edition of 《餐桌上的愛情》 and Vietnamese-language publishing license for 《封神之狩》"
+        "en": "Thai edition of *Canzhuo Shang de Aiqing* and Vietnamese-language publishing license for *Fengshen Zhishou*"
       },
       "collaboration": {
         "zh": "海外出版社與出版協力方",
-        "en": "The Thai edition of 《餐桌上的愛情》 was published by Deep Publishing. The Vietnamese-language edition of 《封神之狩》 was produced and distributed by Owlbooks in partnership with NXB Văn Học."
+        "en": "The Thai edition of *Canzhuo Shang de Aiqing* was published by Deep Publishing. The Vietnamese-language edition of *Fengshen Zhishou* was produced and distributed by Owlbooks in partnership with NXB Văn Học."
       },
       "boundaries": {
         "zh": "泰文版《餐桌上的愛情》由 Deep Publishing 出版；《封神之狩》越南文版由 Owlbooks 製作發行，合作出版社為 NXB Văn Học。",
-        "en": "The Thai edition of 《餐桌上的愛情》 was published by Deep Publishing. The Vietnamese-language edition of 《封神之狩》 was produced and distributed by Owlbooks in partnership with NXB Văn Học."
+        "en": "The Thai edition of *Canzhuo Shang de Aiqing* was published by Deep Publishing. The Vietnamese-language edition of *Fengshen Zhishou* was produced and distributed by Owlbooks in partnership with NXB Văn Học."
       },
       "capabilities": {
         "all": [
@@ -451,13 +471,17 @@
     {
       "id": "MW-006",
       "name": {
-        "zh": "雨停之前：AI 輔助開發戀愛遊戲",
-        "en": "Before the Rain Stops — AI-Assisted Dating Sim Development"
+        "zh": "雨停之前",
+        "en": "Before the Rain Stops"
+      },
+      "subtitle": {
+        "zh": "AI 輔助開發戀愛遊戲",
+        "en": "AI-Assisted Dating Sim Development"
       },
       "category": "AI-Assisted Game Development",
       "summary": {
-        "zh": "以戀愛視覺小說《雨停之前》驗證非程式背景創作者透過多模型 AI 分工開發遊戲的可行性。Mercury 主導機制規劃、需求與驗收，結合 GPT 企劃協作、Codex 程式實作及 Gemini 視覺生成，完成三階段互動敘事、好感度與多結局的可玩網頁原型。",
-        "en": "A playable dating-sim prototype exploring how a creator without a programming background can develop a game with a multi-model AI workflow. Mercury led the mechanics, requirements and acceptance, working with GPT, Codex and Gemini."
+        "zh": "以戀愛視覺小說《雨停之前》驗證非程式背景創作者透過多模型 AI 分工開發遊戲的可行性。Mercury 主導機制規劃、AI 工具分工與成果驗收，完成三階段互動敘事、好感度與多結局的可玩網頁原型。",
+        "en": "A playable dating-sim web prototype validating how a creator without a programming background can develop a game through a multi-model AI workflow. Mercury led mechanics planning, AI task allocation and acceptance, delivering three-stage interactive storytelling, relationship scoring and multiple endings."
       },
       "showcase": {
         "zh": "《雨停之前》以角色選擇與回合互動構成遊戲體驗，將流程拆分為三個階段，每階段十回合，透過玩家選項累積好感度，並設計 HE／BE 不同結局。Mercury 負責機制規劃、需求定義、AI 任務分工、素材整合與功能驗收，協同 GPT、Codex 及 Gemini 完成可操作的網頁原型。",
@@ -556,6 +580,10 @@
         "zh": "GSK 多品牌電商製作",
         "en": "GSK Multi-Brand E-commerce Visual Production"
       },
+      "subtitle": {
+        "zh": "",
+        "en": ""
+      },
       "category": "E-commerce Visual Production",
       "summary": {
         "zh": "負責 GSK 多品牌電商視覺製作，依不同產品線、市場與版位需求調整設計尺寸與呈現方式，並自主安排工作進度，確保任務準時交付。",
@@ -633,41 +661,45 @@
     {
       "id": "MW-008",
       "name": {
-        "zh": "AI 影片製作：衡燈問世與原創 IP 影音化",
-        "en": "AI Video Production — Hengdeng EP11 & Original-IP Adaptation"
+        "zh": "衡燈問世 EP11",
+        "en": "Hengdeng EP11"
+      },
+      "subtitle": {
+        "zh": "AI 影片製作與原創 IP 合作",
+        "en": "AI Video Production & Original-IP Collaboration"
       },
       "category": "AI Video Production",
       "summary": {
-        "zh": "以原創角色與短劇企劃完成《衡燈問世》EP11，結合 AI 影片生成、自製 TTS 與人工剪輯後製；另收錄與林詩芸聯合開發製作的《鬼面武士與千君》合作預告片，Mercury 負責劇本工作，兩案分開呈現與署名。",
-        "en": "Mercury led the creation of *Hengdeng* EP11, combining original character and short-form story development with AI-generated video, custom TTS and manual post-production. The portfolio also features a collaborative trailer for *The Faceless Samurai and Qian Jun*, co-developed and produced with Lin Shih-Yun, with Mercury responsible for the script."
+        "zh": "以原創角色與短劇企劃完成《衡燈問世》EP11，結合 AI 影片生成、自製 TTS 與人工剪輯後製；另收錄林詩芸獨立製作的《鬼面武士與千君》合作預告片，兩案分開呈現與署名。",
+        "en": "Mercury led the creation of Hengdeng EP11, combining original character and short-form story development with AI-generated video, custom TTS and manual post-production. The case also includes a separate The Faceless Samurai and Qian Jun trailer produced independently by Lin Shih-Yun, with credits kept distinct."
       },
       "showcase": {
         "zh": "《衡燈問世》EP11 由 Mercury 主導創意、角色設定與短篇敘事，使用 Flow 生成影片，並透過自製 TTS 處理跨片段配音，再以 Filmora 14 完成人工剪輯、字幕、音效與後製，整合成約 40 秒短篇成片。",
         "en": "For *Hengdeng* EP11, Mercury led the creative direction, character development and short-form narrative. Flow was used for video generation, while a custom TTS workflow helped maintain voice consistency across clips. Mercury then completed manual editing, subtitles, sound and post-production in Filmora 14, delivering an approximately 40-second short."
       },
       "role": {
-        "zh": "EP11：創意、AI 生成、TTS 協作與人工後製；合作預告片：與林詩芸聯合開發製作，由 Mercury 負責劇本工作。",
-        "en": "**Hengdeng EP11:** Mercury handled creative direction, character and short-form story development, AI image and video generation, TTS workflow collaboration, subtitles, sound, manual editing, post-production and final acceptance. **The Faceless Samurai and Qian Jun:** co-developed and produced with Lin Shih-Yun, with Mercury responsible for the script."
+        "zh": "《衡燈問世》EP11：Mercury 負責創意、角色與短劇企劃、AI 圖像及影片生成、配音工具協作、字幕音效、人工剪輯後製與成片驗收。《鬼面武士與千君》：Mercury 提供原創 IP 文字版角色設定，並檢視成片、提出意見；不主張該片的影音製作、分鏡或影片腳本工作。",
+        "en": "Hengdeng EP11: Mercury handled creative direction, character and short-form story development, AI image and video generation, TTS workflow collaboration, subtitles, sound, manual editing, post-production and final acceptance. The Faceless Samurai and Qian Jun: Mercury provided written character settings for the original IP and reviewed the finished trailer; Mercury does not claim responsibility for its audiovisual production, storyboard or video script."
       },
       "contribution": {
-        "zh": "EP11：創意、AI 生成、TTS 協作與人工後製；合作預告片：與林詩芸聯合開發製作，由 Mercury 負責劇本工作。",
-        "en": "**Hengdeng EP11:** Mercury handled creative direction, character and short-form story development, AI image and video generation, TTS workflow collaboration, subtitles, sound, manual editing, post-production and final acceptance. **The Faceless Samurai and Qian Jun:** co-developed and produced with Lin Shih-Yun, with Mercury responsible for the script."
+        "zh": "《衡燈問世》EP11：Mercury 負責創意、角色與短劇企劃、AI 圖像及影片生成、配音工具協作、字幕音效、人工剪輯後製與成片驗收。《鬼面武士與千君》：Mercury 提供原創 IP 文字版角色設定，並檢視成片、提出意見；不主張該片的影音製作、分鏡或影片腳本工作。",
+        "en": "Hengdeng EP11: Mercury handled creative direction, character and short-form story development, AI image and video generation, TTS workflow collaboration, subtitles, sound, manual editing, post-production and final acceptance. The Faceless Samurai and Qian Jun: Mercury provided written character settings for the original IP and reviewed the finished trailer; Mercury does not claim responsibility for its audiovisual production, storyboard or video script."
       },
       "completion": {
         "zh": "《衡燈問世》EP11 約 40 秒成片、自製 TTS 配音流程及《鬼面武士與千君》合作預告片劇本",
-        "en": "An approximately 40-second Hengdeng EP11, a custom TTS voice workflow and the script for the collaborative 《鬼面武士與千君》 trailer"
+        "en": "An approximately 40-second Hengdeng EP11, a custom TTS voice workflow and the script for the collaborative *Guimian Wushi yu Qianjun* trailer"
       },
       "deliverables": {
         "zh": "約 40 秒《衡燈問世》EP11、TTS 配音流程及《鬼面武士與千君》合作預告片劇本",
-        "en": "Approximately 40-second Hengdeng EP11, TTS voice workflow and script for the collaborative 《鬼面武士與千君》 trailer"
+        "en": "Approximately 40-second Hengdeng EP11, TTS voice workflow and script for the collaborative *Guimian Wushi yu Qianjun* trailer"
       },
       "collaboration": {
-        "zh": "EP11：Mercury 主導，GPT 協作發想與人物設定、Flow 生成影片、自製 TTS 配音，Filmora 14 人工剪輯後製。合作預告片：《鬼面武士與千君》由 Mercury 與林詩芸聯合開發製作，Mercury 負責劇本工作。",
-        "en": "EP11: Mercury-led, with GPT supporting ideation and character settings, Flow generating video, custom TTS for voice, and manual editing and post-production in Filmora 14. Collaborative trailer: *The Faceless Samurai and Qian Jun* was co-developed and produced by Mercury and Lin Shih-Yun, with Mercury responsible for the script."
+        "zh": "EP11：Mercury 主導，GPT 協作發想與人物設定、Flow 生成影片、自製 TTS 配音，Filmora 14 人工剪輯後製。合作預告片：《鬼面武士與千君》由林詩芸獨立負責視覺、分鏡、AI 生成與剪輯等影音製作；Mercury 僅提供原創文字設定及成片意見。",
+        "en": "EP11: Mercury-led, with GPT supporting ideation and character settings, Flow generating video, custom TTS for voice, and manual editing and post-production in Filmora 14. The collaborative trailer The Faceless Samurai and Qian Jun was independently produced by Lin Shih-Yun, who handled visuals, storyboarding, AI generation and editing. Mercury contributed only written original-IP character settings and feedback on the finished video."
       },
       "boundaries": {
-        "zh": "兩部作品分開呈現與署名：《衡燈問世》EP11 為 Mercury 主導作品；《鬼面武士與千君》為與林詩芸合作製作，Mercury 負責劇本。",
-        "en": "The two works are presented and credited separately: Mercury led Hengdeng EP11; 《鬼面武士與千君》 was co-developed with Lin Shih-Yun, with Mercury responsible for the script."
+        "zh": "兩部作品分開呈現與署名：《衡燈問世》EP11 為 Mercury 主導作品；《鬼面武士與千君》由林詩芸獨立製作影音，Mercury 僅提供文字角色設定與成片意見，未負責分鏡或影片腳本。",
+        "en": "The two works are presented and credited separately. Mercury led Hengdeng EP11. Lin Shih-Yun independently produced the audiovisual work for The Faceless Samurai and Qian Jun; Mercury contributed only written character settings and feedback on the finished video, not storyboarding or the video script."
       },
       "capabilities": {
         "all": [
@@ -752,6 +784,10 @@
         "zh": "小生意",
         "en": "Small Businesses — Cross-Media Graduation Project"
       },
+      "subtitle": {
+        "zh": "",
+        "en": ""
+      },
       "category": "Cross-media Storytelling",
       "summary": {
         "zh": "以攤販與小生意為主題的三人跨媒介畢業專題，整合視覺作品、人物紀錄、影片與專題網站，獲 2022 年海青班畢業專題第一名。",
@@ -778,12 +814,12 @@
         "en": "Interviews, animated vendor visuals, posters, proposal, videos and project website"
       },
       "collaboration": {
-        "zh": "三人團隊：Mercury 負責實際創意整合、採訪、攤販動圖、海報、企劃書及專題網站編寫；正式組長陸鎮邦負責攝影與錄影；林湧傑協助影片收音、影片後製及插圖製作。",
-        "en": "Three-person team: Mercury led creative integration and handled interviews, animated vendor visuals, posters, the project proposal and website development. Formal team leader Lu Zhenbang handled photography and video recording. Lin Yongjie assisted with audio recording, video post-production and illustrations."
+        "zh": "三人團隊：Mercury 負責實際創意整合、人物採訪、攤販動圖製作、海報與企劃書製作，以及專題網站編寫；正式組長陸鎮邦負責攝影與錄影；林湧傑協助影片收音、影片後製及插圖製作。",
+        "en": "Three-person team: Mercury led creative integration and handled interviews, animated vendor visuals, posters, proposal production and project website development. Formal team leader Lu Zhenbang handled photography and video recording. Lin Yongjie assisted with audio recording, video post-production and illustrations."
       },
       "boundaries": {
-        "zh": "正式組長由陸鎮邦擔任；Mercury 負責實際創意整合與專題內容。",
-        "en": "Lu Zhenbang held the formal team-leader role; Mercury led creative integration and project content."
+        "zh": "正式組長由陸鎮邦擔任；Mercury 負責實際創意整合與專題內容，林湧傑協助影音後期及插圖製作。",
+        "en": "Lu Zhenbang held the formal team-leader role. Mercury led creative integration and project content, while Lin Yongjie assisted with audiovisual post-production and illustrations."
       },
       "capabilities": {
         "all": [
@@ -855,6 +891,10 @@
         "zh": "璀璨黑金",
         "en": "Brilliant Black Gold — Cultural Heritage Documentary"
       },
+      "subtitle": {
+        "zh": "",
+        "en": ""
+      },
       "category": "Documentary & Cultural Heritage",
       "summary": {
         "zh": "以地方礦業文化與文史敘事為主題的紀錄影像作品，入圍 A+ 文化資產創意獎。Mercury 擔任六人團隊導演與全案策劃，整合田野採訪、現場拍攝及經授權的歷史影像。",
@@ -862,7 +902,7 @@
       },
       "showcase": {
         "zh": "從文史切角、採訪訪綱到現場拍攝與成片剪輯方向，Mercury 負責整體導演與策劃工作，帶領團隊將地方產業記憶轉化為影像敘事。作品結合現場拍攝與藝術家朱健炫授權的礦工歷史照片，並延伸製作預告及兩款海報。",
-        "en": "Mercury led the film’s historical framing, interview planning, field production and editorial direction. The team translated local industrial history into a documentary narrative, combining on-site footage with archival photographs of miners licensed by artist 朱健炫. The project also included a trailer and two poster designs."
+        "en": "Mercury led the film’s historical framing, interview planning, field production and editorial direction. The team translated local industrial history into a documentary narrative, combining on-site footage with archival photographs of miners licensed by artist Zhu Jianxuan. The project also included a trailer and two poster designs."
       },
       "role": {
         "zh": "Mercury 擔任影片導演與全案策劃人，主導文史切角、採訪、訪綱規劃與撰寫、拍攝執行與成片剪輯方向。",
@@ -881,12 +921,12 @@
         "en": "Documentary, trailer, two poster designs and related visual materials"
       },
       "collaboration": {
-        "zh": "六人團隊協作完成拍攝製作；團隊成員：Mercury、郭文靜、蔡明軒、梅先昂、邱靖傑、許燕翎。部分礦工歷史照片由藝術家朱健炫授權提供。",
-        "en": "The six-person team comprised Mercury, 郭文靜, 蔡明軒, 梅先昂, 邱靖傑 and 許燕翎. Some historical photographs of miners were supplied with permission by artist 朱健炫."
+        "zh": "六人團隊協作完成拍攝製作；團隊成員：Mercury、郭雯靜、蔡明軒、梅先昂、邱靖捷、許燕翎。部分礦工歷史照片由藝術家朱健炫授權提供。",
+        "en": "The six-person team comprised Mercury, Guo Wenjing, Cai Mingxuan, Mei Xian'ang, Qiu Jingjie and Xu Yanling. Some historical photographs of miners were supplied with permission by artist Zhu Jianxuan."
       },
       "boundaries": {
         "zh": "礦工歷史照片由藝術家朱健炫授權提供，與團隊現場拍攝素材分開標示。",
-        "en": "Historical miner photographs were supplied with permission by artist 朱健炫 and are credited separately from the team's original footage."
+        "en": "Historical miner photographs were supplied with permission by artist Zhu Jianxuan and are credited separately from the team's original footage."
       },
       "capabilities": {
         "all": [
@@ -945,6 +985,10 @@
         "zh": "健美先生的秘密",
         "en": "The Secret of Mr. Fitness — Brand Animation"
       },
+      "subtitle": {
+        "zh": "",
+        "en": ""
+      },
       "category": "Animation & Advertising",
       "summary": {
         "zh": "完成品牌廣告動畫《健美先生的秘密》，從企劃內容、劇情腳本與分鏡，到角色設計及部分動畫製作，與團隊共同完成競賽作品。",
@@ -972,7 +1016,7 @@
       },
       "collaboration": {
         "zh": "Mercury：企劃內容、劇情腳本、分鏡、角色設計、部分動畫製作；蔡明軒：海報與場景繪製；郭雯靜：部分角色設計、動畫繪製；梅先昂：部分動畫製作、後製；邱靖捷：聲音效果後製。",
-        "en": "Mercury handled planning, the story script, storyboards, character design and selected animation. 蔡明軒 created the poster and backgrounds; 郭雯靜 contributed selected character designs and animation; 梅先昂 handled selected animation and post-production; 邱靖捷 handled sound post-production."
+        "en": "Mercury handled planning, the story script, storyboards, character design and selected animation. Cai Mingxuan created the poster and backgrounds; Guo Wenjing contributed selected character designs and animation; Mei Xian'ang handled selected animation and post-production; Qiu Jingjie handled sound post-production."
       },
       "boundaries": {
         "zh": "",
@@ -1033,6 +1077,10 @@
         "zh": "骷髏長肉記",
         "en": "Skeleton Regrowth — 2D Side-Scrolling Game"
       },
+      "subtitle": {
+        "zh": "",
+        "en": ""
+      },
       "category": "Game Design",
       "summary": {
         "zh": "共同企劃完成 2D 橫向闖關遊戲《骷髏長肉記》可玩原型，以進食、成長與角色狀態管理構成核心玩法。Mercury 負責玩法與角色狀態設計，並改編美術素材。",
@@ -1060,7 +1108,7 @@
       },
       "collaboration": {
         "zh": "Mercury 負責共同企劃、美術素材改編、角色狀態與玩法設計；柯秀婷負責素材搜尋、音效製作；陳靜敏負責 Unity 開發遊戲與編程。",
-        "en": "Mercury co-planned the game, designed character states and gameplay, and adapted Freepik visuals. 柯秀婷 handled asset research and sound effects; 陳靜敏 handled Unity development and programming."
+        "en": "Mercury co-planned the game, designed character states and gameplay, and adapted Freepik visuals. Ke Xiuting handled asset research and sound effects; Chen Jingmin handled Unity development and programming."
       },
       "boundaries": {
         "zh": "",
@@ -1119,10 +1167,14 @@
         "zh": "吀噗冒險記",
         "en": "Adventure of Tunpu — Game Design Proposal"
       },
+      "subtitle": {
+        "zh": "",
+        "en": ""
+      },
       "category": "Game Design & Proposal Development",
       "summary": {
         "zh": "完成 45 頁遊戲設計企劃《吀噗冒險記》，以噗噗島為背景，規劃結合生活常識與物件互動的解謎玩法。Mercury 負責主要策劃、專案統籌及互動邏輯草圖。",
-        "en": "A completed 45-page game design document for *Adventure of Tunpu*, a puzzle-game concept set on 噗噗島 and built around everyday knowledge and object interactions. Mercury led planning, project coordination and interaction-logic sketches."
+        "en": "A completed 45-page game design document for *Adventure of Tunpu*, a puzzle-game concept set on Pupu Island and built around everyday knowledge and object interactions. Mercury led planning, project coordination and interaction-logic sketches."
       },
       "showcase": {
         "zh": "《吀噗冒險記》以島嶼探索為背景，規劃透過生活常識與物件互動推進的解謎遊戲。Mercury 主導企劃架構、故事內容與團隊協作，並繪製互動邏輯草圖；團隊成員共同參與關卡、遊戲循環、角色及美術設計討論，完成完整企劃。",
@@ -1145,12 +1197,12 @@
         "en": "45-page game design proposal, interaction-logic sketches and level concepts"
       },
       "collaboration": {
-        "zh": "Mercury 負責策劃統籌與互動草圖；美術線稿由郭雯靜、上色由蔡明軒負責，其他團隊分工依原企劃書記錄。",
-        "en": "The 45-page game design proposal covered story, levels, gameplay loops, characters, visual direction and interaction-logic sketches, developed through team design discussions."
+        "zh": "Mercury：遊戲策劃、團隊工作統籌、簡報製作、故事內容與作業監製。郭雯靜：美術線稿，參與遊戲架構、迴圈與角色設計討論。蔡明軒：美術上色，參與關卡與角色設計討論。梅先昂：關卡與遊戲迴圈內容設計，參與架構與概念構想。邱靖捷：參考資料蒐集，參與遊戲概念與關卡討論。",
+        "en": "Mercury: game planning, team coordination, presentation, story content and production supervision. Guo Wenjing: art linework and discussions on game structure, loops and character design. Cai Mingxuan: coloring and discussions on levels and character design. Mei Xian'ang: level and gameplay-loop design, with input on structure and concept. Qiu Jingjie: reference research and discussions on game concepts and levels."
       },
       "boundaries": {
-        "zh": "本案交付為 45 頁遊戲設計企劃，內容涵蓋故事、關卡、遊戲循環、角色、美術及互動邏輯草圖。",
-        "en": "The deliverable is a 45-page game design proposal covering story, levels, gameplay loops, characters, visual direction and interaction-logic sketches."
+        "zh": "交付成果為 45 頁遊戲企劃書，並非已完成的遊戲。主畫面、介面與關卡圖屬企劃階段的視覺及互動規劃；原文件中的預算、平台、連機與營運方式均屬提案內容，不代表實際上線、支出或營運成果。",
+        "en": "The deliverable was a 45-page game proposal, not a completed game. Main-screen, interface and level images represent proposed visual and interaction plans. Budget, platform, online multiplayer and operations described in the original document are proposal-stage plans, not evidence of actual launch, expenditure or operations."
       },
       "capabilities": {
         "all": [
@@ -1197,6 +1249,10 @@
         "zh": "逛喫遊馬",
         "en": "Taste Malaysia — Interactive Food Culture Website"
       },
+      "subtitle": {
+        "zh": "",
+        "en": ""
+      },
       "category": "Interactive Web & Cultural Content",
       "summary": {
         "zh": "以馬來西亞飲食文化為主題，完成整合 13 州互動地圖、40 多張美食圖卡與影像內容的網站專題，獲 2025 臺灣數創大賞「數位+組佳作」。Mercury 擔任組長與主要策劃，負責內容、2D 視覺及影像製作。",
@@ -1224,7 +1280,7 @@
       },
       "collaboration": {
         "zh": "Mercury：企劃、內容與 2D／影像；梅先昂：網站撰寫與上架；林詩芸：3D／Spline。美術由 Mercury 與林詩芸共同設計。",
-        "en": "Mercury handled planning, copy, 2D visuals, food photography and the night-market video. 林詩芸 created the 3D map and Spline interactions; 梅先昂 handled website development and publishing."
+        "en": "Mercury handled planning, copy, 2D visuals, food photography and the night-market video. Lin Shiyun created the 3D map and Spline interactions; Mei Xian'ang handled website development and publishing."
       },
       "boundaries": {
         "zh": "",
@@ -1291,6 +1347,10 @@
       "name": {
         "zh": "德利泰行銷方案",
         "en": "Delitai Brand Marketing Proposal"
+      },
+      "subtitle": {
+        "zh": "",
+        "en": ""
       },
       "category": "Brand Strategy & Marketing Proposal",
       "summary": {
@@ -1384,10 +1444,14 @@
         "zh": "安永滴雞精 AI 整合行銷方案",
         "en": "Anyong Chicken Essence — AI Integrated Marketing"
       },
+      "subtitle": {
+        "zh": "",
+        "en": ""
+      },
       "category": "AI Marketing & Campaign Development",
       "summary": {
         "zh": "三人團隊「三人成虎」以日常疲勞與家庭情感為切入點，整合 AI 影音、廣告歌及十題壓力地圖互動測驗完成行銷競賽提案，獲 2025 第十屆崇越行銷大賞 AI 應用競賽佳作。Mercury 負責品牌與客群研究、創意、分鏡、AI 影片及進度統籌。",
-        "en": "A three-person campaign by 「三人成虎」 that combined AI video, an advertising song and a ten-question interactive pressure-map quiz around everyday fatigue and family connection. The entry received an Honorable Mention in the 2025 10th Transglobe Marketing Awards AI Application Competition. Mercury led brand and audience research, creative development, storyboarding, AI video and coordination."
+        "en": "A three-person campaign by Sanren Chenghu that combined AI video, an advertising song and a ten-question interactive pressure-map quiz around everyday fatigue and family connection. The entry received an Honorable Mention in the 2025 10th Transglobe Marketing Awards AI Application Competition. Mercury led brand and audience research, creative development, storyboarding, AI video and coordination."
       },
       "showcase": {
         "zh": "團隊以「與家人共享美好時光」為溝通方向，結合公雞上班族 IP，將日常疲勞議題轉化為 AI 宣傳影片、廣告歌與互動壓力地圖測驗。Mercury 主導品牌研究、客群分析、廣告創意、分鏡、AI 影片生成及團隊進度，與組員共同完成十題測驗及 14 張情境插畫，完成競賽交付並獲佳作。",
@@ -1411,7 +1475,7 @@
       },
       "collaboration": {
         "zh": "Mercury：企劃策略、分鏡、AI 影片及統籌；蔡明軒：Suno 廣告歌及 Jingle；郭雯靜：簡報與心理測驗網站排版。三人分工繪製情境插畫。",
-        "en": "Mercury led brand research, strategy, storyboarding, AI video and overall coordination. 蔡明軒 created the Suno advertising song and Jingle; 郭雯靜 handled the presentation and quiz-site layout; all three contributed to the 14 scenario illustrations."
+        "en": "Mercury led brand research, strategy, storyboarding, AI video and overall coordination. Cai Mingxuan created the Suno advertising song and Jingle; Guo Wenjing handled the presentation and quiz-site layout; all three contributed to the 14 scenario illustrations."
       },
       "boundaries": {
         "zh": "",
@@ -1485,6 +1549,10 @@
         "zh": "菁桐慢遊",
         "en": "A Stroll Through Jingtong — Documentary Short"
       },
+      "subtitle": {
+        "zh": "",
+        "en": ""
+      },
       "category": "Documentary & Place Storytelling",
       "summary": {
         "zh": "延續《璀璨黑金》的田野拍攝經驗，以紀實影像與旁白記錄菁桐平日的寧靜風景。Mercury 負責主題策劃、腳本旁白與全片後製，作品入選 2023 年廈門大學第九屆兩岸大學生影像聯展暨鳳凰花季畢業影展。",
@@ -1492,7 +1560,7 @@
       },
       "showcase": {
         "zh": "因《璀璨黑金》拍攝期間曾到訪菁桐，Mercury 再以紀實短片記錄當地平日的景色與人文氛圍。作品由 Mercury 負責主題策劃、勘景、資料蒐集、腳本與旁白撰寫錄音，以及全片剪輯後製；蔡明軒協助現場拍攝、拍照及海報攝影。",
-        "en": "After visiting Jingtong during the production of *Brilliant Black Gold*, Mercury developed a documentary short about the area's everyday landscape and local atmosphere. Mercury handled the concept, location scouting, research, script and narration, and full post-production. 蔡明軒 assisted with on-site filming, photography and poster photography."
+        "en": "After visiting Jingtong during the production of *Brilliant Black Gold*, Mercury developed a documentary short about the area's everyday landscape and local atmosphere. Mercury handled the concept, location scouting, research, script and narration, and full post-production. Cai Mingxuan assisted with on-site filming, photography and poster photography."
       },
       "role": {
         "zh": "主題策劃、勘景研究、腳本旁白與錄音、剪輯及影音後製、參展交付",
@@ -1504,15 +1572,15 @@
       },
       "completion": {
         "zh": "紀實短片《菁桐慢遊》及影展入選紀錄",
-        "en": "The documentary short 《菁桐慢遊》 and its film-festival selection"
+        "en": "The documentary short *Jingtong Manyou* and its film-festival selection"
       },
       "deliverables": {
         "zh": "紀實短片《菁桐慢遊》、旁白及影像後製",
-        "en": "Documentary short 《菁桐慢遊》, narration and post-production"
+        "en": "Documentary short *Jingtong Manyou*, narration and post-production"
       },
       "collaboration": {
         "zh": "Mercury：主創、腳本旁白與後製；蔡明軒：協助拍攝、拍照及海報攝影。",
-        "en": "Mercury handled the concept, location scouting, research, script and narration, editing and post-production. 蔡明軒 assisted with on-site filming, photography and poster photography."
+        "en": "Mercury handled the concept, location scouting, research, script and narration, editing and post-production. Cai Mingxuan assisted with on-site filming, photography and poster photography."
       },
       "boundaries": {
         "zh": "",
@@ -1563,6 +1631,10 @@
       "name": {
         "zh": "歷屆時報金犢獎",
         "en": "Times Young Creative Awards — Competition Portfolio"
+      },
+      "subtitle": {
+        "zh": "",
+        "en": ""
       },
       "category": "Creative Direction & Team Leadership",
       "summary": {
@@ -1651,6 +1723,10 @@
       "name": {
         "zh": "AI 互動漫畫《紅包》及碩士研究",
         "en": "Hongbao — AI-Assisted Interactive Comic Research"
+      },
+      "subtitle": {
+        "zh": "",
+        "en": ""
       },
       "category": "AI-Assisted Interactive Comics & Research",
       "summary": {
@@ -1760,6 +1836,10 @@
       "name": {
         "zh": "GOOD SIGNAL 好訊號",
         "en": "GOOD SIGNAL — Constructive News Platform"
+      },
+      "subtitle": {
+        "zh": "",
+        "en": ""
       },
       "category": "Digital Product & Editorial Workflow",
       "summary": {
@@ -1872,6 +1952,10 @@
         "zh": "AI 協作小說創作工具",
         "en": "AI-Assisted Novel Writing Tool"
       },
+      "subtitle": {
+        "zh": "",
+        "en": ""
+      },
       "category": "AI Writing Tools & Product Design",
       "summary": {
         "zh": "從小說作者的實際創作需求出發，設計 AI 協作寫作工具，將生成內容與正式正文分離，讓作者保有文字採納與修改的主導權。透過實際創作測試，建立以作者決策為核心的輕量小說協作流程。",
@@ -1975,8 +2059,12 @@
     {
       "id": "MW-023",
       "name": {
-        "zh": "活動策劃與創意營運｜Event Planning & Creative Operations",
+        "zh": "活動策劃與創意營運",
         "en": "Event Planning & Creative Operations"
+      },
+      "subtitle": {
+        "zh": "",
+        "en": ""
       },
       "category": "Event Planning & Creative Operations",
       "summary": {
@@ -1985,7 +2073,7 @@
       },
       "showcase": {
         "zh": "活動經驗涵蓋三屆青年戲劇生活營及兩屆歐美主題活動。Mercury 負責從前期構想到現場執行的完整流程，包括活動主題與流程設計、招生報名及售票、場地與餐飲住宿協調、講師及合作單位邀約、宣傳規劃、志願工作人員招募與任務分配，以及現場突發狀況處理。青年戲劇營與茶劇坊合作，由專業教師設計及教授戲劇課程，工作團隊負責康樂活動與營隊營運；歐美主題活動則整合場地與攤商資源，打造主題式交流體驗。",
-        "en": "The portfolio includes three editions of youth theatre camps and two Western pop-culture events. Mercury managed the full event cycle, including theme development, scheduling, registration and ticketing, venue and hospitality coordination, instructor and partner outreach, promotion, volunteer recruitment and task allocation, and on-site problem-solving. The theatre camps partnered with 茶劇坊 for professional instruction, while the pop-culture events brought together venues and vendors to create themed community experiences."
+        "en": "The portfolio includes three editions of youth theatre camps and two Western pop-culture events. Mercury managed the full event cycle, including theme development, scheduling, registration and ticketing, venue and hospitality coordination, instructor and partner outreach, promotion, volunteer recruitment and task allocation, and on-site problem-solving. The theatre camps partnered with Chajufang for professional instruction, while the pop-culture events brought together venues and vendors to create themed community experiences."
       },
       "role": {
         "zh": "Mercury 主導活動定位與流程、招生報名及售票、預算安排、場地餐飲住宿協調、合作單位及嘉賓邀約、宣傳設計、工作人員招募及調度、現場管理與突發狀況處理。",
@@ -2004,8 +2092,8 @@
         "en": "Three youth theatre camps and two Western pop-culture events"
       },
       "collaboration": {
-        "zh": "Mercury 負責整體協調與現場決策，志願工作團隊協助執行。青年戲劇營與茶劇坊合作，由專業教師設計及教授課程；歐美主題活動整合場地與攤商合作資源。",
-        "en": "Mercury led overall coordination and on-site decisions with support from volunteer teams. The youth theatre camps partnered with 茶劇坊 for professionally designed instruction, while the pop-culture events coordinated venues and vendors."
+        "zh": "Mercury 負責整體協調與現場決策，志願工作團隊協助執行。青年戲劇生活營與茶劇坊合作，由專業教師設計及教授課程；歐美主題活動整合場地與攤商合作資源。每屆青年戲劇生活營約八名活動委員，歐美主題活動工作團隊約十人。\n特別鳴謝（依英文姓名 A–Z 排列）：Andrew Tay、Erica Chin、Gabriel Ngiam、Max Lin、Mei Kwan、Meifun Chew、Stephanie、Tale Chong、Terry Jong、YewChung 等工委。",
+        "en": "Mercury led overall coordination and on-site decisions with support from volunteer teams. The youth theatre camps partnered with Chajufang for professionally designed instruction, while the pop-culture events coordinated venues and vendors. Each youth theatre camp had approximately eight committee members, and the pop-culture event team had around ten members.\nSpecial thanks (in alphabetical order) to committee members including Andrew Tay, Erica Chin, Gabriel Ngiam, Max Lin, Mei Kwan, Meifun Chew, Stephanie, Tale Chong, Terry Jong, and YewChung."
       },
       "boundaries": {
         "zh": "",
@@ -2066,12 +2154,16 @@
       "id": "MW-024",
       "name": {
         "zh": "銘印病棟：殘像",
-        "en": "The Imprinted: Residual — AI-Assisted Unity Game Research"
+        "en": "The Imprinted: Residual"
+      },
+      "subtitle": {
+        "zh": "AI 輔助 Unity 遊戲開發研究",
+        "en": "AI-Assisted Unity Game Research"
       },
       "category": "AI Workflow & Unity Game Research",
       "summary": {
-        "zh": "以 Unity 2D 恐怖探索遊戲為實作案例，研究非程式背景創作者如何透過 AI 工程協作參與遊戲開發。Mercury 負責遊戲企劃、功能規格、AI 工程協調及整合驗收，建立結合 Unity MCP 與多模型協作的開發流程。",
-        "en": "Explored AI-assisted Unity game development through a 2D horror exploration project. Mercury led game planning, feature specifications, AI engineering coordination and integration review, establishing a collaborative development workflow using Unity MCP and multiple AI models."
+        "zh": "以 Unity 2D 恐怖探索遊戲研究 AI 協作開發流程。Mercury 主導企劃、功能規格、AI 工程協調與整合驗收，完成 1F、B1、FN 基礎地圖、跨樓層移動及遊戲內手機系統。",
+        "en": "Studied AI-assisted development through a 2D horror exploration game. Mercury led planning, feature specifications, AI engineering coordination and integration review, delivering three floor maps, cross-floor navigation and an in-game phone system."
       },
       "showcase": {
         "zh": "《銘印病棟：殘像》以廢棄醫院為探索場景，整合樓層地圖、場景移動及遊戲內手機系統。Mercury 負責世界觀與功能需求規劃，透過 VS Code、Unity MCP、Copilot 與 Codex 協調 AI 工程任務，並進行功能整合、問題回報及視覺驗收。團隊成員分別負責 1F／B1 地圖、FN 樓層及手機素材整合，完成三層基礎地圖與跨樓層串接。此專案亦將 AI 工程師協作、人工驗證與團隊素材整合納入實作研究。",
@@ -2095,7 +2187,7 @@
       },
       "collaboration": {
         "zh": "Mercury 負責企劃、AI 工程對接與整合驗收；郭雯靜負責 1F／B1 地圖及資料查詢；綿羊負責 FN 地圖與手機素材整合。AI 工具協作包含 VS Code、Unity MCP、Copilot、Codex、Antigravity、Flow 與 GPT。",
-        "en": "Mercury led planning, AI engineering coordination and integration acceptance. 郭雯靜 handled the 1F/B1 maps and information research, while 綿羊 developed the FN map and integrated phone assets. The AI-assisted workflow involved VS Code, Unity MCP, Copilot, Codex, Antigravity, Flow and GPT."
+        "en": "Mercury led planning, AI engineering coordination and integration acceptance. Guo Wenjing handled the 1F/B1 maps and information research, while Mianyang developed the FN map and integrated phone assets. The AI-assisted workflow involved VS Code, Unity MCP, Copilot, Codex, Antigravity, Flow and GPT."
       },
       "boundaries": {
         "zh": "",

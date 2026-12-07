@@ -1,2 +1,15 @@
 import {escapeHTML as e} from './model.js';
-export function renderCaseDownloads(c){if(!c.review||!c.downloads?.length)return '';return c.downloads.map(d=>d.kind==='document'?`<section class="pf-download pf-download--document" aria-label="完整企劃書閱讀"><div><p class="pf-kicker">COMPLETE PROPOSAL</p><h3>深入閱讀完整企劃</h3><p>${e(d.platform)} · PDF ${(d.bytes/1e6).toFixed(1)} MB</p><p class="pf-download-help">${e(d.instructions)}</p></div><a href="${e(d.href)}" target="_blank" rel="noopener noreferrer" data-document-link>${e(d.label)} <span aria-hidden="true">↗</span></a></section>`:`<section class="pf-download" aria-label="遊戲試玩下載"><div><p class="pf-kicker">PLAYABLE PROTOTYPE</p><h3>下載到電腦試玩</h3><p>${e(d.platform)} · ZIP ${(d.bytes/1e6).toFixed(1)} MB</p><p class="pf-download-help">${e(d.instructions)}</p></div><a href="${e(d.href)}" download="${e(d.filename)}" data-game-download>${e(d.label)} <span aria-hidden="true">↓</span></a></section>`).join('');}
+const hasCJK=value=>/[\u3400-\u9fff]/.test(String(value||''));
+export function renderCaseDownloads(c,locale='zh'){
+  if(!c.review||!c.downloads?.length)return '';
+  const en=locale==='en';
+  return c.downloads.map(d=>{
+    const document=d.kind==='document';
+    const label=hasCJK(d.label)?(en?(document?'Open proposal':'Download prototype'):(document?'開啟企劃書':'下載試玩版')):d.label;
+    const instructions=hasCJK(d.instructions)?(en?'Open the linked file for access details.':d.instructions):d.instructions;
+    const platform=hasCJK(d.platform)?(en?'Desktop':d.platform):d.platform;
+    return document
+      ? `<section class="pf-download pf-download--document" aria-label="${en?'Read the complete proposal':'完整企劃書閱讀'}"><div><p class="pf-kicker">COMPLETE PROPOSAL</p><h3>${en?'Explore the Full Proposal':'深入閱讀完整企劃'}</h3><p>${e(platform)} · PDF ${(d.bytes/1e6).toFixed(1)} MB</p><p class="pf-download-help">${e(instructions)}</p></div><a href="${e(d.href)}" target="_blank" rel="noopener noreferrer" data-document-link>${e(label)} <span aria-hidden="true">↗</span></a></section>`
+      : `<section class="pf-download" aria-label="${en?'Playable build download':'遊戲試玩下載'}"><div><p class="pf-kicker">PLAYABLE PROTOTYPE</p><h3>${en?'Download to Play on Your Computer':'下載到電腦試玩'}</h3><p>${e(platform)} · ZIP ${(d.bytes/1e6).toFixed(1)} MB</p><p class="pf-download-help">${e(instructions)}</p></div><a href="${e(d.href)}" download="${e(d.filename)}" data-game-download>${e(label)} <span aria-hidden="true">↓</span></a></section>`;
+  }).join('');
+}

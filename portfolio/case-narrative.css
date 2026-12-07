@@ -42,3 +42,6 @@
  .pf-narrative .pn-decision .pn-item>div,.pf-narrative .pn-roster>div{display:block}
  .pf-narrative .pn-roster dt{margin-bottom:8px}
 }
+
+.pf-case .pf-case-title-main{display:block}
+.pf-case .pf-case-title-subtitle{display:block;margin:0 0 6px;font:500 clamp(12px,1.2vw,15px)/1.5 'Noto Sans TC','Microsoft JhengHei',sans-serif;letter-spacing:.08em;color:#8a7767}
