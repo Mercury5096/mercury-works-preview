@@ -159,20 +159,20 @@ Collaborating cover illustrators: Lei Sili, Jiuyuezi, Leila, ZawarC, Mirro Ding 
 - URL: https://mercury5096.github.io/mercury-works-preview/works/MW-008/
 - Category: AI Video Production
 - Role / Contribution (ZH): 《衡燈問世》EP11：Mercury 負責創意、角色與短劇企劃、AI 圖像及影片生成、配音工具協作、字幕音效、人工剪輯後製與成片驗收。《鬼面武士與千君》：Mercury 提供原創 IP 文字版角色設定，並檢視成片、提出意見；不主張該片的影音製作、分鏡或影片腳本工作。
-- Role / Contribution (EN): Hengdeng EP11: Mercury handled creative direction, character and short-form story development, AI image and video generation, TTS workflow collaboration, subtitles, sound, manual editing, post-production and final acceptance. The Faceless Samurai and Qian Jun: Mercury provided written character settings for the original IP and reviewed the finished trailer; Mercury does not claim responsibility for its audiovisual production, storyboard or video script.
-- Deliverables (ZH): 約 40 秒《衡燈問世》EP11、TTS 配音流程及《鬼面武士與千君》合作預告片劇本
-- Deliverables (EN): Approximately 40-second Hengdeng EP11, TTS voice workflow and script for the collaborative *Guimian Wushi yu Qianjun* trailer
-- Completion (ZH): 《衡燈問世》EP11 約 40 秒成片、自製 TTS 配音流程及《鬼面武士與千君》合作預告片劇本
-- Completion (EN): An approximately 40-second Hengdeng EP11, a custom TTS voice workflow and the script for the collaborative *Guimian Wushi yu Qianjun* trailer
+- Role / Contribution (EN): Hengdeng EP11: Mercury handled creative direction, character and short-form story development, AI image and video generation, TTS workflow collaboration, subtitles, sound, manual editing, post-production and final acceptance. Guimian Wushi yu Qianjun: Mercury provided written character settings for the original IP and reviewed the finished trailer; Mercury does not claim responsibility for its audiovisual production, storyboard or video script.
+- Deliverables (ZH): 《衡燈問世》EP11 約 40 秒成片、自製 TTS 配音流程及《鬼面武士與千君》原創文字角色設定與成片意見
+- Deliverables (EN): An approximately 40-second Hengdeng EP11, a custom TTS voice workflow, and written original-IP character settings and finished-trailer feedback for Guimian Wushi yu Qianjun
+- Completion (ZH): 《衡燈問世》EP11 約 40 秒成片、自製 TTS 配音流程及《鬼面武士與千君》原創文字角色設定與成片意見
+- Completion (EN): An approximately 40-second Hengdeng EP11, a custom TTS voice workflow, and written original-IP character settings and finished-trailer feedback for Guimian Wushi yu Qianjun
 - Capabilities: Primary [U3, U5, U2], Secondary [U6, U4]
 - Summary (ZH): 以原創角色與短劇企劃完成《衡燈問世》EP11，結合 AI 影片生成、自製 TTS 與人工剪輯後製；另收錄林詩芸獨立製作的《鬼面武士與千君》合作預告片，兩案分開呈現與署名。
-- Summary (EN): Mercury led the creation of Hengdeng EP11, combining original character and short-form story development with AI-generated video, custom TTS and manual post-production. The case also includes a separate The Faceless Samurai and Qian Jun trailer produced independently by Lin Shih-Yun, with credits kept distinct.
+- Summary (EN): Mercury led the creation of Hengdeng EP11, combining original character and short-form story development with AI-generated video, custom TTS and manual post-production. The case also includes a separate Guimian Wushi yu Qianjun trailer produced independently by Lin Shiyun, with credits kept distinct.
 - Showcase (ZH): 《衡燈問世》EP11 由 Mercury 主導創意、角色設定與短篇敘事，使用 Flow 生成影片，並透過自製 TTS 處理跨片段配音，再以 Filmora 14 完成人工剪輯、字幕、音效與後製，整合成約 40 秒短篇成片。
 - Showcase (EN): For *Hengdeng* EP11, Mercury led the creative direction, character development and short-form narrative. Flow was used for video generation, while a custom TTS workflow helped maintain voice consistency across clips. Mercury then completed manual editing, subtitles, sound and post-production in Filmora 14, delivering an approximately 40-second short.
 - Collaboration (ZH): EP11：Mercury 主導，GPT 協作發想與人物設定、Flow 生成影片、自製 TTS 配音，Filmora 14 人工剪輯後製。合作預告片：《鬼面武士與千君》由林詩芸獨立負責視覺、分鏡、AI 生成與剪輯等影音製作；Mercury 僅提供原創文字設定及成片意見。
-- Collaboration (EN): EP11: Mercury-led, with GPT supporting ideation and character settings, Flow generating video, custom TTS for voice, and manual editing and post-production in Filmora 14. The collaborative trailer The Faceless Samurai and Qian Jun was independently produced by Lin Shih-Yun, who handled visuals, storyboarding, AI generation and editing. Mercury contributed only written original-IP character settings and feedback on the finished video.
+- Collaboration (EN): EP11: Mercury-led, with GPT supporting ideation and character settings, Flow generating video, custom TTS for voice, and manual editing and post-production in Filmora 14. The collaborative trailer Guimian Wushi yu Qianjun was independently produced by Lin Shiyun, who handled visuals, storyboarding, AI generation and editing. Mercury contributed only written original-IP character settings and feedback on the finished video.
 - Scope / Boundaries (ZH): 兩部作品分開呈現與署名：《衡燈問世》EP11 為 Mercury 主導作品；《鬼面武士與千君》由林詩芸獨立製作影音，Mercury 僅提供文字角色設定與成片意見，未負責分鏡或影片腳本。
-- Scope / Boundaries (EN): The two works are presented and credited separately. Mercury led Hengdeng EP11. Lin Shih-Yun independently produced the audiovisual work for The Faceless Samurai and Qian Jun; Mercury contributed only written character settings and feedback on the finished video, not storyboarding or the video script.
+- Scope / Boundaries (EN): The two works are presented and credited separately. Mercury led Hengdeng EP11. Lin Shiyun independently produced the audiovisual work for Guimian Wushi yu Qianjun; Mercury contributed only written character settings and feedback on the finished video, not storyboarding or the video script.
 ### MW-009 · 小生意 (Small Businesses — Cross-Media Graduation Project)
 - URL: https://mercury5096.github.io/mercury-works-preview/works/MW-009/
 - Category: Cross-media Storytelling
@@ -273,7 +273,7 @@ Collaborating cover illustrators: Lei Sili, Jiuyuezi, Leila, ZawarC, Mirro Ding 
 - Summary (ZH): 以馬來西亞飲食文化為主題，完成整合 13 州互動地圖、40 多張美食圖卡與影像內容的網站專題，獲 2025 臺灣數創大賞「數位+組佳作」。Mercury 擔任組長與主要策劃，負責內容、2D 視覺及影像製作。
 - Summary (EN): An interactive website exploring Malaysian food culture through a 13-state map, more than 40 food cards and audiovisual content. The project received an Honorable Mention in the Digital+ category of the 2025 Taiwan Digital Innovation Awards. Mercury led planning, content, 2D visuals and video production.
 - Showcase (ZH): 專題以互動地圖帶領使用者探索馬來西亞各州飲食文化，結合美食圖卡、攝影與夜市影片。Mercury 主導企劃、時程、風格把關、文字及 2D 素材，並負責美食圖鑑拍攝與夜市影片製作剪輯；3D 地圖與 Spline 互動由林詩芸製作，網站程式與上架由梅先昂負責。
-- Showcase (EN): The project invites users to explore food culture across Malaysia through an interactive map, food cards, photography and a night-market video. Mercury led planning, scheduling, visual direction, copy and 2D assets, and produced the food photography and night-market video. The 3D map and Spline interactions were created by Lin Shih-Yun, while Mei Xian-Ang handled website development and publishing.
+- Showcase (EN): The project invites users to explore food culture across Malaysia through an interactive map, food cards, photography and a night-market video. Mercury led planning, scheduling, visual direction, copy and 2D assets, and produced the food photography and night-market video. The 3D map and Spline interactions were created by Lin Shiyun, while Mei Xian'ang handled website development and publishing.
 - Collaboration (ZH): Mercury：企劃、內容與 2D／影像；梅先昂：網站撰寫與上架；林詩芸：3D／Spline。美術由 Mercury 與林詩芸共同設計。
 - Collaboration (EN): Mercury handled planning, copy, 2D visuals, food photography and the night-market video. Lin Shiyun created the 3D map and Spline interactions; Mei Xian'ang handled website development and publishing.
 - Public Links: 逛喫遊馬完整網站 (https://tabeuma.netlify.app/)
@@ -302,13 +302,13 @@ Collaborating cover illustrators: Lei Sili, Jiuyuezi, Leila, ZawarC, Mirro Ding 
 - Role / Contribution (EN): Mercury handled brand and product research, audience analysis, advertising concept, storyboarding, AI video generation, project coordination, final review and competition delivery.
 - Deliverables (ZH): AI 宣傳影片、廣告歌、十題互動測驗及 14 張情境插畫
 - Deliverables (EN): AI promotional video, advertising song, ten-question interactive quiz and 14 scenario illustrations
-- Completion (ZH): AI 宣傳影片、廣告歌、十題互動測驗及 14 張情境插畫；獲 AI 應用競賽佳作
-- Completion (EN): An AI promotional video, advertising song, ten-question interactive quiz and 14 scenario illustrations; AI Application Competition Honorable Mention
+- Completion (ZH): AI 宣傳影片、廣告歌、十題互動測驗及 14 張情境插畫；完成 AI 應用競賽交付
+- Completion (EN): An AI promotional video, advertising song, ten-question interactive quiz and 14 scenario illustrations; completed AI Application Competition entry
 - Capabilities: Primary [U4], Secondary [U5, U3]
 - Summary (ZH): 三人團隊「三人成虎」以日常疲勞與家庭情感為切入點，整合 AI 影音、廣告歌及十題壓力地圖互動測驗完成行銷競賽提案，獲 2025 第十屆崇越行銷大賞 AI 應用競賽佳作。Mercury 負責品牌與客群研究、創意、分鏡、AI 影片及進度統籌。
 - Summary (EN): A three-person campaign by Sanren Chenghu that combined AI video, an advertising song and a ten-question interactive pressure-map quiz around everyday fatigue and family connection. The entry received an Honorable Mention in the 2025 10th Transglobe Marketing Awards AI Application Competition. Mercury led brand and audience research, creative development, storyboarding, AI video and coordination.
-- Showcase (ZH): 團隊以「與家人共享美好時光」為溝通方向，結合公雞上班族 IP，將日常疲勞議題轉化為 AI 宣傳影片、廣告歌與互動壓力地圖測驗。Mercury 主導品牌研究、客群分析、廣告創意、分鏡、AI 影片生成及團隊進度，與組員共同完成十題測驗及 14 張情境插畫，完成競賽交付並獲佳作。
-- Showcase (EN): The team developed the message of sharing meaningful time with family, supported by a rooster office-worker character IP. The campaign brought the everyday-fatigue theme into an AI promotional video, an advertising song and an interactive pressure-map quiz. Mercury led brand research, audience analysis, creative direction, storyboarding, AI video generation and team coordination. The three members jointly delivered the ten-question quiz and 14 scenario illustrations, completing the competition entry and receiving an Honorable Mention.
+- Showcase (ZH): 團隊以「與家人共享美好時光」為溝通方向，結合公雞上班族 IP，將日常疲勞議題轉化為 AI 宣傳影片、廣告歌與互動壓力地圖測驗。Mercury 主導品牌研究、客群分析、廣告創意、分鏡、AI 影片生成及團隊進度，與組員共同完成十題測驗及 14 張情境插畫，完成競賽交付。
+- Showcase (EN): The team developed the message of sharing meaningful time with family, supported by a rooster office-worker character IP. The campaign brought the everyday-fatigue theme into an AI promotional video, an advertising song and an interactive pressure-map quiz. Mercury led brand research, audience analysis, creative direction, storyboarding, AI video generation and team coordination. The three members jointly delivered the ten-question quiz and 14 scenario illustrations, completing the competition entry.
 - Collaboration (ZH): Mercury：企劃策略、分鏡、AI 影片及統籌；蔡明軒：Suno 廣告歌及 Jingle；郭雯靜：簡報與心理測驗網站排版。三人分工繪製情境插畫。
 - Collaboration (EN): Mercury led brand research, strategy, storyboarding, AI video and overall coordination. Cai Mingxuan created the Suno advertising song and Jingle; Guo Wenjing handled the presentation and quiz-site layout; all three contributed to the 14 scenario illustrations.
 - Public Links: 壓力地圖互動測驗 (https://ooopenlab.cc/quiz/svhUTEIVqgCZDUhp4LEH)
@@ -411,9 +411,9 @@ Collaborating cover illustrators: Lei Sili, Jiuyuezi, Leila, ZawarC, Mirro Ding 
 - Showcase (ZH): 活動經驗涵蓋三屆青年戲劇生活營及兩屆歐美主題活動。Mercury 負責從前期構想到現場執行的完整流程，包括活動主題與流程設計、招生報名及售票、場地與餐飲住宿協調、講師及合作單位邀約、宣傳規劃、志願工作人員招募與任務分配，以及現場突發狀況處理。青年戲劇營與茶劇坊合作，由專業教師設計及教授戲劇課程，工作團隊負責康樂活動與營隊營運；歐美主題活動則整合場地與攤商資源，打造主題式交流體驗。
 - Showcase (EN): The portfolio includes three editions of youth theatre camps and two Western pop-culture events. Mercury managed the full event cycle, including theme development, scheduling, registration and ticketing, venue and hospitality coordination, instructor and partner outreach, promotion, volunteer recruitment and task allocation, and on-site problem-solving. The theatre camps partnered with Chajufang for professional instruction, while the pop-culture events brought together venues and vendors to create themed community experiences.
 - Collaboration (ZH): Mercury 負責整體協調與現場決策，志願工作團隊協助執行。青年戲劇生活營與茶劇坊合作，由專業教師設計及教授課程；歐美主題活動整合場地與攤商合作資源。每屆青年戲劇生活營約八名活動委員，歐美主題活動工作團隊約十人。
-特別鳴謝（依英文姓名 A–Z 排列）：Andrew Tay、Erica Chin、Gabriel Ngiam、Max Lin、Mei Kwan、Meifun Chew、Stephanie、Tale Chong、Terry Jong、YewChung 等工委。
+特別鳴謝（依英文姓名 Z–A 排列）：YewChung、Terry Jong、Tale Chong、Stephanie、Meifun Chew、Mei Kwan、Max Lin、Gabriel Ngiam、Erica Chin、Andrew Tay 等工委。
 - Collaboration (EN): Mercury led overall coordination and on-site decisions with support from volunteer teams. The youth theatre camps partnered with Chajufang for professionally designed instruction, while the pop-culture events coordinated venues and vendors. Each youth theatre camp had approximately eight committee members, and the pop-culture event team had around ten members.
-Special thanks (in alphabetical order) to committee members including Andrew Tay, Erica Chin, Gabriel Ngiam, Max Lin, Mei Kwan, Meifun Chew, Stephanie, Tale Chong, Terry Jong, and YewChung.
+Special thanks (in reverse alphabetical order (Z–A)) to committee members including YewChung, Terry Jong, Tale Chong, Stephanie, Meifun Chew, Mei Kwan, Max Lin, Gabriel Ngiam, Erica Chin, and Andrew Tay.
 ### MW-024 · 銘印病棟：殘像 (The Imprinted: Residual)
 - Subtitle (ZH): AI 輔助 Unity 遊戲開發研究
 - Subtitle (EN): AI-Assisted Unity Game Research
