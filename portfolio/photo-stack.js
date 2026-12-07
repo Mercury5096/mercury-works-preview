@@ -9,6 +9,7 @@ const enStackTitles={
   interaction:'Interactive Sketches, UI & Props',
   characters:'Characters & NPC Design',
   world:'Story, Scenes & Level Concepts',
+  'food-illustrations':'Food Illustrations',
   'awards-2022':'2022 | Awards & Co-Authors',
   'awards-2023':'2023 | Awards & Co-Authors',
   'awards-2024':'2024 | Awards & Co-Authors'
@@ -19,7 +20,7 @@ export function renderPhotoStack(g,prefix,locale){
   const l=en?(g.locales?.en||{title:enStackTitles[g.id]||'Original Work Stack',description:''}):(g.locales?.zh||{title:'原始作品檔案',description:''});
   return `<section class="ae-gallery ps-gallery" data-photo-stack="${e(prefix)}" data-ps-page="0" data-ps-open="false" aria-labelledby="${prefix}-title"><header class="ae-heading"><h3 id="${prefix}-title">${e(l.title)}</h3>${l.description?`<p>${e(l.description)}</p>`:''}<p>${e(t.hint)}</p></header><div class="ps-controls"><button type="button" data-ps-toggle aria-expanded="false" aria-controls="${prefix}-grid">${t.open}</button><div><button type="button" data-ps-prev>${t.prev}</button><span data-ps-count role="status" aria-live="polite"></span><button type="button" data-ps-next>${t.next}</button></div></div><div class="ps-stage" id="${prefix}-grid">${cards(g.assets.slice(0,6),prefix)}</div></section>`;
 }
-export function bindPhotoStacks(root,c){const cleanups=[],t=ui[document.documentElement.lang.startsWith('en')?'en':'zh'];
+export function bindPhotoStacks(root,c){const cleanups=[],isEn=c?.locale==='en'||root.dataset?.caseLocale==='en'||document.documentElement.lang.startsWith('en'),t=ui[isEn?'en':'zh'];
  for(const g of c.evidenceGalleries||[]){if(g.presentation!=='stack-grid'||g.collections?.length)continue;const prefix=`ae-${c.id.toLowerCase()}-${g.id}`,host=[...root.querySelectorAll('[data-photo-stack]')].find(n=>n.dataset.photoStack===prefix);if(!host)continue;
   const stage=host.querySelector('.ps-stage'),toggle=host.querySelector('[data-ps-toggle]'),reduce=matchMedia('(prefers-reduced-motion:reduce)');let animations=[],disposed=false,raf=null;
   const stop=()=>{animations.forEach(a=>a.cancel());animations=[];};
@@ -28,7 +29,7 @@ export function bindPhotoStacks(root,c){const cleanups=[],t=ui[document.document
   }
   function setOpen(open,animate=true){const was=host.dataset.psOpen==='true',before=[...stage.children].map(n=>getComputedStyle(n).transform);stop();host.dataset.psOpen=String(open);position();if(animate&&!reduce.matches&&was!==open){for(const [i,card] of [...stage.children].entries()){animations.push(card.animate([{transform:before[i]},{transform:card.style.transform}],{duration:700,delay:i*40,easing:'cubic-bezier(.45,0,.25,1)',fill:'backwards'}));}}
   }
-  function page(index){stop();host.dataset.psPage=String(index);stage.innerHTML=cards(g.assets.slice(index*6,index*6+6),prefix);const count=Math.ceil(g.assets.length/6),en=document.documentElement.lang.startsWith('en');host.querySelector('[data-ps-count]').textContent=`${index+1} / ${count} · ${g.assets.length} ${en?'images':'張'}`;host.querySelector('[data-ps-prev]').disabled=index===0;host.querySelector('[data-ps-next]').disabled=index===count-1;position();}
+  function page(index){stop();host.dataset.psPage=String(index);stage.innerHTML=cards(g.assets.slice(index*6,index*6+6),prefix);const count=Math.ceil(g.assets.length/6);host.querySelector('[data-ps-count]').textContent=`${index+1} / ${count} · ${g.assets.length} ${isEn?'images':'張'}`;host.querySelector('[data-ps-prev]').disabled=index===0;host.querySelector('[data-ps-next]').disabled=index===count-1;position();}
   const click=event=>{if(event.target.closest('[data-ps-toggle]'))setOpen(host.dataset.psOpen!=='true');else if(event.target.closest('[data-ps-prev]'))page(Number(host.dataset.psPage)-1);else if(event.target.closest('[data-ps-next]'))page(Number(host.dataset.psPage)+1);else if(event.target.closest('.ps-stage')&&host.dataset.psOpen!=='true'){event.preventDefault();event.stopPropagation();setOpen(true);}};
   const key=event=>{if(event.key==='Escape'&&host.dataset.psOpen==='true'){event.preventDefault();event.stopPropagation();setOpen(false);toggle.focus({preventScroll:true});}};
   const resize=new ResizeObserver(()=>{if(raf!==null)cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{raf=null;position();});});resize.observe(stage);host.addEventListener('click',click);host.addEventListener('keydown',key);const motion=()=>position();reduce.addEventListener('change',motion);page(Number(host.dataset.psPage)||0);
