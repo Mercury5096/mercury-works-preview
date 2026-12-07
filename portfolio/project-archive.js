@@ -1,4 +1,15 @@
 import {escapeHTML as e} from './model.js';
+import {renderNarrative} from './case-narrative.js';
+
+const acceptedFiles=[
+  ['roles','個人權責','Role & Responsibility'],
+  ['flow','製作流程','Production Workflow'],
+  ['decision','營運決策','Strategic Decisions'],
+  ['collaboration','團隊分工','Team & Collaboration'],
+  ['resources','資源管理','Resource Management'],
+  ['boundaries','成果實證','Delivery & Evidence']
+];
+const englishSubtitles=Object.fromEntries(acceptedFiles.map(([type,,en])=>[type,en]));
 
 const labels={
   zh:{
@@ -52,6 +63,40 @@ function renderMetricsStrip(c,locale){
 
 export function renderProjectArchive(c,{includeOverview=true,locale=c.locale||'zh'}={}){
   const en=locale==='en',t=labels[en?'en':'zh'];
+  const blocks=Array.isArray(c.narrative?.blocks)?c.narrative.blocks:[];
+  if(blocks.length){
+    const accepted=c.id==='MW-001';
+    const renderBlocks=list=>renderNarrative({blocks:list},locale).replaceAll('id="behind-',accepted?'id="archive-behind-':`id="archive-${c.id.toLowerCase()}-`);
+    const overview=blocks.filter(b=>b.type==='outcomes');
+    const files=accepted
+      ?acceptedFiles.filter(([type])=>blocks.some(b=>b.type===type)).map(([type,zhTitle,enTitle])=>[type,en?enTitle:zhTitle,enTitle,blocks.filter(b=>b.type===type)])
+      :blocks.filter(b=>b.type!=='outcomes'&&(b.intro||b.items?.length)).map(b=>[`${c.id.toLowerCase()}-${b.id}`,b.title||(b.type==='resources'?(en?'Resource Management':'資源管理'):(en?'Scope & Notes':'作品說明')),englishSubtitles[b.type]||'',[b]]);
+    const overviewHTML=includeOverview&&overview.length?`<div class="pa-overview">${renderBlocks(overview)}</div>`:'';
+    if(!files.length)return overviewHTML;
+    const total=String(files.length).padStart(2,'0');
+    const emptyTabs=Array.from({length:Math.max(0,6-files.length)},(_,i)=>{const slot=files.length+i;return `<div class="pa-index pa-index--empty" style="--file:${slot};--tab-stagger:${slot%3}" aria-hidden="true"><small>FILE ${String(slot+1).padStart(2,'0')}</small><span>${t.empty}</span></div>`;}).join('');
+    return `${overviewHTML}<section class="pa-archive" aria-label="${e(c.id)} ${t.aria}" data-project-archive data-expanded="false" data-locale="${en?'en':'zh'}"${accepted?'':` style="--archive-files:${Math.max(6,files.length)}"`}>
+      <header class="pa-heading">
+        <div><p class="pf-kicker">PROJECT ARCHIVE</p><h2>${t.heading}</h2></div>
+        <div class="pa-controls">
+          <button type="button" class="pa-expand-btn" data-archive-expand aria-pressed="false">${e(t.expandAll)}</button>
+          <div class="pa-nav-group">
+            <button type="button" data-archive-prev aria-label="${t.previous}">←</button>
+            <span data-archive-count aria-live="polite" aria-atomic="true">01 / ${total}</span>
+            <button type="button" data-archive-next aria-label="${t.next}">→</button>
+          </div>
+        </div>
+      </header>
+      <p class="pa-instruction">${t.instruction}</p>
+      <div class="pa-object"><div class="pa-backboard" aria-hidden="true"></div>
+        <div class="pa-indexes" role="group" aria-label="${files.length} ${en?'project files':'張專案檔案索引'}">${files.map(([type,title],i)=>`<button type="button" class="pa-index" style="--file:${i};--tab-stagger:${i%3}" data-archive-index="${i}" aria-controls="pa-file-${e(type)}" aria-pressed="${i===0}"><small>FILE ${String(i+1).padStart(2,'0')}</small><span>${e(title)}</span></button>`).join('')}${emptyTabs}</div>
+        <div class="pa-paper-slot">${files.map(([type,title,enSub,content],i)=>`<section class="pa-paper" id="pa-file-${e(type)}" role="region" aria-labelledby="pa-title-${e(type)}" data-archive-panel="${i}" ${i?'hidden':''}><header class="pa-file-heading"><span id="pa-title-${e(type)}">FILE ${String(i+1).padStart(2,'0')} ／ ${e(title)}</span><small>${e(enSub)}</small></header>${renderBlocks(content)}</section>`).join('')}</div>
+        <div class="pa-side pa-side-left" aria-hidden="true"></div><div class="pa-side pa-side-right" aria-hidden="true"></div>
+        <div class="pa-front" aria-hidden="true"><div class="pa-nameplate"><span>PROJECT ARCHIVE</span><small>${e(c.id)}</small></div><div class="pa-handle"></div><span class="pa-front-note">CREATIVE WORK, ON FILE.</span></div>
+      </div><footer class="pa-footer"><span>${t.footer(files.length)}</span></footer>
+    </section>`;
+  }
+
   const candidates=[
     ['roles',t.roles,'Role & Responsibilities',c.role],
     ['collaboration',t.collaboration,'Team & Collaboration',c.credits],

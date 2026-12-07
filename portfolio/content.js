@@ -26,7 +26,10 @@ export function renderShowcase(c,locale='zh'){
   return `<div class="pf-showcase pf-module-${e(c.primaryModule)}" data-module="${e(c.primaryModule)}">${c.narrative?`<div class="pn-showcase-intro">${renderParagraphs(c.narrative.intro)}</div>`:''}${hero?figure(hero,locale):''}${groupHTML}${groups.length&&!images.length?'':`<div class="pf-media-group">${images.filter(a=>a!==hero).map(a=>figure(a,locale)).join('')}</div>`}${renderCaseDownloads(c,locale)}${renderInteractiveEmbeds(c,locale)}${videos}${!c.assets.length&&!videos?`<div class="pf-placeholder"><span>${e(ui.gallery)}</span><p>${e(ui.galleryPending)}</p><small>${e(ui.galleryNote)}</small></div>`:''}${c.links?.length?`<div class="pf-external-links">${c.links.map(l=>`<a href="${e(l.url)}" target="_blank" rel="noopener noreferrer">${e(ui.openPrefix)}${locale==='en'?' ':''}${e(l.label)}<span>${e(l.note||ui.externalNote)}</span></a>`).join('')}</div>`:''}<div data-extension-host></div></div>`;
 }
 function renderBehind(c,locale='zh'){
-  return `<div class="pf-behind">${renderProjectArchive(c,{locale})}${renderEvidenceGalleries(c,{locale,section:'awards'})}</div>`;
+  const blocks=c.narrative?.blocks||[];
+  const overview=blocks.filter(b=>b.type==='outcomes');
+  const overviewHTML=overview.length?`<div class="pa-overview pf-delivery" data-case-delivery>${renderNarrative({blocks:overview},locale)}</div>`:'';
+  return `<div class="pf-behind">${overviewHTML}${renderEvidenceGalleries(c,{locale,section:'awards'})}${renderProjectArchive(c,{includeOverview:false,locale})}</div>`;
 }
 function renderHeaderCharacter(c,base){
   const unit=c.stickerUnit||c.primaryUnits?.[0]||c.units?.[0]||'';
