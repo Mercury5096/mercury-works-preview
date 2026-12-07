@@ -7,6 +7,7 @@ import {renderEvidenceGalleries} from './evidence-gallery.js';
 import {renderInteractiveEmbeds} from './interactive-embeds.js';
 import {renderCaseDownloads} from './case-downloads.js';
 import {renderPresentationFooter} from './presentation-footer.js';
+import {renderProjectArchive} from './project-archive.js';
 export function renderSignature(c,locale){
   if(c.primaryUnits?.length||c.units?.length)return renderGemFingerprint({...c,locale});
   const ui=getLocale(locale);
@@ -25,14 +26,13 @@ export function renderShowcase(c,locale='zh'){
   return `<div class="pf-showcase pf-module-${e(c.primaryModule)}" data-module="${e(c.primaryModule)}">${c.narrative?`<div class="pn-showcase-intro">${renderParagraphs(c.narrative.intro)}</div>`:''}${hero?figure(hero,locale):''}${groupHTML}${groups.length&&!images.length?'':`<div class="pf-media-group">${images.filter(a=>a!==hero).map(a=>figure(a,locale)).join('')}</div>`}${renderCaseDownloads(c,locale)}${renderInteractiveEmbeds(c,locale)}${videos}${!c.assets.length&&!videos?`<div class="pf-placeholder"><span>${e(ui.gallery)}</span><p>${e(ui.galleryPending)}</p><small>${e(ui.galleryNote)}</small></div>`:''}${c.links?.length?`<div class="pf-external-links">${c.links.map(l=>`<a href="${e(l.url)}" target="_blank" rel="noopener noreferrer">${e(ui.openPrefix)}${locale==='en'?' ':''}${e(l.label)}<span>${e(l.note||ui.externalNote)}</span></a>`).join('')}</div>`:''}<div data-extension-host></div></div>`;
 }
 function renderBehind(c,locale='zh'){
-  const ui=getLocale(locale),sections=[];
-  const add=(heading,value)=>{if(value)sections.push('<section class="pf-behind-section"><p class="pf-kicker">'+e(heading)+'</p><p>'+e(value)+'</p></section>');};
-  add(ui.role,c.role);
-  add(ui.collaboration,c.credits);
-  add(ui.deliverables,c.deliverable);
-  add(ui.status,c.status);
-  add(ui.scope,c.boundaries);
-  return '<div class="pf-behind"><div class="pf-narrative">'+sections.join('')+'</div>'+renderEvidenceGalleries(c,{locale,section:'awards'})+'</div>';
+  return `<div class="pf-behind">${renderProjectArchive(c,{locale})}${renderEvidenceGalleries(c,{locale,section:'awards'})}</div>`;
+}
+function renderHeaderCharacter(c,base){
+  const unit=c.stickerUnit||c.primaryUnits?.[0]||c.units?.[0]||'';
+  if(c.heroCharacter)return `<img class="pf-unit-sticker" src="${base}assets/characters/${e(c.heroCharacter)}" alt="" aria-hidden="true" decoding="async">`;
+  if(unit)return `<img class="pf-unit-sticker" src="${base}assets/unit-stickers/${e(unit)}.webp" alt="" aria-hidden="true" decoding="async">`;
+  return '';
 }
 function renderCaseTitle(c){
   const main=`<span class="pf-case-title-main">${e(c.title)}</span>`;
@@ -40,5 +40,5 @@ function renderCaseTitle(c){
 }
 export function renderCaseContent(c,{lens='showcase',locale='zh',base='/'}={}){
   const ui=getLocale(locale),english=locale==='en';
-  return `<article class="pf-case" data-case-id="${e(c.id)}"${c.review?' data-review="true"':''} data-spacing="${e(c.layout.spacing)}" data-arrangement="${e(c.layout.arrangement)}" data-reading-ratio="${e(c.layout.ratio)}" style="--case-accent:${e(c.layout.accent)}"><header class="pf-case-header">${c.stickerUnit?`<img class="pf-unit-sticker" src="${base}assets/unit-stickers/${e(c.stickerUnit)}.webp" alt="" aria-hidden="true" decoding="async">`:``}<p class="pf-kicker">${e(c.id)} · ${e(c.tier)}</p><h1 tabindex="-1" class="pf-case-title">${renderCaseTitle(c)}</h1>${c.summary?`<p class="pf-summary">${e(c.summary)}</p>`:''}<dl class="pf-meta"><div><dt>${ui.role}</dt><dd>${e(c.role)}</dd></div><div><dt>${ui.deliverables}</dt><dd>${e(c.deliverable)}</dd></div><div><dt>${ui.status}</dt><dd>${e(c.status)}</dd></div></dl></header>${renderSignature(c,locale)}<div class="${c.narrative?'pf-lens-bar pn-lens':'pf-lens-bar'}" role="tablist" aria-label="${e(ui.casePerspective)}">${['showcase','behind'].map(l=>`<button type="button" role="tab" id="pf-tab-${l}" aria-controls="pf-panel-${l}" aria-selected="${l===lens}" tabindex="${l===lens?0:-1}" data-lens="${l}">${c.narrative?`<span>${l==='showcase'?'Showcase':'Behind the Work'}</span>${english?'':`<span class="pn-tab-subtitle">${l==='showcase'?'作品展示':'幕後拆解'}</span>`}`:l==='showcase'?ui.showcase:ui.behind}</button>`).join('')}</div><section role="tabpanel" tabindex="0" aria-labelledby="pf-tab-showcase" id="pf-panel-showcase" ${lens==='showcase'?'':'hidden'}>${renderShowcase(c,locale)}</section><section role="tabpanel" tabindex="0" aria-labelledby="pf-tab-behind" id="pf-panel-behind" ${lens==='behind'?'':'hidden'}>${renderBehind(c,locale)}${renderEvidenceGalleries(c,{locale})}</section>${c.mercurySays?`<aside class="pf-mercury-says"><span>Mercury Says</span><p>${e(c.mercurySays)}</p></aside>`:''}${c.related?.length?`<section class="pf-related"><h3>${e(ui.continueExploring)}</h3>${c.related.map(id=>`<a href="${e(caseURL(id,'showcase',base))}" data-case-link="${e(id)}">${e(id)}</a>`).join('')}</section>`:''}${renderPresentationFooter(locale)}</article>`;
+  return `<article class="pf-case" data-case-id="${e(c.id)}"${c.review?' data-review="true"':''} data-spacing="${e(c.layout.spacing)}" data-arrangement="${e(c.layout.arrangement)}" data-reading-ratio="${e(c.layout.ratio)}" style="--case-accent:${e(c.layout.accent)}"><header class="pf-case-header">${renderHeaderCharacter(c,base)}<p class="pf-kicker">${e(c.id)} · ${e(c.tier)}</p><h1 tabindex="-1" class="pf-case-title">${renderCaseTitle(c)}</h1>${c.summary?`<p class="pf-summary">${e(c.summary)}</p>`:''}<dl class="pf-meta"><div><dt>${ui.role}</dt><dd>${e(c.role)}</dd></div><div><dt>${ui.deliverables}</dt><dd>${e(c.deliverable)}</dd></div><div><dt>${ui.status}</dt><dd>${e(c.status)}</dd></div></dl></header>${renderSignature(c,locale)}<div class="${c.narrative?'pf-lens-bar pn-lens':'pf-lens-bar'}" role="tablist" aria-label="${e(ui.casePerspective)}">${['showcase','behind'].map(l=>`<button type="button" role="tab" id="pf-tab-${l}" aria-controls="pf-panel-${l}" aria-selected="${l===lens}" tabindex="${l===lens?0:-1}" data-lens="${l}">${c.narrative?`<span>${l==='showcase'?'Showcase':'Behind the Work'}</span>${english?'':`<span class="pn-tab-subtitle">${l==='showcase'?'作品展示':'幕後拆解'}</span>`}`:l==='showcase'?ui.showcase:ui.behind}</button>`).join('')}</div><section role="tabpanel" tabindex="0" aria-labelledby="pf-tab-showcase" id="pf-panel-showcase" ${lens==='showcase'?'':'hidden'}>${renderShowcase(c,locale)}</section><section role="tabpanel" tabindex="0" aria-labelledby="pf-tab-behind" id="pf-panel-behind" ${lens==='behind'?'':'hidden'}>${renderBehind(c,locale)}${renderEvidenceGalleries(c,{locale})}</section>${c.mercurySays?`<aside class="pf-mercury-says"><span>Mercury Says</span><p>${e(c.mercurySays)}</p></aside>`:''}${c.related?.length?`<section class="pf-related"><h3>${e(ui.continueExploring)}</h3>${c.related.map(id=>`<a href="${e(caseURL(id,'showcase',base))}" data-case-link="${e(id)}">${e(id)}</a>`).join('')}</section>`:''}${renderPresentationFooter(locale)}</article>`;
 }

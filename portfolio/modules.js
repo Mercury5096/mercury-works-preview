@@ -5,6 +5,7 @@ import {bindPhotoStacks} from './photo-stack.js';
 import {bindStackFans} from './stack-fan.js';
 import {bindEvidenceGalleries} from './evidence-gallery.js';
 import {bindEvidenceLightbox} from './evidence-lightbox.js';
+import {bindProjectArchive} from './project-archive.js';
 const extensions=new Map();
 export function registerExtension(id,loader){if(extensions.has(id))throw Error('Duplicate extension');extensions.set(id,loader);}
 export function bindMedia(root,c){
@@ -12,7 +13,7 @@ export function bindMedia(root,c){
   const disposeInteractives=bindInteractiveEmbeds(root,c);
   const disposeStacks=bindPhotoStacks(root,c);
   const disposeFans=bindStackFans(root,c);
-  const disposeEvidence=bindEvidenceGalleries(root,c),disposeEvidenceLightbox=bindEvidenceLightbox(root,c);
+  const disposeEvidence=bindEvidenceGalleries(root,c),disposeEvidenceLightbox=bindEvidenceLightbox(root,c),archiveCtrl=bindProjectArchive(root);
   let lightbox=null,previous=null;const controllers=[],players=[];
   function close(){if(!lightbox)return;lightbox.close();lightbox.remove();lightbox=null;previous?.focus({preventScroll:true});}
   const en=document.documentElement.lang.startsWith('en');
@@ -24,5 +25,5 @@ export function bindMedia(root,c){
   root.addEventListener('click',onClick);
   let disposed=false;
   if(c.extension&&extensions.has(c.extension))extensions.get(c.extension)().then(module=>{if(!disposed)controllers.push(module.mount(root.querySelector('[data-extension-host]'),c));});
-  return ()=>{disposeCollections();disposeInteractives();disposeStacks();disposeEvidenceLightbox();disposeEvidence();disposeFans();disposed=true;close();root.removeEventListener('click',onClick);players.forEach(([frame,button])=>{frame.src='about:blank';frame.replaceWith(button);});controllers.forEach(cleanup=>cleanup?.());};
+  return ()=>{archiveCtrl.dispose();disposeCollections();disposeInteractives();disposeStacks();disposeEvidenceLightbox();disposeEvidence();disposeFans();disposed=true;close();root.removeEventListener('click',onClick);players.forEach(([frame,button])=>{frame.src='about:blank';frame.replaceWith(button);});controllers.forEach(cleanup=>cleanup?.());};
 }

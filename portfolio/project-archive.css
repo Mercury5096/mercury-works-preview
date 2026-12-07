@@ -5,9 +5,29 @@
 .pa-heading{display:flex;align-items:end;justify-content:space-between;gap:18px}
 .pa-heading h2{font:400 clamp(23px,2.4vw,31px)/1.6 Georgia,'Noto Serif TC',serif;margin:4px 0 0}
 .pa-heading .pf-kicker{font-size:11px;letter-spacing:.2em;margin:0}
-.pa-controls{display:flex;align-items:center;gap:15px;white-space:nowrap}
-.pa-controls button{background:transparent;font-size:25px!important;padding:0 7px!important}
+.pa-controls{display:flex;align-items:center;gap:14px;white-space:nowrap;flex-wrap:wrap;justify-content:flex-end}
+.pa-nav-group{display:inline-flex;align-items:center;gap:12px}
+.pa-controls .pa-expand-btn{padding:6px 13px!important;border-radius:999px;border:1px solid #cfc8ba!important;background:#faf8f3;color:var(--case-accent)!important;font-size:12.5px!important;font-weight:500;line-height:1.4;transition:background .18s,color .18s,border-color .18s}
+.pa-controls .pa-expand-btn:hover,.pa-controls .pa-expand-btn[aria-pressed=true]{background:var(--case-accent);border-color:var(--case-accent)!important;color:#f6f4ef!important}
+.pa-controls button:not(.pa-expand-btn){background:transparent;font-size:25px!important;padding:0 7px!important}
+.pa-controls button:disabled{opacity:.35;cursor:default}
 .pa-controls span{font:12px/1.5 Georgia,serif;letter-spacing:.12em;color:var(--pf-muted)}
+
+/* Key Metrics Strip (4-column grid above archive when metrics exist) */
+.pa-metrics-strip{margin:0 0 34px;padding:20px 0 24px;border-top:1px solid var(--pf-line);border-bottom:1px solid var(--pf-line)}
+.pa-metrics-strip .pf-kicker{margin:0 0 14px;font-size:11px;letter-spacing:.18em}
+.pa-metrics-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 22px;align-items:start}
+.pa-metric-card{min-width:0;padding:14px 16px;border-radius:10px;border:1px solid #e2ddd2;background:#faf8f3}
+.pa-metric-value{font:400 clamp(24px,2.8vw,38px)/1.15 Georgia,'Noto Serif TC',serif;color:var(--case-accent);margin:0 0 8px;overflow-wrap:anywhere}
+.pa-metric-label{margin:0 0 6px;font-size:14px;font-weight:600;line-height:1.45;color:var(--pf-ink)}
+.pa-metric-detail{margin:0;font-size:12.5px;line-height:1.65;color:var(--pf-muted)}
+
+/* Expanded All Files view */
+.pa-archive[data-expanded=true] .pa-object{padding:0;filter:none}
+.pa-archive[data-expanded=true] .pa-backboard,.pa-archive[data-expanded=true] .pa-indexes,.pa-archive[data-expanded=true] .pa-side,.pa-archive[data-expanded=true] .pa-front{display:none}
+.pa-archive[data-expanded=true] .pa-paper-slot{background:transparent;box-shadow:none;display:flex;flex-direction:column;gap:16px}
+.pa-archive[data-expanded=true] .pa-paper{border-radius:10px;padding:24px 28px}
+.pa-archive[data-expanded=true] .pa-paper::after{display:none}
 .pa-instruction{font-size:13px;color:var(--pf-muted);margin:12px 0 38px}
 .pa-object{position:relative;padding:0 30px 112px;isolation:isolate;filter:drop-shadow(0 14px 16px #3c2c1a0c)}
 .pa-backboard{position:absolute;z-index:0;bottom:18px;left:0;right:0;height:170px;border:1px solid #806347;border-radius:5px;background:linear-gradient(180deg,#9c7a57,#b18a62 45%,#7e5f42);box-shadow:inset 0 2px 3px #fff3}
@@ -54,7 +74,9 @@
 .pa-archive[data-compact=true] .pa-object{filter:none}
 .pa-backboard,.pa-side,.pa-front{pointer-events:none}
 @media(max-width:767px){
- .pa-heading{align-items:start}.pa-heading h2{font-size:21px;max-width:240px}.pa-controls{gap:3px}.pa-controls button{font-size:21px!important;padding:0 3px!important}.pa-controls span{font-size:10px}
+ .pa-heading{align-items:start;flex-wrap:wrap}.pa-heading h2{font-size:21px;max-width:240px}.pa-controls{gap:8px;width:100%;justify-content:space-between}.pa-controls button:not(.pa-expand-btn){font-size:21px!important;padding:0 3px!important}.pa-controls span{font-size:10px}
+ .pa-metrics-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .pa-archive[data-expanded=true] .pa-paper{padding:18px 16px}
  .pa-instruction{margin-bottom:22px;font-size:12px}
  .pa-object{padding:0 8px 106px;filter:none}.pa-indexes{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 5px;margin:0 4px -1px}
  .pf-case .pa-index{padding:8px 7px 12px;min-height:60px;border-bottom:1px solid #d2caba;border-radius:5px 5px 0 0}.pa-index span{font-size:12px}.pa-index small{font-size:8px;margin-bottom:3px}
