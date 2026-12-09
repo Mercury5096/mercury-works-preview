@@ -14,7 +14,7 @@ export function caseURL(id,lens='showcase',base='/'){return `${baseURL(base)}wor
 export function parseRoute(input,base='/'){
   const url=new URL(input,'http://localhost'); const prefix=baseURL(base);
   const path=url.pathname.startsWith(prefix)?url.pathname.slice(prefix.length):url.pathname;
-  const match=path.match(/^works\/([^/]+)\/?$/);
+  const match=path.match(/^(?:en\/)?works\/([^/]+)\/?$/);
   let id=match?decodeURIComponent(match[1]):url.searchParams.get('case');
   if(id==='MW-019')id='MW-016';
   const unitValue=url.searchParams.get('unit')||'';

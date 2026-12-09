@@ -45,3 +45,18 @@
 
 .pf-case .pf-case-title-main{display:block}
 .pf-case .pf-case-title-subtitle{display:block;margin:0 0 6px;font:500 clamp(12px,1.2vw,15px)/1.5 'Noto Sans TC','Microsoft JhengHei',sans-serif;letter-spacing:.08em;color:#8a7767}
+
+/* MW-009 confirmed team credits: two columns, preserving the existing archive typography. */
+.pf-case[data-case-id="MW-009"] .pn-team-table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.9;text-align:left}
+.pf-case[data-case-id="MW-009"] .pn-team-table th,.pf-case[data-case-id="MW-009"] .pn-team-table td{padding:16px 12px;border-bottom:1px solid #e2ddd2;vertical-align:top}
+.pf-case[data-case-id="MW-009"] .pn-team-table th:first-child{width:22%;padding-left:0;white-space:nowrap}
+.pf-case[data-case-id="MW-009"] .pn-team-table thead th{font-weight:600;color:#5d493a}
+.pf-case[data-case-id="MW-009"] .pn-team-table tbody th{font-weight:400;color:#5d493a}
+.pf-case[data-case-id="MW-009"] .pn-team-table td{color:#68665c;overflow-wrap:anywhere}
+
+/* Keep only MW-009 English team credits inside narrow archive paper. */
+@media(max-width:767px){
+ [data-case-locale="en"] .pf-case[data-case-id="MW-009"] .pn-team-table{table-layout:fixed;font-size:14px}
+ [data-case-locale="en"] .pf-case[data-case-id="MW-009"] .pn-team-table th,[data-case-locale="en"] .pf-case[data-case-id="MW-009"] .pn-team-table td{white-space:normal;overflow-wrap:anywhere;padding:12px 6px}
+ [data-case-locale="en"] .pf-case[data-case-id="MW-009"] .pn-team-table th:first-child{width:42%;padding-right:4px}
+}

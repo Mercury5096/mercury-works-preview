@@ -74,6 +74,7 @@
 .pa-archive[data-compact=true] .pa-object{filter:none}
 .pa-backboard,.pa-side,.pa-front{pointer-events:none}
 @media(max-width:767px){
+ .pa-handle{display:none}
  .pa-heading{align-items:start;flex-wrap:wrap}.pa-heading h2{font-size:21px;max-width:240px}.pa-controls{gap:8px;width:100%;justify-content:space-between}.pa-controls button:not(.pa-expand-btn){font-size:21px!important;padding:0 3px!important}.pa-controls span{font-size:10px}
  .pa-metrics-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
  .pa-archive[data-expanded=true] .pa-paper{padding:18px 16px}

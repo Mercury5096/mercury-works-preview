@@ -1,4 +1,4 @@
-// Mercury's selected recipe sticker, separate from historical case evidence.
+// Publishing & Content artwork, separate from historical case evidence.
 export function bindCaseStickers(root,c){
   if(c.stickerUnit||c.id!=='MW-001'||!c.review)return {dispose(){}};
   const header=root.querySelector('.pf-case-header'),meta=header?.querySelector('.pf-meta');
@@ -17,7 +17,7 @@ export function bindCaseStickers(root,c){
     host=document.createElement('div');host.className='mw-case-stickers';host.setAttribute('aria-hidden','true');
     const current=++generation,img=new Image();
     img.alt='';img.width=1254;img.height=1254;img.decoding='async';img.draggable=false;
-    img.src=`${base}assets/case-decoration/MW-001/MC-Recipes.webp`;
+    img.src=`${base}assets/case-decoration/MW-001/U1-Publishing%20%26%20Content.webp`;
     host.append(img);header.append(host);place();resize.observe(header);
     img.decode().then(()=>{if(!disposed&&current===generation)img.classList.add('is-active');}).catch(()=>{if(current===generation)unmount();});
   }

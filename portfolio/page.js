@@ -2,7 +2,7 @@ import {mountLanguageControls,onSiteLanguage,preferredLanguage} from './site-lan
 import {CasePageShell} from './shells.js';
 import {parseRoute,caseURL,baseURL} from './model.js';
 let initialized=false;
-function pageURL(id,lens,base){const value=caseURL(id,lens,base);return value+(new URL(location.href).searchParams.get('lang')==='en'?(lens==='behind'?'&':'?')+'lang=en':'');}
+function pageURL(id,lens,base){const raw=caseURL(id,lens,base),value=location.pathname.startsWith(base+'en/')?raw.replace(base,base+'en/'):raw;return value+(new URL(location.href).searchParams.get('lang')==='en'?(lens==='behind'?'&':'?')+'lang=en':'');}
 export async function initPage(){
   if(initialized)return;initialized=true;
   const base=baseURL(document.querySelector('meta[name="mercury-base"]')?.content||'/'),route=parseRoute(location.href,base);

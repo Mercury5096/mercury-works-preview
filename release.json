@@ -1,1 +1,1 @@
-{"name":"Mercury Works M4 Preview","version":"M4","stage":"external-review","base":"/mercury-works-preview/","sourceBranch":"m4-preview-integration","sourceCommit":"e84c1df348c49406cd505e01084f6b5b87f4fc3d","date":"2026-12-06"}
+{"name":"Mercury Works M4 Preview","version":"M4-RC1","stage":"external-review","base":"/mercury-works-preview/","sourceBranch":"codex/m4-stage-c2-release-prep","sourceCommit":"82e19bcc23cc9186150aeabf3c3681bb09797ed9","sourceDirty":false,"date":"2026-12-09","builtAt":"2026-12-09T11:33:53.000Z","deploymentApproved":false}

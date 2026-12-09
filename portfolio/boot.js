@@ -12,6 +12,7 @@ if(route.id){
 }else{
   await import('../app.js');
   mountLanguageControls(document.querySelector('.masthead nav'));
+  const {initEmailCopy}=await import('./email-copy.js');initEmailCopy();
   const {initHome}=await import('./home.js');
   await initHome();
 }

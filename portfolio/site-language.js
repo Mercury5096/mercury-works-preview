@@ -1,6 +1,7 @@
+import {syncHomeSEO} from './seo.js';
 const subscribers=new Set(),controls=new Set();
 const storage={get(){try{return localStorage.getItem('mercury:language');}catch{return null;}},set(value){try{localStorage.setItem('mercury:language',value);}catch{}}};
-let language=new URL(location.href).searchParams.get('lang')||storage.get()||'zh';
+let language=new URL(location.href).searchParams.get('lang')||document.querySelector('meta[name="mercury-locale"]')?.content||storage.get()||'zh';
 if(!['zh','en'].includes(language))language='zh';
 export const preferredLanguage=()=>language;
 export function onSiteLanguage(callback){subscribers.add(callback);return()=>subscribers.delete(callback);}
@@ -25,6 +26,7 @@ function sync(){
   document.querySelectorAll('[data-i18n-content-zh][data-i18n-content-en]').forEach(node=>{node.setAttribute('content',node.dataset['i18nContent'+(locale==='en'?'En':'Zh')]);});
   document.querySelectorAll('[data-i18n-alt-zh][data-i18n-alt-en]').forEach(node=>{node.setAttribute('alt',node.dataset['i18nAlt'+(locale==='en'?'En':'Zh')]);});
   document.documentElement.lang=language==='en'?'en':'zh-Hant';
+  syncHomeSEO(locale);
 }
 export function mountLanguageControls(host){
   if(!host||host.querySelector(':scope > .site-language'))return;

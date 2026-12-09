@@ -47,7 +47,7 @@ Production resources were coordinated around the needs of each book, carrying fo
 - Collaboration (EN): Mercury collaborated with editor Stephanie Lim, outsourced chefs and an outsourced photography team. The client / printer handled printing and distribution.
 - Scope / Boundaries (ZH): 編輯 Stephanie Lim 負責中英文食譜翻譯與編輯；資方負責印刷與發行。
 - Scope / Boundaries (EN): Editor Stephanie Lim handled Chinese/English recipe translation and editing; the client handled printing and distribution.
-### MW-002 · 美味風采 (Mei Wei Feng Cai Magazine)
+### MW-002 · 美味風采 (Oriental Cuisine Magazine)
 - URL: https://mercury5096.github.io/mercury-works-preview/works/MW-002/
 - Category: Magazine Publishing
 - Role / Contribution (ZH): Mercury 負責雜誌美術排版與餐廳採訪
@@ -58,7 +58,7 @@ Production resources were coordinated around the needs of each book, carrying fo
 - Completion (EN): Art layout and restaurant interviews across 24 food and lifestyle magazine issues
 - Capabilities: Primary [U1], Secondary [U3]
 - Summary (ZH): 飲食生活雜誌出版專案，橫跨 24 期製作週期。Mercury 負責雜誌美術排版設計與實地餐廳採訪撰稿，兼顧閱讀美感與在地餐飲內容深度。
-- Summary (EN): Contributed to 24 issues of the food and lifestyle magazine *Mei Wei Feng Cai*, handling art layout and on-site restaurant interviews.
+- Summary (EN): Contributed to 24 issues of the food and lifestyle magazine *Oriental Cuisine*, handling art layout and on-site restaurant interviews.
 - Showcase (ZH): 從版面設計到實地餐廳採訪，工作涵蓋雜誌視覺編排與飲食內容採集。透過圖文配置與現場採訪，讓餐飲資訊、店家特色與期刊閱讀體驗相互配合。
 - Showcase (EN): The work combined editorial layout with first-hand restaurant coverage. Visual composition and interview content were brought together to support the magazine’s presentation of local food and dining stories.
 - Collaboration (ZH): Mercury 負責美術排版與餐廳採訪，與編輯及製作團隊協作完成期刊。
@@ -260,7 +260,8 @@ Collaborating cover illustrators: Lei Sili, Jiuyuezi, Leila, ZawarC, Mirro Ding 
 - Collaboration (EN): Mercury: game planning, team coordination, presentation, story content and production supervision. Guo Wenjing: art linework and discussions on game structure, loops and character design. Cai Mingxuan: coloring and discussions on levels and character design. Mei Xian'ang: level and gameplay-loop design, with input on structure and concept. Qiu Jingjie: reference research and discussions on game concepts and levels.
 - Scope / Boundaries (ZH): 交付成果為 45 頁遊戲企劃書，並非已完成的遊戲。主畫面、介面與關卡圖屬企劃階段的視覺及互動規劃；原文件中的預算、平台、連機與營運方式均屬提案內容，不代表實際上線、支出或營運成果。
 - Scope / Boundaries (EN): The deliverable was a 45-page game proposal, not a completed game. Main-screen, interface and level images represent proposed visual and interaction plans. Budget, platform, online multiplayer and operations described in the original document are proposal-stage plans, not evidence of actual launch, expenditure or operations.
-### MW-014 · 逛喫遊馬 (Taste Malaysia — Interactive Food Culture Website)
+### MW-014 · 逛喫遊馬 (TabeUma)
+- Subtitle (EN): Interactive Food Culture Website
 - URL: https://mercury5096.github.io/mercury-works-preview/works/MW-014/
 - Category: Interactive Web & Cultural Content
 - Role / Contribution (ZH): 組長與主要策劃；時程及風格、文字與 2D 素材、攝影影片、互動調整驗收

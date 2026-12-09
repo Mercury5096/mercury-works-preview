@@ -1,3 +1,4 @@
+import {syncCaseSEO} from './seo.js';
 import {mountLanguageControls,preferredLanguage,onSiteLanguage,showLanguageAvailability} from './site-language.js';
 import {renderCaseContent} from './content.js';
 import {units,escapeHTML as e,caseURL} from './model.js';
@@ -37,6 +38,7 @@ export class CasePageShell{
       c=structuredClone(c);this.current=c;this.root.dataset.caseLocale=c.locale||'zh';showLanguageAvailability(c.locale===requested,c.partialTranslation);if(c.locale==='en'){const route=new URL(location.href);route.searchParams.set('lang','en');history.replaceState(history.state,'',route);}this.root.innerHTML=renderCaseContent(c,{lens,base:this.base,locale:c.locale||'zh'});this.cleanup=bindMedia(this.root,c);this.cleanupSignature=bindGemFingerprint(this.root,c);this.experiments=bindCaseExperiments(this.root,c);
       this.scroller().scrollTop=this.positions.get(`${id}:${lens}`)||0;
       document.title=`${c.title} · Mercury Works`;
+      if(!this.dialog)syncCaseSEO(c);
       if(!this.root.closest('dialog'))document.documentElement.lang=c.locale==='en'?'en':'zh-Hant';
       if(c.partialTranslation)for(const n of this.root.querySelectorAll('.pn-showcase-intro,#pf-panel-behind'))n.lang='zh-Hant';
       this.root.querySelector('.pf-case-title')?.focus({preventScroll:true});
@@ -84,6 +86,7 @@ export class CasePageShell{
     this.current=next;this.root.innerHTML=template.innerHTML;
     this.cleanup=bindMedia(this.root,this.current);this.cleanupSignature=bindGemFingerprint(this.root,this.current);this.experiments=bindCaseExperiments(this.root,this.current);
     this.root.dataset.caseLocale=requested;document.title=next.title+' · Mercury Works';
+    if(!this.dialog)syncCaseSEO(next);
     if(!this.dialog)document.documentElement.lang=requested==='en'?'en':'zh-Hant';
     if(this.dialog){this.dialog.setAttribute('aria-label',requested==='en'?'Case study reader':'案例閱讀抽屜');const full=this.dialog.querySelector('[data-full-page]'),close=this.dialog.querySelector('[data-close]');if(full)full.textContent=requested==='en'?'Open Full Case':'開啟完整案例頁';if(close)close.textContent=requested==='en'?'Close Case ×':'關閉案例 ×';}
     if(this.dialog)this.dialog.querySelector('[data-full-page]').href=caseURL(id,this.lens,this.base)+(requested==='en'?(this.lens==='behind'?'&':'?')+'lang=en':'');

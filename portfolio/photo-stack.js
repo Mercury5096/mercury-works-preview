@@ -15,13 +15,13 @@ const enStackTitles={
   'awards-2024':'2024 | Awards & Co-Authors'
 };
 export function renderPhotoStack(g,prefix,locale){
-  if(g.collections?.length)return renderPhotoCollections(g,prefix,locale);
+  if(g.collections?.length&&g.collectionDisplay!=='stack')return renderPhotoCollections(g,prefix,locale);
   const en=locale==='en',t=ui[en?'en':'zh'];
   const l=en?(g.locales?.en||{title:enStackTitles[g.id]||'Original Work Stack',description:''}):(g.locales?.zh||{title:'原始作品檔案',description:''});
   return `<section class="ae-gallery ps-gallery" data-photo-stack="${e(prefix)}" data-ps-page="0" data-ps-open="false" aria-labelledby="${prefix}-title"><header class="ae-heading"><h3 id="${prefix}-title">${e(l.title)}</h3>${l.description?`<p>${e(l.description)}</p>`:''}<p>${e(t.hint)}</p></header><div class="ps-controls"><button type="button" data-ps-toggle aria-expanded="false" aria-controls="${prefix}-grid">${t.open}</button><div><button type="button" data-ps-prev>${t.prev}</button><span data-ps-count role="status" aria-live="polite"></span><button type="button" data-ps-next>${t.next}</button></div></div><div class="ps-stage" id="${prefix}-grid">${cards(g.assets.slice(0,6),prefix)}</div></section>`;
 }
 export function bindPhotoStacks(root,c){const cleanups=[],isEn=c?.locale==='en'||root.dataset?.caseLocale==='en'||document.documentElement.lang.startsWith('en'),t=ui[isEn?'en':'zh'];
- for(const g of c.evidenceGalleries||[]){if(g.presentation!=='stack-grid'||g.collections?.length)continue;const prefix=`ae-${c.id.toLowerCase()}-${g.id}`,host=[...root.querySelectorAll('[data-photo-stack]')].find(n=>n.dataset.photoStack===prefix);if(!host)continue;
+ for(const g of c.evidenceGalleries||[]){if(g.presentation!=='stack-grid'||(g.collections?.length&&g.collectionDisplay!=='stack'))continue;const prefix=`ae-${c.id.toLowerCase()}-${g.id}`,host=[...root.querySelectorAll('[data-photo-stack]')].find(n=>n.dataset.photoStack===prefix);if(!host)continue;
   const stage=host.querySelector('.ps-stage'),toggle=host.querySelector('[data-ps-toggle]'),reduce=matchMedia('(prefers-reduced-motion:reduce)');let animations=[],disposed=false,raf=null;
   const stop=()=>{animations.forEach(a=>a.cancel());animations=[];};
   function position(){if(disposed||!stage.getBoundingClientRect().width)return;stop();const rect=stage.getBoundingClientRect(),open=host.dataset.psOpen==='true';for(const [i,card] of [...stage.children].entries()){const dx=(rect.width-card.offsetWidth)/2-card.offsetLeft+(i-2.5)*3,dy=(stage.clientHeight-card.offsetHeight)/2-card.offsetTop+(i-2.5)*2;card.style.transform=open?'none':`translate(${dx}px,${dy}px) rotate(${angles[i]}deg)`;card.style.zIndex=open?'auto':String(i+1);card.querySelector('button').tabIndex=open?0:-1;}
