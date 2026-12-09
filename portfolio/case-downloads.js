@@ -1,9 +1,10 @@
 import {escapeHTML as e} from './model.js';
+import {canPresentEntry} from './publication-access.js';
 const hasCJK=value=>/[\u3400-\u9fff]/.test(String(value||''));
 export function renderCaseDownloads(c,locale='zh'){
-  if(!c.review||!c.downloads?.length)return '';
+  if(!c.downloads?.length)return '';
   const en=locale==='en';
-  return c.downloads.map(d=>{
+  return c.downloads.filter(d=>canPresentEntry(c,'downloads',d.id)).map(d=>{
     const document=d.kind==='document';
     const label=hasCJK(d.label)?(en?(document?'Open proposal':'Download prototype'):(document?'開啟企劃書':'下載試玩版')):d.label;
     const instructions=hasCJK(d.instructions)?(en?'Open the linked file for access details.':d.instructions):d.instructions;

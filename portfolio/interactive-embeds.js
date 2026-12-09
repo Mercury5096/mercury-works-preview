@@ -1,4 +1,5 @@
 import {escapeHTML as e} from './model.js';
+import {canPresentEntry} from './publication-access.js';
 const cleanText=(value,en,fallback='')=>en&&/[\u3400-\u9fff]/.test(String(value||''))?fallback:String(value||'');
 function safeStudio(value){try{const u=new URL(value);return u.protocol==='https:'&&u.hostname==='mercury5096.github.io'&&!u.port&&!u.username&&!u.password&&u.pathname==='/ai-novel-studio-showcase/'&&!u.search&&!u.hash?u.href:null;}catch{return null;}}
 function safeGame(value){try{const u=new URL(value);return u.protocol==='https:'&&u.hostname==='mercury5096.github.io'&&!u.port&&!u.username&&!u.password&&u.pathname==='/dating-sim-prototype/'&&!u.search&&!u.hash?u.href:null;}catch{return null;}}
@@ -29,7 +30,7 @@ function renderWork(c,v,kind,locale){
   return `<section class="ie-work" data-interactive-work="${e(v.id)}" aria-labelledby="ie-${e(c.id)}-${e(v.id)}"><h3 id="ie-${e(c.id)}-${e(v.id)}">${e(title)}</h3><p>${e(description)}</p><p class="ie-credit">${e(credit)}</p><div class="ie-stage" aria-busy="false"><button type="button" data-load-scene="${e(v.id)}" aria-label="${en?'Launch':'啟動'} ${e(title)}"><span class="ie-symbol" aria-hidden="true">◇</span><span>${t.action}<small>${t.note}</small></span></button></div><footer><p data-scene-status role="status" aria-live="polite">${en?'Not loaded':'互動尚未載入'}</p><button type="button" data-stop-scene="${e(v.id)}" hidden>${t.stop}</button><a href="${e(v.url)}" target="_blank" rel="noopener noreferrer">${t.open}</a></footer></section>`;
 }
 export function renderInteractiveEmbeds(c,locale='zh'){
-  if(!c.review||!c.interactives?.length)return '';
+  if(!c.interactives?.length)return '';
   const en=locale==='en';
   let kind='spline',header=copy[en?'en':'zh'].spline,valid;
   if(c.id==='MW-022'){kind='studio';header=copy[en?'en':'zh'].studio;valid=v=>v.kind==='studio'&&safeStudio(v.url);}
@@ -37,14 +38,15 @@ export function renderInteractiveEmbeds(c,locale='zh'){
   else if(c.id==='MW-021'){kind='site';header=copy[en?'en':'zh'].site;valid=v=>v.kind==='site'&&safeProduct(v.url);}
   else if(c.id==='MW-020'){kind='comic';header=copy[en?'en':'zh'].comic;valid=v=>v.kind==='comic'&&safeComic(v.url);}
   else valid=v=>v.kind==='spline'&&safeSpline(v.url);
-  const works=c.interactives.filter(valid);
+  const works=c.interactives.filter(v=>canPresentEntry(c,'interactives',v.id)&&valid(v));
   if(!works.length)return '';
   return `<section class="ie-gallery" aria-label="${header.aria}"><header><p class="pf-kicker">${kind==='studio'?'INTERACTIVE SHOWCASE':kind==='game'?'PLAYABLE PROTOTYPE':kind==='site'?'PRODUCT PROTOTYPE':kind==='comic'?'INTERACTIVE COMIC':'INTERACTIVE WORKS'}</p><h2>${header.title}</h2><p>${header.description}</p></header>${works.map(v=>renderWork(c,v,kind,locale)).join('')}</section>`;
 }
 export function bindInteractiveEmbeds(root,c){
-  if(!c.review||!c.interactives?.length)return()=>{};
+  if(!c.interactives?.length)return()=>{};
   const states=new Map();let active=null,disposed=false;
   for(const v of c.interactives){
+    if(!canPresentEntry(c,'interactives',v.id))continue;
     const url=v.kind==='spline'?safeSpline(v.url):c.id==='MW-020'&&v.kind==='comic'?safeComic(v.url):c.id==='MW-021'&&v.kind==='site'?safeProduct(v.url):c.id==='MW-006'&&v.kind==='game'?safeGame(v.url):c.id==='MW-022'&&v.kind==='studio'?safeStudio(v.url):null;
     const host=[...root.querySelectorAll('[data-interactive-work]')].find(n=>n.dataset.interactiveWork===v.id);
     if(!url||!host)continue;
