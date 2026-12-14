@@ -1,0 +1,2266 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-14T11:54:11.169Z",
+  "mode": "m4-preview",
+  "sourceProfile": "https://mercury5096.github.io/mercury-lab/ai-profile.json",
+  "siteUrl": "https://mercury5096.github.io/mercury-works-preview/",
+  "caseCount": 23,
+  "cases": [
+    {
+      "id": "MW-001",
+      "name": {
+        "zh": "食譜系列出版",
+        "en": "Cookbook Publishing Series"
+      },
+      "subtitle": {
+        "zh": "",
+        "en": ""
+      },
+      "category": "Publishing & Content Operations",
+      "summary": {
+        "zh": "與編輯、廚師及攝影團隊合作，參與逾 50 本食譜的出版企劃、製作統籌與視覺設計。",
+        "en": "Worked with an editor, chefs and photographers on more than 50 cookbooks, coordinating production and handling visual design."
+      },
+      "showcase": {
+        "zh": "Mercury 與編輯共同規劃出版主題及長期內容方向，負責廚師媒合、外包攝影安排、現場採訪、烹飪步驟攝影、視覺設計、系列排版與製作交付。\n\n依各冊主題安排製作人力，沿用系列製作規範，同時保留每本書的視覺特色，配合資方需求安排交付。",
+        "en": "Mercury planned publishing themes and long-term editorial direction with the editor, sourced chefs, coordinated external photographers, conducted interviews, photographed cooking steps, designed layouts and coordinated delivery.\n\nEach book followed shared production standards, with staffing and visual design adapted to its subject and the client's delivery requirements."
+      },
+      "role": {
+        "zh": "出版企劃、製作統籌與視覺設計",
+        "en": "Publishing Planning, Production Coordination & Visual Design"
+      },
+      "contribution": {
+        "zh": "出版企劃、製作統籌與視覺設計",
+        "en": "Publishing Planning, Production Coordination & Visual Design"
+      },
+      "completion": {
+        "zh": "50+ 食譜出版專案與系列化製作流程",
+        "en": "50+ cookbook publishing projects and a repeatable series production workflow"
+      },
+      "deliverables": {
+        "zh": "食譜出版品、系列版面、採訪與攝影素材及出版交付",
+        "en": "Cookbook publications, layout design across the series, interview and photography materials, and production delivery"
+      },
+      "collaboration": {
+        "zh": "Mercury 與編輯 Stephanie Lim、外包廚師及外包攝影團隊共同協作；資方／印刷廠負責印刷與發行，各自權責分列。",
+        "en": "Mercury collaborated with editor Stephanie Lim, outsourced chefs and an external photography team. The client / printer handled printing and distribution."
+      },
+      "boundaries": {
+        "zh": "編輯 Stephanie Lim 負責中英文食譜翻譯與編輯；資方負責印刷與發行。",
+        "en": "Editor Stephanie Lim handled Chinese/English recipe translation and editing; the client handled printing and distribution."
+      },
+      "capabilities": {
+        "all": [
+          "U1",
+          "U4",
+          "U3"
+        ],
+        "primary": [
+          "U1",
+          "U4"
+        ],
+        "secondary": [
+          "U3"
+        ],
+        "stickerUnit": "U1",
+        "keywords": {
+          "zh": {
+            "U1": [
+              "系列出版企劃",
+              "內容統籌",
+              "閱讀規範建立"
+            ],
+            "U4": [
+              "長期時程規劃",
+              "外包與資源管理",
+              "標準化製作流程"
+            ],
+            "U3": [
+              "視覺設計與排版",
+              "攝影與食品造型",
+              "採訪與圖文整合"
+            ]
+          },
+          "en": {
+            "U1": [
+              "Publishing series planning",
+              "Content coordination",
+              "Editorial and readability standards"
+            ],
+            "U4": [
+              "Long-range scheduling",
+              "Outsourced resource coordination",
+              "Standardized production workflow"
+            ],
+            "U3": [
+              "Visual design and layout",
+              "Photography and food styling",
+              "Interviews and integration of text and images"
+            ]
+          }
+        }
+      },
+      "tools": [],
+      "evidence": [],
+      "url": "https://mercury5096.github.io/mercury-works-preview/works/MW-001/"
+    },
+    {
+      "id": "MW-002",
+      "name": {
+        "zh": "美味風采",
+        "en": "Oriental Cuisine Magazine"
+      },
+      "subtitle": {
+        "zh": "",
+        "en": ""
+      },
+      "category": "Magazine Publishing",
+      "summary": {
+        "zh": "參與 24 期飲食生活雜誌《美味風采》的製作，負責美術排版設計、實地餐廳採訪及撰稿。",
+        "en": "Worked on 24 issues of the food and lifestyle magazine *Oriental Cuisine*, designing page layouts, interviewing restaurant staff and writing articles."
+      },
+      "showcase": {
+        "zh": "除了雜誌美術排版，Mercury 也實地走訪餐廳、採訪及撰稿，將店家特色與餐飲資訊整理成期刊內容。",
+        "en": "Alongside designing magazine layouts, Mercury visited restaurants, conducted interviews and wrote articles about local dining."
+      },
+      "role": {
+        "zh": "雜誌美術排版、餐廳採訪與撰稿",
+        "en": "Magazine layout design, restaurant interviews and article writing"
+      },
+      "contribution": {
+        "zh": "雜誌美術排版、餐廳採訪與撰稿",
+        "en": "Magazine layout design, restaurant interviews and article writing"
+      },
+      "completion": {
+        "zh": "24 期飲食生活雜誌美術排版與餐廳採訪撰稿",
+        "en": "Layout design and restaurant coverage across 24 magazine issues"
+      },
+      "deliverables": {
+        "zh": "24 期雜誌美術版面與餐廳採訪內容",
+        "en": "Art layouts and restaurant interview content for 24 magazine issues"
+      },
+      "collaboration": {
+        "zh": "Mercury 負責美術排版、餐廳採訪及撰稿，與編輯及製作團隊共同完成期刊。",
+        "en": "Mercury designed layouts, conducted restaurant interviews and wrote articles, working with the editorial and production team."
+      },
+      "boundaries": {
+        "zh": "",
+        "en": ""
+      },
+      "capabilities": {
+        "all": [
+          "U1",
+          "U3"
+        ],
+        "primary": [
+          "U1"
+        ],
+        "secondary": [
+          "U3"
+        ],
+        "stickerUnit": "U1",
+        "keywords": {
+          "zh": {
+            "U1": [
+              "飲食專題採訪",
+              "期刊內容編排"
+            ],
+            "U3": [
+              "雜誌美術設計",
+              "圖文版式整合"
+            ]
+          },
+          "en": {
+            "U1": [
+              "Food-feature interviews",
+              "Magazine content layout"
+            ],
+            "U3": [
+              "Magazine layout design",
+              "Editorial image-and-text layout"
+            ]
+          }
+        }
+      },
+      "tools": [],
+      "evidence": [],
+      "url": "https://mercury5096.github.io/mercury-works-preview/works/MW-002/"
+    },
+    {
+      "id": "MW-003",
+      "name": {
+        "zh": "原創世界觀與系列 IP",
+        "en": "Original Worlds & Series IP"
+      },
+      "subtitle": {
+        "zh": "",
+        "en": ""
+      },
+      "category": "Original Fiction & IP",
+      "summary": {
+        "zh": "《封神之狩》四冊與前傳系列《獵影》三冊，共享同一世界觀，涵蓋角色設定及長篇小說創作。",
+        "en": "Four volumes of *Fengshen Zhishou* and three volumes of its prequel series, *Lieying*, share a fictional universe developed through character creation and long-form fiction."
+      },
+      "showcase": {
+        "zh": "Mercury 建立兩個系列共用的世界觀與角色關係，並完成多冊小說正文創作。兩個系列在同一創作脈絡下，各自展開不同的故事。",
+        "en": "Mercury developed the shared fictional universe and character relationships and wrote the novels. The two series tell distinct stories within the same world."
+      },
+      "role": {
+        "zh": "世界觀設定、角色塑造與長篇小說創作",
+        "en": "Worldbuilding, character development and long-form fiction writing"
+      },
+      "contribution": {
+        "zh": "世界觀設定、角色塑造與長篇小說創作",
+        "en": "Worldbuilding, character development and long-form fiction writing"
+      },
+      "completion": {
+        "zh": "《封神之狩》四冊與《獵影》三冊出版作品",
+        "en": "Four published volumes of Fengshen Zhishou and three of Lieying"
+      },
+      "deliverables": {
+        "zh": "《封神之狩》四冊、《獵影》三冊小說文本及系列角色設定",
+        "en": "Novel manuscripts for four volumes of Fengshen Zhishou and three volumes of Lieying, with related character settings"
+      },
+      "collaboration": {
+        "zh": "出版社：普天出版／凌雲文創有限公司；《封神之狩》繪師及人物設定繪師：九月紫；《獵影》繪師：雷思利。",
+        "en": "*Fengshen Zhishou* was published by Putian Publishing / Lingyun Cultural & Creative Co., Ltd., with cover and character design by Jiuyuezi. Illustration for *Lieying* was by Lei Sili."
+      },
+      "boundaries": {
+        "zh": "《封神之狩》封面及人物設定繪師為九月紫；《獵影》繪師為雷思利。",
+        "en": "Cover and character design for *Fengshen Zhishou* were by Jiuyuezi; illustration for *Lieying* was by Lei Sili."
+      },
+      "capabilities": {
+        "all": [
+          "U2",
+          "U1"
+        ],
+        "primary": [
+          "U2"
+        ],
+        "secondary": [
+          "U1"
+        ],
+        "stickerUnit": "U2",
+        "keywords": {
+          "zh": {
+            "U1": [
+              "系列章節規劃",
+              "商業出版交付"
+            ],
+            "U2": [
+              "世界觀架構設定",
+              "核心角色塑造",
+              "多冊長篇敘事"
+            ],
+            "U3": [],
+            "U4": [],
+            "U5": [],
+            "U6": []
+          },
+          "en": {
+            "U1": [
+              "Series and chapter planning",
+              "Commercial publishing delivery"
+            ],
+            "U2": [
+              "Fictional worldbuilding",
+              "Core character development",
+              "Multi-volume storytelling"
+            ],
+            "U3": [],
+            "U4": [],
+            "U5": [],
+            "U6": []
+          }
+        }
+      },
+      "tools": [],
+      "evidence": [],
+      "url": "https://mercury5096.github.io/mercury-works-preview/works/MW-003/"
+    },
+    {
+      "id": "MW-004",
+      "name": {
+        "zh": "商業及獨立小說出版",
+        "en": "Commercial & Independent Novel Publishing"
+      },
+      "subtitle": {
+        "zh": "",
+        "en": ""
+      },
+      "category": "Publishing & Writing",
+      "summary": {
+        "zh": "累積出版超過 20 本商業及獨立小說作品。Mercury 除了擔任小說作者外，亦負責編輯溝通、封面繪師對接及獨立出版全流程統籌。",
+        "en": "More than 20 published novels across commercial and independent publishing, with work ranging from fiction writing to coordinating editors, cover illustrators and independent releases."
+      },
+      "showcase": {
+        "zh": "除了長篇小說創作，Mercury 也參與作品從稿件到出版的協作工作，包括與編輯討論內容、對接封面繪師，以及處理獨立出版所需的製作與發行安排。這些經驗橫跨商業出版合作與自主出版實務。",
+        "en": "Alongside writing long-form fiction, Mercury worked across the publishing process: communicating with editors, coordinating cover illustrators and handling practical aspects of independent publication. The experience spans both publisher-led projects and self-managed releases."
+      },
+      "role": {
+        "zh": "小說創作、編輯與封面繪師協調，以及獨立出版統籌",
+        "en": "Fiction writing, coordination with editors and cover illustrators, and management of independent publication"
+      },
+      "contribution": {
+        "zh": "小說創作、編輯與封面繪師協調，以及獨立出版統籌",
+        "en": "Fiction writing, coordination with editors and cover illustrators, and management of independent publication"
+      },
+      "completion": {
+        "zh": "20+ 本商業及獨立小說出版作品",
+        "en": "More than 20 commercially and independently published novels"
+      },
+      "deliverables": {
+        "zh": "20+ 本商業及獨立出版小說作品",
+        "en": "More than 20 commercially and independently published novels"
+      },
+      "collaboration": {
+        "zh": "作者 Mercury（筆名：玖錚、水銀、墨甄）；合作出版單位包括普天出版、尖端出版、東販出版、平心出版、POPO 出版及大將出版等。\n合作繪師：雷思利、九月紫、蕾拉、ZawarC、Mirro Ding、Ened。",
+        "en": "Author: Mercury (pen names: Jiu Zheng, Shuiyin and Mozhen). Publishing partners included Putian Publishing, Sharp Point Press, Tohan Publishing, Pingxin Publishing, POPO Publishing and Dajiang Publishing.\nCollaborating cover illustrators: Lei Sili, Jiuyuezi, Leila, ZawarC, Mirro Ding and Ened."
+      },
+      "boundaries": {
+        "zh": "出版總數包含商業及獨立小說作品，與 MW-003 展示的系列作品可能重疊。合作繪師統一署名，不逐本對應。",
+        "en": "The total covers commercial and independently published novels and may overlap with the series featured in MW-003. Illustrators are credited collectively rather than by title."
+      },
+      "capabilities": {
+        "all": [
+          "U1",
+          "U2",
+          "U4"
+        ],
+        "primary": [
+          "U1"
+        ],
+        "secondary": [
+          "U2",
+          "U4"
+        ],
+        "stickerUnit": "U1",
+        "keywords": {
+          "zh": {
+            "U1": [
+              "商業與獨立出版統籌",
+              "書稿編輯對接"
+            ],
+            "U2": [
+              "多題材長篇小說創作"
+            ],
+            "U3": [],
+            "U4": [
+              "繪師發包",
+              "出版排程協調"
+            ],
+            "U5": [],
+            "U6": []
+          },
+          "en": {
+            "U1": [
+              "Commercial and independent publishing coordination",
+              "Manuscript coordination with editors"
+            ],
+            "U2": [
+              "Long-form fiction across genres"
+            ],
+            "U3": [],
+            "U4": [
+              "Illustrator commissioning",
+              "Publishing schedule coordination"
+            ],
+            "U5": [],
+            "U6": []
+          }
+        }
+      },
+      "tools": [],
+      "evidence": [],
+      "url": "https://mercury5096.github.io/mercury-works-preview/works/MW-004/"
+    },
+    {
+      "id": "MW-005",
+      "name": {
+        "zh": "海外出版與版權授權",
+        "en": "International Publishing & Rights Licensing"
+      },
+      "subtitle": {
+        "zh": "",
+        "en": ""
+      },
+      "category": "Rights & International Publishing",
+      "summary": {
+        "zh": "《餐桌上的愛情》泰文版已出版，《封神之狩》越南文版已有出版紀錄。Mercury 負責著作授權與合作洽談；海外版本的翻譯、製作與發行由當地合作出版社負責。",
+        "en": "The Thai edition of *Canzhuo Shang de Aiqing* has been published, and the Vietnamese edition of *Fengshen Zhishou* has a verified publication record. Mercury handled copyright licensing and partnership negotiations, while local publishing partners handled translation, production and distribution."
+      },
+      "showcase": {
+        "zh": "Mercury 與泰國及越南的出版合作方洽談著作授權，讓原有中文小說進入其他語言的出版市場。",
+        "en": "Mercury negotiated publishing rights with partners in Thailand and Vietnam, bringing Chinese-language novels to readers in other languages."
+      },
+      "role": {
+        "zh": "著作授權與海外出版合作洽談",
+        "en": "Mercury handled copyright licensing and overseas publishing negotiations."
+      },
+      "contribution": {
+        "zh": "著作授權與海外出版合作洽談",
+        "en": "Mercury handled copyright licensing and overseas publishing negotiations."
+      },
+      "completion": {
+        "zh": "《餐桌上的愛情》泰文版已出版；《封神之狩》越南文版已有出版紀錄",
+        "en": "Thai edition of *Canzhuo Shang de Aiqing* published; Vietnamese edition of *Fengshen Zhishou* has a verified publication record"
+      },
+      "deliverables": {
+        "zh": "《餐桌上的愛情》泰文版與《封神之狩》越南文版著作授權合作協議",
+        "en": "Copyright licensing agreements for the Thai edition of *Canzhuo Shang de Aiqing* and the Vietnamese edition of *Fengshen Zhishou*"
+      },
+      "collaboration": {
+        "zh": "泰文版《餐桌上的愛情》由 Deep Publishing 出版；《封神之狩》越南文版由 Owlbooks 製作發行，合作出版社為 NXB Văn Học。",
+        "en": "The Thai edition of *Canzhuo Shang de Aiqing* was published by Deep Publishing. The Vietnamese-language edition of *Fengshen Zhishou* was produced and distributed by Owlbooks in partnership with NXB Văn Học."
+      },
+      "boundaries": {
+        "zh": "Mercury 負責原創著作授權與海外合作洽談；翻譯、裝幀製作、印刷發行及當地銷售均由海外合作出版社負責。",
+        "en": "Mercury handled original copyright licensing and overseas partnership negotiations; translation, book production, printing and local distribution were handled by the overseas publishing partners."
+      },
+      "capabilities": {
+        "all": [
+          "U1",
+          "U2",
+          "U4"
+        ],
+        "primary": [
+          "U1"
+        ],
+        "secondary": [
+          "U2",
+          "U4"
+        ],
+        "stickerUnit": "U1",
+        "keywords": {
+          "zh": {
+            "U1": [
+              "海外版權輸出",
+              "跨語系作品授權"
+            ],
+            "U2": [
+              "原創 IP 跨市場延伸"
+            ],
+            "U3": [],
+            "U4": [
+              "海外出版合作洽談"
+            ],
+            "U5": [],
+            "U6": []
+          },
+          "en": {
+            "U1": [
+              "International rights licensing",
+              "Cross-language publishing rights"
+            ],
+            "U2": [
+              "Cross-market development of original IP"
+            ],
+            "U3": [],
+            "U4": [
+              "Overseas publishing partnerships"
+            ],
+            "U5": [],
+            "U6": []
+          }
+        }
+      },
+      "tools": [],
+      "evidence": [],
+      "url": "https://mercury5096.github.io/mercury-works-preview/works/MW-005/"
+    },
+    {
+      "id": "MW-006",
+      "name": {
+        "zh": "雨停之前",
+        "en": "Before the Rain Stops"
+      },
+      "subtitle": {
+        "zh": "AI 輔助開發戀愛遊戲",
+        "en": "AI-Assisted Dating Sim Development"
+      },
+      "category": "AI-Assisted Game Development",
+      "summary": {
+        "zh": "《雨停之前》是一款 AI 輔助開發的戀愛視覺小說原型。Mercury 在沒有程式開發背景的情況下，主導遊戲機制、AI 工具分工與測試驗收，完成三階段、每階段十回合的互動敘事、好感度與多結局可玩原型。",
+        "en": "*Before the Rain Stops* is an AI-assisted dating sim prototype. Without a programming background, Mercury led game mechanics design, assigned tasks to AI tools and tested the resulting playable prototype featuring three stages of ten turns each, relationship scoring and multiple endings."
+      },
+      "showcase": {
+        "zh": "玩家透過角色選擇與回合互動累積好感度，遊戲分為三個階段，每階段十回合，設有好結局（HE）與壞結局（BE）。Mercury 規劃機制與功能需求、分配 AI 任務、整合素材並進行測試，與 GPT、Codex 及 Gemini 協作完成可玩的網頁原型。",
+        "en": "Players build relationship scores through choices and turn-based interactions across three stages of ten turns each, leading to happy (HE) or bad (BE) endings. Mercury designed the mechanics, defined requirements, assigned AI tasks, integrated assets and tested the playable web prototype built with GPT, Codex and Gemini."
+      },
+      "role": {
+        "zh": "遊戲概念、回合與好感度機制、功能需求、AI 任務分工、素材整合與驗收",
+        "en": "Game concept, turn-based and relationship mechanics, feature requirements, AI task coordination, asset integration and testing"
+      },
+      "contribution": {
+        "zh": "遊戲概念、回合與好感度機制、功能需求、AI 任務分工、素材整合與驗收",
+        "en": "Game concept, turn-based and relationship mechanics, feature requirements, AI task coordination, asset integration and testing"
+      },
+      "completion": {
+        "zh": "三階段、每階段十回合的可玩戀愛遊戲網頁原型，含好感度與多結局機制",
+        "en": "A playable web-based dating sim with three stages of ten turns each, relationship scores and multiple endings"
+      },
+      "deliverables": {
+        "zh": "戀愛遊戲網頁原型、三階段互動流程、好感度與 HE／BE 結局機制",
+        "en": "Playable dating sim, three-stage interaction flow, relationship scoring, and happy and bad endings (HE/BE)"
+      },
+      "collaboration": {
+        "zh": "Mercury 主導；GPT 企劃協作、Codex 程式實作、Gemini 視覺生成。",
+        "en": "Mercury led the project; GPT supported planning, Codex implemented code, and Gemini generated visuals."
+      },
+      "boundaries": {
+        "zh": "",
+        "en": ""
+      },
+      "capabilities": {
+        "all": [
+          "U5",
+          "U6",
+          "U2",
+          "U3"
+        ],
+        "primary": [
+          "U5",
+          "U6"
+        ],
+        "secondary": [
+          "U2",
+          "U3"
+        ],
+        "stickerUnit": "U5",
+        "keywords": {
+          "zh": {
+            "U5": [
+              "多模型任務分工",
+              "AI 遊戲開發驗證",
+              "人工成果驗收"
+            ],
+            "U6": [
+              "回合與好感度機制",
+              "多結局互動原型",
+              "網頁遊戲部署"
+            ],
+            "U2": [
+              "分支式互動敘事",
+              "選項與結局關聯"
+            ],
+            "U3": [
+              "角色與場景素材整合",
+              "遊戲視聽體驗配置"
+            ]
+          },
+          "en": {
+            "U5": [
+              "Multi-model task coordination",
+              "AI-assisted game development testing",
+              "Human-led testing and review"
+            ],
+            "U6": [
+              "Turn-based and relationship mechanics",
+              "Interactive prototype with multiple endings",
+              "Web game deployment"
+            ],
+            "U2": [
+              "Branching interactive narrative",
+              "Choice-to-ending design"
+            ],
+            "U3": [
+              "Character and environment asset integration",
+              "Game audiovisual experience design"
+            ]
+          }
+        }
+      },
+      "tools": [],
+      "evidence": [],
+      "url": "https://mercury5096.github.io/mercury-works-preview/works/MW-006/"
+    },
+    {
+      "id": "MW-007",
+      "name": {
+        "zh": "GSK 多品牌電商製作",
+        "en": "GSK Multi-Brand E-commerce Visual Production"
+      },
+      "subtitle": {
+        "zh": "",
+        "en": ""
+      },
+      "category": "E-commerce Visual Production",
+      "summary": {
+        "zh": "負責 GSK 多品牌電商視覺製作，依不同產品線、市場與版位需求調整設計尺寸與呈現方式，並自主安排工作進度，確保任務準時交付。",
+        "en": "Produced e-commerce visuals for multiple GSK brands, adapting designs across product lines, formats and markets while independently scheduling tasks for on-time delivery."
+      },
+      "showcase": {
+        "zh": "Mercury 依各品牌、產品線、市場及電商版位的規格調整視覺素材，並自行安排每日設計任務，按時交付。",
+        "en": "Mercury adapted e-commerce graphics to the requirements of each brand, product line, market and placement, scheduling daily design tasks and meeting delivery deadlines."
+      },
+      "role": {
+        "zh": "負責多品牌、多尺寸及跨市場電商視覺適配製作，自主安排日常設計任務排程並準時交付。",
+        "en": "Adapted e-commerce visuals across brands, sizes and markets, scheduled daily design tasks and delivered them on time."
+      },
+      "contribution": {
+        "zh": "負責多品牌、多尺寸及跨市場電商視覺適配製作，自主安排日常設計任務排程並準時交付。",
+        "en": "Adapted e-commerce visuals across brands, sizes and markets, scheduled daily design tasks and delivered them on time."
+      },
+      "completion": {
+        "zh": "GSK 多品牌、跨產品線及跨市場電商視覺素材",
+        "en": "E-commerce visuals adapted for multiple GSK brands, product lines and markets"
+      },
+      "deliverables": {
+        "zh": "GSK 多品牌、多產品線及跨市場電商視覺素材",
+        "en": "GSK e-commerce visual assets across brands, product lines and markets"
+      },
+      "collaboration": {
+        "zh": "Mercury 負責多品牌電商視覺製作與日常設計任務排程；最終審核與校對由主管負責。",
+        "en": "Mercury handled multi-brand visual production and daily design scheduling; final review and proofreading were handled by the supervisor."
+      },
+      "boundaries": {
+        "zh": "",
+        "en": ""
+      },
+      "capabilities": {
+        "all": [
+          "U3",
+          "U4"
+        ],
+        "primary": [
+          "U3"
+        ],
+        "secondary": [
+          "U4"
+        ],
+        "stickerUnit": "U3",
+        "keywords": {
+          "zh": {
+            "U3": [
+              "多品牌視覺規範",
+              "跨尺寸版面適配",
+              "跨市場視覺製作"
+            ],
+            "U4": [
+              "多任務自主排程",
+              "高頻準時交付"
+            ]
+          },
+          "en": {
+            "U3": [
+              "Multi-brand visual standards",
+              "Cross-format layout adaptation",
+              "Cross-market visual production"
+            ],
+            "U4": [
+              "Independent multi-task scheduling",
+              "Reliable on-time delivery"
+            ]
+          }
+        }
+      },
+      "tools": [],
+      "evidence": [],
+      "url": "https://mercury5096.github.io/mercury-works-preview/works/MW-007/"
+    },
+    {
+      "id": "MW-008",
+      "name": {
+        "zh": "衡燈問世 EP11",
+        "en": "Hengdeng EP11"
+      },
+      "subtitle": {
+        "zh": "AI 影片製作與原創 IP 合作",
+        "en": "AI Video Production & Original-IP Collaboration"
+      },
+      "category": "AI Video Production",
+      "summary": {
+        "zh": "Mercury 主導《衡燈問世》EP11 的原創角色、短劇企劃及影音製作，結合 AI 影片生成、自製 TTS 配音與人工剪輯。另收錄林詩芸獨立製作的《鬼面武士與千君》合作預告片，兩片分開署名。",
+        "en": "Mercury led the original character development, short-form story and video production for Hengdeng EP11, using AI-generated footage, a custom TTS workflow and manual editing. A separate trailer for Guimian Wushi yu Qianjun was independently produced by Lin Shiyun and is credited separately."
+      },
+      "showcase": {
+        "zh": "《衡燈問世》EP11 由 Mercury 主導創意、角色設定與短篇敘事，使用 Flow 生成影片，並透過自製 TTS 處理跨片段配音，再以 Filmora 14 完成人工剪輯、字幕、音效與後製，整合成約 40 秒短篇成片。",
+        "en": "For *Hengdeng* EP11, Mercury led the creative direction, character development and short-form narrative. Flow was used for video generation, while a custom TTS workflow helped maintain voice consistency across clips. Mercury then completed manual editing, subtitles, sound and post-production in Filmora 14, delivering an approximately 40-second short."
+      },
+      "role": {
+        "zh": "《衡燈問世》EP11：創意、角色與短劇企劃、AI 圖像及影片生成、配音工具協作、字幕音效、人工剪輯後製與成片驗收。《鬼面武士與千君》：提供原創 IP 文字版角色設定，檢視成片並提出意見；影音製作、分鏡及影片腳本不屬於 Mercury 的工作範圍。",
+        "en": "Hengdeng EP11: creative direction, character and story development, AI image and video generation, voice-tool collaboration, subtitles, sound, manual editing, post-production and final review. Guimian Wushi yu Qianjun: written character settings for the original IP and feedback on the finished trailer; audiovisual production, storyboarding and scripting were outside Mercury's role."
+      },
+      "contribution": {
+        "zh": "《衡燈問世》EP11：創意、角色與短劇企劃、AI 圖像及影片生成、配音工具協作、字幕音效、人工剪輯後製與成片驗收。《鬼面武士與千君》：提供原創 IP 文字版角色設定，檢視成片並提出意見；影音製作、分鏡及影片腳本不屬於 Mercury 的工作範圍。",
+        "en": "Hengdeng EP11: creative direction, character and story development, AI image and video generation, voice-tool collaboration, subtitles, sound, manual editing, post-production and final review. Guimian Wushi yu Qianjun: written character settings for the original IP and feedback on the finished trailer; audiovisual production, storyboarding and scripting were outside Mercury's role."
+      },
+      "completion": {
+        "zh": "《衡燈問世》EP11 約 40 秒成片、自製 TTS 配音流程及《鬼面武士與千君》原創文字角色設定與成片意見",
+        "en": "An approximately 40-second Hengdeng EP11, a custom text-to-speech (TTS) workflow, and written character settings and feedback on the Guimian Wushi yu Qianjun trailer"
+      },
+      "deliverables": {
+        "zh": "《衡燈問世》EP11 約 40 秒成片、自製 TTS 配音流程及《鬼面武士與千君》原創文字角色設定與成片意見",
+        "en": "An approximately 40-second Hengdeng EP11, a custom text-to-speech (TTS) workflow, and written character settings and feedback on the Guimian Wushi yu Qianjun trailer"
+      },
+      "collaboration": {
+        "zh": "EP11：Mercury 主導，GPT 協作發想與人物設定、Flow 生成影片、自製 TTS 配音，Filmora 14 人工剪輯後製。合作預告片：《鬼面武士與千君》由林詩芸獨立負責視覺、分鏡、AI 生成與剪輯等影音製作；Mercury 僅提供原創文字設定及成片意見。",
+        "en": "EP11: Mercury-led, with GPT supporting ideation and character settings, Flow generating video, custom TTS for voice, and manual editing and post-production in Filmora 14. The collaborative trailer Guimian Wushi yu Qianjun was independently produced by Lin Shiyun, who handled visuals, storyboarding, AI generation and editing. Mercury contributed only written original-IP character settings and feedback on the finished video."
+      },
+      "boundaries": {
+        "zh": "兩部作品分開呈現與署名：《衡燈問世》EP11 為 Mercury 主導作品；《鬼面武士與千君》由林詩芸獨立製作影音，Mercury 僅提供文字角色設定與成片意見，未負責分鏡或影片腳本。",
+        "en": "The two works are presented and credited separately. Mercury led Hengdeng EP11. Lin Shiyun independently produced the audiovisual work for Guimian Wushi yu Qianjun; Mercury contributed only written character settings and feedback on the finished video, not storyboarding or the video script."
+      },
+      "capabilities": {
+        "all": [
+          "U3",
+          "U5",
+          "U2",
+          "U6",
+          "U4"
+        ],
+        "primary": [
+          "U3",
+          "U5",
+          "U2"
+        ],
+        "secondary": [
+          "U6",
+          "U4"
+        ],
+        "stickerUnit": "U3",
+        "keywords": {
+          "zh": {
+            "U1": [],
+            "U2": [
+              "原創角色與世界觀",
+              "短劇敘事開發",
+              "小說 IP 影音化協作"
+            ],
+            "U3": [
+              "AI 動畫影片製作",
+              "人工剪輯與後製",
+              "跨片段聲音整合"
+            ],
+            "U4": [
+              "端到端影音製作流程",
+              "生成額度與製作取捨"
+            ],
+            "U5": [
+              "角色一致性檢核",
+              "多片段生成與篩選",
+              "生成工具限制應對"
+            ],
+            "U6": [
+              "TTS 工具需求設計",
+              "人機協作工具應用"
+            ]
+          },
+          "en": {
+            "U1": [],
+            "U2": [
+              "Original characters and worldbuilding",
+              "Short-form narrative development",
+              "Adapting original IP for video"
+            ],
+            "U3": [
+              "AI-assisted animation and video production",
+              "Manual editing and post-production",
+              "Cross-clip audio integration"
+            ],
+            "U4": [
+              "End-to-end video production workflow",
+              "Generation quotas and production trade-offs"
+            ],
+            "U5": [
+              "Character consistency review",
+              "Multi-clip generation and selection",
+              "Working within generative tool limitations"
+            ],
+            "U6": [
+              "TTS tool requirements",
+              "Human-AI workflow integration"
+            ]
+          }
+        }
+      },
+      "tools": [],
+      "evidence": [],
+      "url": "https://mercury5096.github.io/mercury-works-preview/works/MW-008/"
+    },
+    {
+      "id": "MW-009",
+      "name": {
+        "zh": "小生意",
+        "en": "Small Businesses — Cross-Media Graduation Project"
+      },
+      "subtitle": {
+        "zh": "",
+        "en": ""
+      },
+      "category": "Cross-media Storytelling",
+      "summary": {
+        "zh": "三人團隊以攤販與小生意為主題，透過人物採訪、視覺設計、影片與網站完成跨媒介畢業專題，獲 2022 年海青班畢業專題第一名。",
+        "en": "A three-person graduation project about street vendors and small businesses, combining interviews, visual design, video and a website. It won first place in the 2022 Haiqing Class graduation project competition."
+      },
+      "showcase": {
+        "zh": "透過人物採訪與影像紀錄，專題呈現攤販及小生意經營者的日常，並以攤販動圖、海報、影片及網站展示內容。Mercury 負責實際創意整合、採訪、攤販動圖、海報、企劃書及網站編寫；陸鎮邦擔任正式組長並負責攝影與錄影，林湧傑協助影片收音、後製及插圖製作。",
+        "en": "The project documents the everyday lives of street vendors and small-business owners through interviews, animated vendor illustrations, posters, video and a website. Mercury coordinated the creative work and handled interviews, animations, posters, the proposal and website development. Lu Zhenbang was the designated team leader and handled photography and filming; Lin Yongjie assisted with audio recording, video post-production and illustrations."
+      },
+      "role": {
+        "zh": "實際創意整合、人物採訪、攤販動圖製作、海報與企劃書製作，以及專題網站編寫。",
+        "en": "Creative integration, interviews, animated vendor visuals, poster and proposal production, and project website development."
+      },
+      "contribution": {
+        "zh": "實際創意整合、人物採訪、攤販動圖製作、海報與企劃書製作，以及專題網站編寫。",
+        "en": "Creative integration, interviews, animated vendor visuals, poster and proposal production, and project website development."
+      },
+      "completion": {
+        "zh": "獲 2022 年海青班畢業專題競賽第一名；專題網站已完成並更新為響應式設計",
+        "en": "First place in the 2022 Haiqing Class graduation project competition; completed project website updated with a responsive layout"
+      },
+      "deliverables": {
+        "zh": "人物採訪、攤販動圖、海報、企劃書、影片及專題網站",
+        "en": "Interviews, animated vendor visuals, posters, proposal, videos and project website"
+      },
+      "collaboration": {
+        "zh": "三人團隊：Mercury 負責實際創意整合、人物採訪、攤販動圖製作、海報與企劃書製作，以及專題網站編寫；正式組長陸鎮邦負責攝影與錄影；林湧傑協助影片收音、影片後製及插圖製作。",
+        "en": "Three-person team: Mercury led creative integration and handled interviews, animated vendor visuals, posters, proposal production and project website development. Formal team leader Lu Zhenbang handled photography and video recording. Lin Yongjie assisted with audio recording, video post-production and illustrations."
+      },
+      "boundaries": {
+        "zh": "正式組長由陸鎮邦擔任；Mercury 負責實際創意整合與專題內容，林湧傑協助影音後期及插圖製作。",
+        "en": "Lu Zhenbang held the formal team-leader role. Mercury led creative integration and project content, while Lin Yongjie assisted with audiovisual post-production and illustrations."
+      },
+      "capabilities": {
+        "all": [
+          "U3",
+          "U4",
+          "U6"
+        ],
+        "primary": [
+          "U3"
+        ],
+        "secondary": [
+          "U4",
+          "U6"
+        ],
+        "stickerUnit": "U3",
+        "keywords": {
+          "zh": {
+            "U1": [],
+            "U2": [],
+            "U3": [
+              "跨媒介視覺整合"
+            ],
+            "U4": [
+              "專題創意方向",
+              "團隊內容整合"
+            ],
+            "U5": [],
+            "U6": [
+              "專題網頁編寫"
+            ]
+          },
+          "en": {
+            "U1": [],
+            "U2": [],
+            "U3": [
+              "Cross-media visual integration"
+            ],
+            "U4": [
+              "Creative direction for the project",
+              "Team content integration"
+            ],
+            "U5": [],
+            "U6": [
+              "Project website development"
+            ]
+          }
+        }
+      },
+      "tools": [],
+      "evidence": [
+        {
+          "label": "專題網頁",
+          "url": "https://mercury5096.github.io/small-business/"
+        },
+        {
+          "label": "專題影片 01 · YouTube",
+          "url": "https://youtu.be/D4RJV1sL-jo"
+        },
+        {
+          "label": "專題影片 02 · YouTube",
+          "url": "https://youtu.be/eUW6LCSoMn0"
+        }
+      ],
+      "url": "https://mercury5096.github.io/mercury-works-preview/works/MW-009/"
+    },
+    {
+      "id": "MW-010",
+      "name": {
+        "zh": "璀璨黑金",
+        "en": "Brilliant Black Gold — Cultural Heritage Documentary"
+      },
+      "subtitle": {
+        "zh": "",
+        "en": ""
+      },
+      "category": "Documentary & Cultural Heritage",
+      "summary": {
+        "zh": "以地方礦業文化與文史為主題的紀錄影片，入圍 A+ 文化資產創意獎。Mercury 擔任六人團隊的導演與全案策劃，整合田野採訪、現場拍攝與經授權的歷史照片。",
+        "en": "A documentary about local mining history, shortlisted for the A+ Cultural Heritage Creative Award. Mercury directed and planned the six-person production, combining field interviews, location filming and historical photographs used with permission."
+      },
+      "showcase": {
+        "zh": "Mercury 擔任導演與全案策劃，從文史切角、訪綱撰寫到現場拍攝及剪輯方向，帶領團隊記錄地方礦業文化。影片結合實景拍攝與藝術家朱健炫授權提供的礦工歷史照片，並製作預告片及兩款海報。",
+        "en": "Mercury directed and planned the documentary, defining its historical focus, preparing interview guides and leading filming and editing direction. The film combines location footage with historical photographs of miners supplied with permission by artist Zhu Jianxuan. The team also produced a trailer and two posters."
+      },
+      "role": {
+        "zh": "Mercury 擔任影片導演與全案策劃人，主導文史切角、採訪、訪綱規劃與撰寫、拍攝執行與成片剪輯方向。",
+        "en": "Director and project planner, responsible for the historical focus, interviews, interview guides, filming and direction of the final edit."
+      },
+      "contribution": {
+        "zh": "Mercury 擔任影片導演與全案策劃人，主導文史切角、採訪、訪綱規劃與撰寫、拍攝執行與成片剪輯方向。",
+        "en": "Director and project planner, responsible for the historical focus, interviews, interview guides, filming and direction of the final edit."
+      },
+      "completion": {
+        "zh": "紀錄影片、預告片及兩款海報；入圍 A+ 文化資產創意獎",
+        "en": "A documentary, trailer and two posters; shortlisted for the A+ Cultural Heritage Creative Award"
+      },
+      "deliverables": {
+        "zh": "紀錄影片、預告片、兩款海報及相關影像素材",
+        "en": "Documentary, trailer, two poster designs and related visual materials"
+      },
+      "collaboration": {
+        "zh": "六人團隊協作完成拍攝製作；團隊成員：Mercury、郭雯靜、蔡明軒、梅先昂、邱靖捷、許燕翎。部分礦工歷史照片由藝術家朱健炫授權提供。",
+        "en": "The six-person team comprised Mercury, Guo Wenjing, Cai Mingxuan, Mei Xian'ang, Qiu Jingjie and Xu Yanling. Some historical photographs of miners were supplied with permission by artist Zhu Jianxuan."
+      },
+      "boundaries": {
+        "zh": "礦工歷史照片由藝術家朱健炫授權提供，與團隊現場拍攝素材分開標示。",
+        "en": "Historical miner photographs were supplied with permission by artist Zhu Jianxuan and are credited separately from the team's original footage."
+      },
+      "capabilities": {
+        "all": [
+          "U3",
+          "U4"
+        ],
+        "primary": [
+          "U3"
+        ],
+        "secondary": [
+          "U4"
+        ],
+        "stickerUnit": "U3",
+        "keywords": {
+          "zh": {
+            "U1": [],
+            "U2": [],
+            "U3": [
+              "紀錄短片導演",
+              "影像敘事",
+              "視覺節奏掌控"
+            ],
+            "U4": [
+              "六人團隊統籌",
+              "田野策劃",
+              "史料授權整合"
+            ],
+            "U5": [],
+            "U6": []
+          },
+          "en": {
+            "U1": [],
+            "U2": [],
+            "U3": [
+              "Documentary direction",
+              "Visual storytelling",
+              "Editing rhythm and pacing"
+            ],
+            "U4": [
+              "Six-person team coordination",
+              "Field research and planning",
+              "Licensed archival-image integration"
+            ],
+            "U5": [],
+            "U6": []
+          }
+        }
+      },
+      "tools": [],
+      "evidence": [],
+      "url": "https://mercury5096.github.io/mercury-works-preview/works/MW-010/"
+    },
+    {
+      "id": "MW-011",
+      "name": {
+        "zh": "健美先生的秘密",
+        "en": "The Secret of Mr. Fitness — Brand Animation"
+      },
+      "subtitle": {
+        "zh": "",
+        "en": ""
+      },
+      "category": "Animation & Advertising",
+      "summary": {
+        "zh": "《健美先生的秘密》是一部品牌廣告動畫競賽作品。Mercury 負責企劃、劇情腳本、分鏡、角色設計及部分動畫製作，與團隊共同完成短片。",
+        "en": "The Secret of Mr. Fitness is an animated brand advertisement created for a competition. Mercury developed the concept, script, storyboards and character designs, and animated part of the film with the team."
+      },
+      "showcase": {
+        "zh": "團隊以品牌廣告為題，透過劇情腳本、角色與動畫呈現創意構想。Mercury 負責企劃、腳本、分鏡、角色設計及部分動畫；其他成員分工製作場景、海報、動畫及聲音後製。",
+        "en": "The team developed a brand advertisement as an animated story. Mercury handled the concept, script, storyboards, character design and part of the animation; other team members contributed backgrounds, poster artwork, animation and sound post-production."
+      },
+      "role": {
+        "zh": "企劃內容、劇情腳本、分鏡、角色設計與部分動畫製作",
+        "en": "Creative planning, story script, storyboards, character design and part of the animation"
+      },
+      "contribution": {
+        "zh": "企劃內容、劇情腳本、分鏡、角色設計與部分動畫製作",
+        "en": "Creative planning, story script, storyboards, character design and part of the animation"
+      },
+      "completion": {
+        "zh": "品牌廣告動畫、劇情腳本、分鏡、角色設計及部分動畫製作",
+        "en": "Brand advertisement, script, storyboards, character designs and partial animation production"
+      },
+      "deliverables": {
+        "zh": "品牌動畫、劇情腳本、分鏡、角色設計及團隊動畫素材",
+        "en": "Brand animation, story script, storyboards, character design and team-produced animation assets"
+      },
+      "collaboration": {
+        "zh": "Mercury：企劃內容、劇情腳本、分鏡、角色設計、部分動畫製作；蔡明軒：海報與場景繪製；郭雯靜：部分角色設計、動畫繪製；梅先昂：部分動畫製作、後製；邱靖捷：聲音效果後製。",
+        "en": "Mercury handled planning, the story script, storyboards, character design and selected animation. Cai Mingxuan created the poster and backgrounds; Guo Wenjing contributed selected character designs and animation; Mei Xian'ang handled selected animation and post-production; Qiu Jingjie handled sound post-production."
+      },
+      "boundaries": {
+        "zh": "",
+        "en": ""
+      },
+      "capabilities": {
+        "all": [
+          "U3",
+          "U4"
+        ],
+        "primary": [
+          "U3"
+        ],
+        "secondary": [
+          "U4"
+        ],
+        "stickerUnit": "U3",
+        "keywords": {
+          "zh": {
+            "U1": [],
+            "U2": [],
+            "U3": [
+              "分鏡與角色設計",
+              "劇情腳本",
+              "部分動畫製作"
+            ],
+            "U4": [
+              "企劃內容",
+              "製作協作"
+            ],
+            "U5": [],
+            "U6": []
+          },
+          "en": {
+            "U1": [],
+            "U2": [],
+            "U3": [
+              "Storyboarding and character design",
+              "Narrative scripting",
+              "Animation production (selected portions)"
+            ],
+            "U4": [
+              "Creative planning",
+              "Production collaboration"
+            ],
+            "U5": [],
+            "U6": []
+          }
+        }
+      },
+      "tools": [],
+      "evidence": [],
+      "url": "https://mercury5096.github.io/mercury-works-preview/works/MW-011/"
+    },
+    {
+      "id": "MW-012",
+      "name": {
+        "zh": "骷髏長肉記",
+        "en": "Skeleton Regrowth — 2D Side-Scrolling Game"
+      },
+      "subtitle": {
+        "zh": "",
+        "en": ""
+      },
+      "category": "Game Design",
+      "summary": {
+        "zh": "《骷髏長肉記》是一款以進食、長肉及角色狀態管理為核心玩法的 2D 橫向闖關遊戲原型。Mercury 參與共同企劃，負責玩法、角色狀態設計及美術素材改編。",
+        "en": "Skeleton Regrowth is a playable 2D side-scrolling prototype built around eating, regrowth and managing the character's condition. Mercury co-developed the concept, designed gameplay and character states, and adapted visual assets."
+      },
+      "showcase": {
+        "zh": "玩家操控骷髏進食，讓角色逐步長肉。角色外觀與狀態變化構成橫向闖關玩法的一部分。Mercury 參與共同企劃、玩法與成長狀態設計，並改編 Freepik 美術素材。",
+        "en": "Players control a skeleton that gradually regains flesh by eating. Changes in its appearance and condition form part of the side-scrolling gameplay. Mercury co-developed the concept, designed gameplay and progression states, and adapted Freepik artwork."
+      },
+      "role": {
+        "zh": "共同企劃、Freepik 美術素材改編、角色狀態與玩法設計",
+        "en": "Mercury co-planned the game, designed character states and gameplay, and adapted visual assets from Freepik."
+      },
+      "contribution": {
+        "zh": "共同企劃、Freepik 美術素材改編、角色狀態與玩法設計",
+        "en": "Mercury co-planned the game, designed character states and gameplay, and adapted visual assets from Freepik."
+      },
+      "completion": {
+        "zh": "2D 橫向闖關遊戲可玩原型、角色成長機制與視覺素材",
+        "en": "A playable 2D side-scrolling game prototype, character progression mechanics and adapted visual assets"
+      },
+      "deliverables": {
+        "zh": "2D 橫向闖關遊戲原型、角色狀態設計及改編視覺素材",
+        "en": "2D side-scrolling game prototype, character-state design and adapted visual assets"
+      },
+      "collaboration": {
+        "zh": "Mercury 負責共同企劃、美術素材改編、角色狀態與玩法設計；柯秀婷負責素材搜尋、音效製作；陳靜敏負責 Unity 開發遊戲與編程。",
+        "en": "Mercury co-planned the game, designed character states and gameplay, and adapted Freepik visuals. Ke Xiuting handled asset research and sound effects; Chen Jingmin handled Unity development and programming."
+      },
+      "boundaries": {
+        "zh": "",
+        "en": ""
+      },
+      "capabilities": {
+        "all": [
+          "U3",
+          "U6"
+        ],
+        "primary": [
+          "U3"
+        ],
+        "secondary": [
+          "U6"
+        ],
+        "stickerUnit": "U3",
+        "keywords": {
+          "zh": {
+            "U1": [],
+            "U2": [],
+            "U3": [
+              "角色狀態視覺",
+              "Freepik 素材改編"
+            ],
+            "U4": [],
+            "U5": [],
+            "U6": [
+              "玩法共同企劃",
+              "角色成長設計"
+            ]
+          },
+          "en": {
+            "U1": [],
+            "U2": [],
+            "U3": [
+              "Character-state visuals",
+              "Freepik asset adaptation"
+            ],
+            "U4": [],
+            "U5": [],
+            "U6": [
+              "Collaborative gameplay design",
+              "Character progression design"
+            ]
+          }
+        }
+      },
+      "tools": [],
+      "evidence": [],
+      "url": "https://mercury5096.github.io/mercury-works-preview/works/MW-012/"
+    },
+    {
+      "id": "MW-013",
+      "name": {
+        "zh": "吀噗冒險記",
+        "en": "Adventure of Tunpu — Game Design Proposal"
+      },
+      "subtitle": {
+        "zh": "",
+        "en": ""
+      },
+      "category": "Game Design & Proposal Development",
+      "summary": {
+        "zh": "《吀噗冒險記》是一份以噗噗島為背景的 45 頁遊戲設計企劃，規劃結合生活常識與物件互動的解謎玩法。Mercury 負責主要策劃、專案統籌及互動邏輯草圖。",
+        "en": "Adventure of Tunpu is a 45-page design proposal for a puzzle game set on Pupu Island, where players solve puzzles using everyday knowledge and object interactions. Mercury led planning and project coordination and drew interaction-logic sketches."
+      },
+      "showcase": {
+        "zh": "《吀噗冒險記》以島嶼探索為背景，規劃透過生活常識與物件互動推進的解謎遊戲。Mercury 主導企劃架構、故事內容與團隊協作，並繪製互動邏輯草圖；團隊成員共同參與關卡、遊戲循環、角色及美術設計討論，完成完整企劃。",
+        "en": "Set on an island, *Adventure of Tunpu* was designed as a puzzle game in which players progress through everyday knowledge and interactions with objects. Mercury led the proposal structure, story content and team coordination, and created interaction-logic sketches. Team members contributed to discussions on levels, gameplay loops, characters and visual design."
+      },
+      "role": {
+        "zh": "主要策劃、專案統籌與互動邏輯草圖",
+        "en": "Mercury served as the main planner and project coordinator, integrating the story, team contributions and proposal structure, and producing interaction-logic sketches."
+      },
+      "contribution": {
+        "zh": "主要策劃、專案統籌與互動邏輯草圖",
+        "en": "Mercury served as the main planner and project coordinator, integrating the story, team contributions and proposal structure, and producing interaction-logic sketches."
+      },
+      "completion": {
+        "zh": "45 頁遊戲設計企劃書及互動邏輯草圖",
+        "en": "A 45-page game design proposal and interaction-logic sketches"
+      },
+      "deliverables": {
+        "zh": "45 頁遊戲設計企劃書、互動邏輯草圖及關卡概念",
+        "en": "45-page game design proposal, interaction-logic sketches and level concepts"
+      },
+      "collaboration": {
+        "zh": "Mercury：遊戲策劃、團隊工作統籌、簡報製作、故事內容與作業監製。郭雯靜：美術線稿，參與遊戲架構、迴圈與角色設計討論。蔡明軒：美術上色，參與關卡與角色設計討論。梅先昂：關卡與遊戲迴圈內容設計，參與架構與概念構想。邱靖捷：參考資料蒐集，參與遊戲概念與關卡討論。",
+        "en": "Mercury: game planning, team coordination, presentation, story content and production supervision. Guo Wenjing: art linework and discussions on game structure, loops and character design. Cai Mingxuan: coloring and discussions on levels and character design. Mei Xian'ang: level and gameplay-loop design, with input on structure and concept. Qiu Jingjie: reference research and discussions on game concepts and levels."
+      },
+      "boundaries": {
+        "zh": "交付成果為 45 頁遊戲企劃書，並非已完成的遊戲。主畫面、介面與關卡圖屬企劃階段的視覺及互動規劃；原文件中的預算、平台、連機與營運方式均屬提案內容，不代表實際上線、支出或營運成果。",
+        "en": "The deliverable was a 45-page game proposal, not a completed game. Main-screen, interface and level images represent proposed visual and interaction plans. Budget, platform, online multiplayer and operations described in the original document are proposal-stage plans, not evidence of actual launch, expenditure or operations."
+      },
+      "capabilities": {
+        "all": [
+          "U4",
+          "U6"
+        ],
+        "primary": [
+          "U4"
+        ],
+        "secondary": [
+          "U6"
+        ],
+        "stickerUnit": "U4",
+        "keywords": {
+          "zh": {
+            "U4": [
+              "45 頁企劃統籌",
+              "團隊分工整合"
+            ],
+            "U6": [
+              "玩法系統規劃",
+              "互動邏輯草圖"
+            ]
+          },
+          "en": {
+            "U4": [
+              "Game design proposal coordination",
+              "Coordination of team contributions"
+            ],
+            "U6": [
+              "Gameplay system planning",
+              "Interaction-logic sketches"
+            ]
+          }
+        }
+      },
+      "tools": [],
+      "evidence": [],
+      "url": "https://mercury5096.github.io/mercury-works-preview/works/MW-013/"
+    },
+    {
+      "id": "MW-014",
+      "name": {
+        "zh": "逛喫遊馬",
+        "en": "TabeUma"
+      },
+      "subtitle": {
+        "zh": "",
+        "en": "Interactive Food Culture Website"
+      },
+      "category": "Interactive Web & Cultural Content",
+      "summary": {
+        "zh": "以馬來西亞飲食文化為主題的互動網站，結合 13 州地圖、40 多張美食圖卡、攝影及影片，獲 2025 臺灣數創大賞・數位+組佳作。Mercury 擔任組長與主要策劃，負責文字、2D 視覺及影像製作。",
+        "en": "An interactive website about Malaysian food culture, featuring a map of 13 states, more than 40 food cards, photography and video. It received an Honorable Mention in the Digital+ Category at the 2025 Taiwan Digital Innovation Awards. Mercury led the team and project planning, and created the copy, 2D visuals and audiovisual content."
+      },
+      "showcase": {
+        "zh": "專題以互動地圖帶領使用者探索馬來西亞各州飲食文化，結合美食圖卡、攝影與夜市影片。Mercury 主導企劃、時程、風格把關、文字及 2D 素材，並負責美食圖鑑拍攝與夜市影片製作剪輯；3D 地圖與 Spline 互動由林詩芸製作，網站程式與上架由梅先昂負責。",
+        "en": "The project invites users to explore food culture across Malaysia through an interactive map, food cards, photography and a night-market video. Mercury led planning, scheduling, visual direction, copy and 2D assets, and produced the food photography and night-market video. The 3D map and Spline interactions were created by Lin Shiyun, while Mei Xian'ang handled website development and publishing."
+      },
+      "role": {
+        "zh": "組長與主要策劃；負責時程、風格把關、文字、全部 2D 素材、美食攝影、夜市影片製作與剪輯，並參與 3D 美術共同設計、調整及驗收。",
+        "en": "Team leader and main planner; responsible for scheduling, visual direction, copy, all 2D assets, food photography and night-market video production and editing, with joint 3D art direction, adjustments and review."
+      },
+      "contribution": {
+        "zh": "組長與主要策劃；負責時程、風格把關、文字、全部 2D 素材、美食攝影、夜市影片製作與剪輯，並參與 3D 美術共同設計、調整及驗收。",
+        "en": "Team leader and main planner; responsible for scheduling, visual direction, copy, all 2D assets, food photography and night-market video production and editing, with joint 3D art direction, adjustments and review."
+      },
+      "completion": {
+        "zh": "13 州互動地圖、40 多張美食圖卡、美食攝影及夜市影片；獲 2025 臺灣數創大賞・數位+組佳作",
+        "en": "A 13-state interactive map, 40+ food cards, food photography and a night-market video; 2025 Taiwan Digital Innovation Awards (Digital+ Category — Honorable Mention)"
+      },
+      "deliverables": {
+        "zh": "13 州互動地圖、40 多張美食圖卡、美食攝影及夜市影片",
+        "en": "13-state interactive map, 40+ food cards, food photography and night-market video"
+      },
+      "collaboration": {
+        "zh": "Mercury：企劃、內容與 2D／影像；梅先昂：網站撰寫與上架；林詩芸：3D／Spline。美術由 Mercury 與林詩芸共同設計。",
+        "en": "Mercury handled planning, copy, 2D visuals, food photography and the night-market video. Mei Xian'ang handled website development and publishing; Lin Shiyun created the 3D map and Spline interactions. Mercury and Lin Shiyun jointly developed the art direction."
+      },
+      "boundaries": {
+        "zh": "",
+        "en": ""
+      },
+      "capabilities": {
+        "all": [
+          "U3",
+          "U4",
+          "U6"
+        ],
+        "primary": [
+          "U3"
+        ],
+        "secondary": [
+          "U4",
+          "U6"
+        ],
+        "stickerUnit": "U3",
+        "keywords": {
+          "zh": {
+            "U3": [
+              "2D 與美食插畫",
+              "攝影與影片剪輯",
+              "品牌視覺設計"
+            ],
+            "U4": [
+              "企劃與時程",
+              "風格與品質把關"
+            ],
+            "U6": [
+              "互動調整與驗收",
+              "體驗流程規劃"
+            ]
+          },
+          "en": {
+            "U3": [
+              "2D visuals and food illustration",
+              "Photography and video editing",
+              "Brand visual design"
+            ],
+            "U4": [
+              "Project planning and scheduling",
+              "Visual direction and quality review"
+            ],
+            "U6": [
+              "Interaction refinement and testing",
+              "User experience planning"
+            ]
+          }
+        }
+      },
+      "tools": [],
+      "evidence": [
+        {
+          "label": "逛喫遊馬完整網站",
+          "url": "https://tabeuma.netlify.app/"
+        }
+      ],
+      "url": "https://mercury5096.github.io/mercury-works-preview/works/MW-014/"
+    },
+    {
+      "id": "MW-015",
+      "name": {
+        "zh": "德利泰行銷方案",
+        "en": "Delitai Brand Marketing Proposal"
+      },
+      "subtitle": {
+        "zh": "",
+        "en": ""
+      },
+      "category": "Brand Strategy & Marketing Proposal",
+      "summary": {
+        "zh": "受教師邀請，Mercury 在三天內完成 34 頁品牌行銷提案，提出兩套策略方向，涵蓋品牌與客群研究、年輕化定位、商品命名與文案、市集體驗、採購估算及 AI 輔助吉祥物視覺概念。",
+        "en": "At a teacher's request, Mercury prepared a 34-page brand marketing proposal in three days. It presented two strategic options covering brand and audience research, positioning for younger customers, product naming and copy, market-stall experiences, cost estimates and AI-assisted mascot concepts."
+      },
+      "showcase": {
+        "zh": "提案從品牌背景、市場與消費者研究出發，規劃如何吸引年輕客群，並提出商品概念、命名與文案、市集體驗及攤位設計構想。Mercury 調查採購費用，運用 AI 輔助發展吉祥物視覺概念，整理成兩套方案供品牌方評估。",
+        "en": "The proposal examined the brand, its market and consumer behavior to explore ways to reach younger customers. Mercury developed product concepts, names, copy, market-stall experiences and booth designs, researched procurement costs and used AI to develop mascot concepts. Two options were presented for the brand's consideration."
+      },
+      "role": {
+        "zh": "品牌研究與策略、命名文案、市集體驗、成本估算、AI 視覺、企劃與簡報",
+        "en": "Mercury handled brand and market research, audience and consumer analysis, younger-audience positioning, strategy, product concepts and naming, copywriting, market-event and booth concepts, procurement research and cost estimates, mascot/IP concepts, AI-assisted visual integration, and the proposal and presentation."
+      },
+      "contribution": {
+        "zh": "品牌研究與策略、命名文案、市集體驗、成本估算、AI 視覺、企劃與簡報",
+        "en": "Mercury handled brand and market research, audience and consumer analysis, younger-audience positioning, strategy, product concepts and naming, copywriting, market-event and booth concepts, procurement research and cost estimates, mascot/IP concepts, AI-assisted visual integration, and the proposal and presentation."
+      },
+      "completion": {
+        "zh": "34 頁品牌行銷提案，提出兩套策略方向並提交品牌方",
+        "en": "A 34-page brand marketing proposal presenting two strategic directions, submitted to the brand."
+      },
+      "deliverables": {
+        "zh": "34 頁品牌行銷提案、兩套策略方向及吉祥物視覺概念",
+        "en": "34-page brand marketing proposal, two strategic directions and mascot visual concepts"
+      },
+      "collaboration": {
+        "zh": "Mercury 負責提案策劃與整合；AI 輔助構想、吉祥物視覺概念與內容整理。教師邀請協助，品牌方為提案對象。",
+        "en": "Mercury led research, strategy and proposal development. AI helped refine ideas, develop mascot concepts and organize content. A teacher invited Mercury to assist, and the brand was the proposal recipient."
+      },
+      "boundaries": {
+        "zh": "提案交付包含品牌策略、商品概念、市集體驗規劃及吉祥物視覺概念。",
+        "en": "The proposal includes brand strategy, product concepts, market-event planning and mascot visual concepts."
+      },
+      "capabilities": {
+        "all": [
+          "U4",
+          "U5",
+          "U3"
+        ],
+        "primary": [
+          "U4"
+        ],
+        "secondary": [
+          "U5",
+          "U3"
+        ],
+        "stickerUnit": "U4",
+        "keywords": {
+          "zh": {
+            "U4": [
+              "品牌策略規劃",
+              "三天提案排程",
+              "採購成本估算"
+            ],
+            "U5": [
+              "AI 構想收斂",
+              "吉祥物概念生成"
+            ],
+            "U3": [
+              "商品命名與文案",
+              "市集體驗提案",
+              "簡報視覺整合"
+            ]
+          },
+          "en": {
+            "U4": [
+              "Brand strategy planning",
+              "Three-day proposal scheduling",
+              "Procurement and cost estimation"
+            ],
+            "U5": [
+              "AI-assisted concept development",
+              "Mascot concept generation"
+            ],
+            "U3": [
+              "Product naming and copywriting",
+              "Market-stall experience concepts",
+              "Presentation design"
+            ]
+          }
+        }
+      },
+      "tools": [],
+      "evidence": [],
+      "url": "https://mercury5096.github.io/mercury-works-preview/works/MW-015/"
+    },
+    {
+      "id": "MW-016",
+      "name": {
+        "zh": "安永滴雞精 AI 整合行銷方案",
+        "en": "Anyong Chicken Essence — AI Integrated Marketing"
+      },
+      "subtitle": {
+        "zh": "",
+        "en": ""
+      },
+      "category": "AI Marketing & Campaign Development",
+      "summary": {
+        "zh": "三人團隊「三人成虎」以日常疲勞與家庭情感為切入點，製作 AI 宣傳影片、廣告歌及十題壓力地圖互動測驗，獲 2025 第十屆崇越行銷大賞 AI 應用競賽佳作。Mercury 負責品牌與客群研究、廣告創意、分鏡、AI 影片生成及進度統籌。",
+        "en": "The three-person Sanren Chenghu team created an AI-assisted promotional video, advertising song and ten-question interactive stress-map quiz about everyday fatigue and family connections. The entry received an Honorable Mention in the AI Application Competition at the 2025 10th Topco Marketing Awards. Mercury handled brand and audience research, advertising concepts, storyboards, AI video generation and project scheduling."
+      },
+      "showcase": {
+        "zh": "團隊以「與家人共享美好時光」為溝通方向，結合公雞上班族 IP，將日常疲勞議題轉化為 AI 宣傳影片、廣告歌與互動壓力地圖測驗。Mercury 主導品牌研究、客群分析、廣告創意、分鏡、AI 影片生成及團隊進度，與組員共同完成十題測驗及 14 張情境插畫，完成競賽交付。",
+        "en": "The campaign centered on sharing meaningful time with family, using a rooster office worker as its central character. The team explored everyday fatigue through an AI-assisted promotional video, an advertising song and an interactive stress-map quiz. Mercury led brand research, audience analysis, creative direction, storyboarding, AI video generation and team coordination. Together, the three members completed the ten-question quiz and 14 scenario illustrations."
+      },
+      "role": {
+        "zh": "品牌與客群研究、廣告創意及分鏡、AI 影片生成、進度統籌與審核交付",
+        "en": "Mercury handled brand and product research, audience analysis, advertising concept, storyboarding, AI video generation, project coordination, final review and competition delivery."
+      },
+      "contribution": {
+        "zh": "品牌與客群研究、廣告創意及分鏡、AI 影片生成、進度統籌與審核交付",
+        "en": "Mercury handled brand and product research, audience analysis, advertising concept, storyboarding, AI video generation, project coordination, final review and competition delivery."
+      },
+      "completion": {
+        "zh": "AI 宣傳影片、廣告歌、十題互動測驗及 14 張情境插畫；獲 AI 應用競賽佳作",
+        "en": "AI-assisted promotional video, advertising song, ten-question interactive quiz and 14 scenario illustrations; Honorable Mention in the AI Application Competition"
+      },
+      "deliverables": {
+        "zh": "AI 宣傳影片、廣告歌、十題互動測驗及 14 張情境插畫",
+        "en": "AI promotional video, advertising song, ten-question interactive quiz and 14 scenario illustrations"
+      },
+      "collaboration": {
+        "zh": "Mercury：企劃策略、分鏡、AI 影片及統籌；蔡明軒：Suno 廣告歌及 Jingle；郭雯靜：簡報與心理測驗網站排版。三人分工繪製情境插畫。",
+        "en": "Mercury led brand research, strategy, storyboarding, AI video and overall coordination. Cai Mingxuan created the Suno advertising song and Jingle; Guo Wenjing handled the presentation and quiz-site layout; all three contributed to the 14 scenario illustrations."
+      },
+      "boundaries": {
+        "zh": "",
+        "en": ""
+      },
+      "capabilities": {
+        "all": [
+          "U4",
+          "U5",
+          "U3"
+        ],
+        "primary": [
+          "U4"
+        ],
+        "secondary": [
+          "U5",
+          "U3"
+        ],
+        "stickerUnit": "U4",
+        "keywords": {
+          "zh": {
+            "U1": [],
+            "U2": [],
+            "U3": [
+              "品牌創意與分鏡",
+              "角色視覺整合"
+            ],
+            "U4": [
+              "三人團隊統籌",
+              "進度與額度控管",
+              "審核及交付"
+            ],
+            "U5": [
+              "多參考圖與運鏡",
+              "AI 影片迭代篩選"
+            ],
+            "U6": []
+          },
+          "en": {
+            "U1": [],
+            "U2": [],
+            "U3": [
+              "Brand concept and storyboarding",
+              "Character visual integration"
+            ],
+            "U4": [
+              "Three-person team coordination",
+              "Schedule and generation-quota management",
+              "Review and delivery"
+            ],
+            "U5": [
+              "Multiple image references and camera-motion prompting",
+              "Iterative AI video generation and selection"
+            ],
+            "U6": []
+          }
+        }
+      },
+      "tools": [],
+      "evidence": [
+        {
+          "label": "壓力地圖互動測驗",
+          "url": "https://ooopenlab.cc/quiz/svhUTEIVqgCZDUhp4LEH"
+        }
+      ],
+      "url": "https://mercury5096.github.io/mercury-works-preview/works/MW-016/"
+    },
+    {
+      "id": "MW-017",
+      "name": {
+        "zh": "菁桐慢遊",
+        "en": "A Stroll Through Jingtong — Documentary Short"
+      },
+      "subtitle": {
+        "zh": "",
+        "en": ""
+      },
+      "category": "Documentary & Place Storytelling",
+      "summary": {
+        "zh": "延續《璀璨黑金》的田野拍攝經驗，以紀實影像與旁白記錄菁桐平日的寧靜風景。Mercury 負責主題策劃、腳本旁白與全片後製，作品入選 2023 年廈門大學第九屆兩岸大學生影像聯展暨鳳凰花季畢業影展。",
+        "en": "A documentary short inspired by fieldwork for *Brilliant Black Gold*, capturing the quieter everyday scenery of Jingtong through images and narration. Mercury led the concept, script, narration and post-production. The film was selected for the 2023 Xiamen University 9th Cross-Strait University Student Film Exhibition and Phoenix Flower Season Graduation Film Festival."
+      },
+      "showcase": {
+        "zh": "因《璀璨黑金》拍攝期間曾到訪菁桐，Mercury 再以紀實短片記錄當地平日的景色與人文氛圍。作品由 Mercury 負責主題策劃、勘景、資料蒐集、腳本與旁白撰寫錄音，以及全片剪輯後製；蔡明軒協助現場拍攝、拍照及海報攝影。",
+        "en": "A visit to Jingtong during the filming of Brilliant Black Gold inspired Mercury to make a documentary short about its quiet everyday scenery and local atmosphere. Mercury developed the concept, scouted locations, gathered research, wrote and recorded the narration, and completed the editing and post-production. Cai Mingxuan assisted with filming, still photography and poster photography."
+      },
+      "role": {
+        "zh": "主題策劃、勘景研究、腳本旁白與錄音、剪輯及影音後製、參展交付",
+        "en": "Mercury handled the concept, location scouting, research, script and narration writing/recording, editing, subtitle design, music and sound, and festival submission."
+      },
+      "contribution": {
+        "zh": "主題策劃、勘景研究、腳本旁白與錄音、剪輯及影音後製、參展交付",
+        "en": "Mercury handled the concept, location scouting, research, script and narration writing/recording, editing, subtitle design, music and sound, and festival submission."
+      },
+      "completion": {
+        "zh": "紀實短片《菁桐慢遊》及影展入選紀錄",
+        "en": "The documentary short A Stroll Through Jingtong and its festival selection"
+      },
+      "deliverables": {
+        "zh": "紀實短片《菁桐慢遊》、旁白及影像後製",
+        "en": "Documentary short A Stroll Through Jingtong, narration and post-production"
+      },
+      "collaboration": {
+        "zh": "Mercury：主創、腳本旁白與後製；蔡明軒：協助拍攝、拍照及海報攝影。",
+        "en": "Mercury handled the concept, location scouting, research, script and narration, editing and post-production. Cai Mingxuan assisted with on-site filming, photography and poster photography."
+      },
+      "boundaries": {
+        "zh": "",
+        "en": ""
+      },
+      "capabilities": {
+        "all": [
+          "U3"
+        ],
+        "primary": [
+          "U3"
+        ],
+        "secondary": [],
+        "stickerUnit": "U3",
+        "keywords": {
+          "zh": {
+            "U1": [],
+            "U2": [],
+            "U3": [
+              "短片主題策劃",
+              "腳本旁白錄音",
+              "剪輯與影音後製"
+            ],
+            "U4": [],
+            "U5": [],
+            "U6": []
+          },
+          "en": {
+            "U1": [],
+            "U2": [],
+            "U3": [
+              "Documentary short concept development",
+              "Script and narration recording",
+              "Editing and audiovisual post-production"
+            ],
+            "U4": [],
+            "U5": [],
+            "U6": []
+          }
+        }
+      },
+      "tools": [],
+      "evidence": [],
+      "url": "https://mercury5096.github.io/mercury-works-preview/works/MW-017/"
+    },
+    {
+      "id": "MW-018",
+      "name": {
+        "zh": "歷屆時報金犢獎",
+        "en": "Times Young Creative Awards — Competition Portfolio"
+      },
+      "subtitle": {
+        "zh": "",
+        "en": ""
+      },
+      "category": "Creative Direction & Team Leadership",
+      "summary": {
+        "zh": "2022 至 2024 年間，Mercury 自行招募 3–5 人跨校／跨系團隊，參與時報金犢獎平面與影音廣告競賽，負責品牌命題分析、創意方向、分工與交付把關；其中 2022 年《永慶誠實至上篇》獲永慶房屋平面項第三名，另有跨屆作品入圍。",
+        "en": "From 2022 to 2024, Mercury recruited teams of three to five across schools and departments for the Times Young Creative Awards print and video advertising competitions, leading brief analysis, creative direction, task allocation and submission review. Among the entries, the 2022 print work *Yungching: Honesty Above All* won third place in the Yungching Realty print category, alongside other shortlisted entries."
+      },
+      "showcase": {
+        "zh": "面對不同品牌的競賽命題，Mercury 先拆解品牌策略單與溝通需求，再確立創意方向，招募 3–5 人跨校／跨系團隊，依成員專長分配平面與影音製作任務。除創意與協作統籌外，也親自參與部分平面及剪輯製作，並負責品質與截稿把關。",
+        "en": "For each brand brief, Mercury identified the communication requirements, developed a creative direction and recruited a team of three to five across schools or departments. Tasks were assigned according to each member's skills. Mercury also contributed to print design and editing, and reviewed quality and deadlines."
+      },
+      "role": {
+        "zh": "品牌命題與創意方向、組隊與分工、部分平面及剪輯製作、品質與截稿把關",
+        "en": "Brand brief analysis, creative direction, team recruitment and task allocation, selected print design and editing, quality review and submission deadlines."
+      },
+      "contribution": {
+        "zh": "品牌命題與創意方向、組隊與分工、部分平面及剪輯製作、品質與截稿把關",
+        "en": "Brand brief analysis, creative direction, team recruitment and task allocation, selected print design and editing, quality review and submission deadlines."
+      },
+      "completion": {
+        "zh": "2022–2024 三屆時報金犢獎團隊參賽作品；其中 2022 年《永慶誠實至上篇》獲永慶房屋平面項第三名，另有跨屆入圍紀錄",
+        "en": "Three years of Times Young Creative Awards team entries (2022–2024), including third place in the Yungching Realty print category for the 2022 entry *Yungching: Honesty Above All* and shortlist selections"
+      },
+      "deliverables": {
+        "zh": "平面與影音廣告競賽作品、創意企劃及團隊製作成果",
+        "en": "Print and video advertising entries, creative concepts and team-produced work"
+      },
+      "collaboration": {
+        "zh": "所有作品均為團隊合作；Mercury 主導創意與協作交付並參與部分製作。各組共同作者見對應原始證書。",
+        "en": "Mercury led brief analysis, creative direction, cross-school team recruitment and task allocation, and contributed to selected print and editing work. Co-authors are credited on their respective entries."
+      },
+      "boundaries": {
+        "zh": "",
+        "en": ""
+      },
+      "capabilities": {
+        "all": [
+          "U4",
+          "U3"
+        ],
+        "primary": [
+          "U4"
+        ],
+        "secondary": [
+          "U3"
+        ],
+        "stickerUnit": "U4",
+        "keywords": {
+          "zh": {
+            "U1": [],
+            "U2": [],
+            "U3": [
+              "平面與影音創意",
+              "分鏡與部分視覺製作"
+            ],
+            "U4": [
+              "跨校團隊自主招募",
+              "跨品牌命題拆解",
+              "品質與截稿把關"
+            ],
+            "U5": [],
+            "U6": []
+          },
+          "en": {
+            "U1": [],
+            "U2": [],
+            "U3": [
+              "Print and video creative development",
+              "Storyboards and selected visual production"
+            ],
+            "U4": [
+              "Cross-school team recruitment",
+              "Cross-brand brief analysis",
+              "Quality and deadline management"
+            ],
+            "U5": [],
+            "U6": []
+          }
+        }
+      },
+      "tools": [],
+      "evidence": [],
+      "url": "https://mercury5096.github.io/mercury-works-preview/works/MW-018/"
+    },
+    {
+      "id": "MW-020",
+      "name": {
+        "zh": "AI 互動漫畫《紅包》及碩士研究",
+        "en": "Hongbao — AI-Assisted Interactive Comic Research"
+      },
+      "subtitle": {
+        "zh": "",
+        "en": ""
+      },
+      "category": "AI-Assisted Interactive Comics & Research",
+      "summary": {
+        "zh": "以原創民俗懸疑互動漫畫《紅包》探索非程式背景創作者的 AI 協作方法。全 20 頁均有操作或體驗互動，第 10 頁設有劇情分支；階段性研究已於 2026 年國際學術研討會發表並收錄。",
+        "en": "The original folklore-inspired suspense comic Hongbao explores an AI-assisted creative method for creators without programming backgrounds. All 20 pages feature interactive elements, with a narrative branch on page 10. Interim research was presented at a 2026 international academic conference and published in its proceedings."
+      },
+      "showcase": {
+        "zh": "《紅包》以民俗懸疑故事為核心，結合人物設定、連續分鏡、AI 圖像生成與網頁互動，完成 20 頁可操作的互動漫畫體驗。Mercury 負責故事、角色、分鏡、AI 圖像生成篩選與修正、頁面排版及互動設計，並整合網頁功能與驗收。每頁均配置操作或體驗互動，第 10 頁設有關鍵劇情分支。研究亦記錄不同 AI 圖像工具在角色一致性、近景與遠景生成上的表現，以及人類創作者透過篩選、修正和人工決策完成作品的流程。",
+        "en": "Hongbao combines folklore-inspired suspense, character design, sequential storyboards, AI-generated images and web interactions in a 20-page comic. Mercury led story development, characters, storyboarding, image selection and correction, page layout and interaction design, and reviewed web functionality. Every page includes interactive elements; page 10 contains the key narrative branch. The research compares character consistency and close-up and wide-shot generation across AI image tools, documenting the human decisions, selection and corrections involved in producing the comic."
+      },
+      "role": {
+        "zh": "故事、角色與分鏡、AI 生成篩選修正、排版、互動設計與驗收、研究分析",
+        "en": "Story, character development, storyboards, AI image selection and correction, comic layout, interaction design, web functionality testing and research analysis"
+      },
+      "contribution": {
+        "zh": "故事、角色與分鏡、AI 生成篩選修正、排版、互動設計與驗收、研究分析",
+        "en": "Story, character development, storyboards, AI image selection and correction, comic layout, interaction design, web functionality testing and research analysis"
+      },
+      "completion": {
+        "zh": "20 頁互動漫畫《紅包》、網頁原型及研討會論文收錄",
+        "en": "The 20-page interactive comic *Hongbao*, its web prototype and a conference paper included in proceedings"
+      },
+      "deliverables": {
+        "zh": "20 頁互動漫畫《紅包》、網頁原型及研討會論文",
+        "en": "20-page interactive comic *Hongbao*, web prototype and conference paper"
+      },
+      "collaboration": {
+        "zh": "Mercury 主導創作、互動設計與研究；AI 輔助圖像、文字整理及程式實作。其他研究署名依論文。",
+        "en": "Mercury led the story, characters, storyboard, AI image selection and correction, layout and interaction design. AI tools assisted with image generation, text organization and code implementation."
+      },
+      "boundaries": {
+        "zh": "",
+        "en": ""
+      },
+      "capabilities": {
+        "all": [
+          "U5",
+          "U2",
+          "U6",
+          "U3"
+        ],
+        "primary": [
+          "U5"
+        ],
+        "secondary": [
+          "U2",
+          "U6",
+          "U3"
+        ],
+        "stickerUnit": "U5",
+        "keywords": {
+          "zh": {
+            "U5": [
+              "非程式背景 AI 協作",
+              "提示詞對照",
+              "生成篩選與修正"
+            ],
+            "U2": [
+              "懸疑世界觀與角色",
+              "20 頁分鏡",
+              "P10 分支敘事"
+            ],
+            "U6": [
+              "全頁互動事件設計",
+              "網頁原型與功能驗收"
+            ],
+            "U3": [
+              "角色一致性調校",
+              "漫畫頁面排版",
+              "視聽體驗整合"
+            ]
+          },
+          "en": {
+            "U5": [
+              "AI collaboration for non-programmer creators",
+              "Prompt comparison and evaluation",
+              "Generated-image selection and refinement"
+            ],
+            "U2": [
+              "Mystery worldbuilding and character development",
+              "20-page sequential storyboard",
+              "Page 10 narrative branch"
+            ],
+            "U6": [
+              "Page-level interaction design",
+              "Web prototyping and functional testing"
+            ],
+            "U3": [
+              "Character consistency refinement",
+              "Comic page layout",
+              "Audiovisual experience integration"
+            ]
+          }
+        }
+      },
+      "tools": [],
+      "evidence": [
+        {
+          "label": "正式互動漫畫",
+          "url": "https://mercury5096.github.io/interactive-comic-hongbao/index.html"
+        }
+      ],
+      "url": "https://mercury5096.github.io/mercury-works-preview/works/MW-020/"
+    },
+    {
+      "id": "MW-021",
+      "name": {
+        "zh": "GOOD SIGNAL 好訊號",
+        "en": "GOOD SIGNAL — Constructive News Platform"
+      },
+      "subtitle": {
+        "zh": "",
+        "en": ""
+      },
+      "category": "Digital Product & Editorial Workflow",
+      "summary": {
+        "zh": "GOOD SIGNAL 是一個以建設性中文新聞為方向的閱讀原型。Mercury 從產品定位、內容分類及編輯制度出發，規劃 AI 分工與人工審核流程，完成 V1 Alpha。",
+        "en": "GOOD SIGNAL is a reading prototype for constructive Chinese-language news. Mercury defined the product positioning, content categories and editorial standards, designed the AI-assisted workflow and human review process, and completed V1 Alpha."
+      },
+      "showcase": {
+        "zh": "GOOD SIGNAL 以「每天都有好消息」為核心，將內容規劃為 Progress、Solutions、Good People 與 Fun & Delight 四大主題。Mercury 負責產品定位、編輯制度、選題與內容分流、AI 任務規格及使用體驗規劃，建立從內容篩選、查證、編輯到人工審核的八階段協作流程。透過 ChatGPT 與 Gemini 分工處理不同任務，再由 Mercury 統一審核內容品質與閱讀體驗，完成具備分類瀏覽及文章閱讀功能的 V1 Alpha。",
+        "en": "GOOD SIGNAL organizes constructive stories into four themes: Progress, Solutions, Good People and Fun & Delight. Mercury defined product positioning, editorial standards, story selection and routing, AI task specifications and user experience. An eight-stage workflow covers story selection, verification, editing and human review. ChatGPT and Gemini assist at defined stages, while Mercury reviews editorial quality and the reading experience. V1 Alpha supports browsing by category and reading articles."
+      },
+      "role": {
+        "zh": "Mercury 負責產品定位、編輯制度、選題與內容分流、AI 任務規格、UX 需求、版本規劃及最終品質驗收。",
+        "en": "Mercury led product positioning, editorial standards, story selection and routing, AI task specifications, UX requirements, version planning and final quality review."
+      },
+      "contribution": {
+        "zh": "Mercury 負責產品定位、編輯制度、選題與內容分流、AI 任務規格、UX 需求、版本規劃及最終品質驗收。",
+        "en": "Mercury led product positioning, editorial standards, story selection and routing, AI task specifications, UX requirements, version planning and final quality review."
+      },
+      "completion": {
+        "zh": "GOOD SIGNAL V1 Alpha 閱讀原型及四大內容分類",
+        "en": "GOOD SIGNAL V1 Alpha reading prototype and its four editorial categories"
+      },
+      "deliverables": {
+        "zh": "GOOD SIGNAL V1 Alpha 閱讀原型、四大內容分類及編輯流程",
+        "en": "GOOD SIGNAL V1 Alpha reading prototype, four content categories and editorial workflow"
+      },
+      "collaboration": {
+        "zh": "Mercury 負責產品與編輯決策及最終驗收；ChatGPT 與 Gemini 依任務規格分階段協作。",
+        "en": "Mercury led product and editorial decisions and final acceptance. ChatGPT and Gemini contributed at defined stages according to task specifications."
+      },
+      "boundaries": {
+        "zh": "",
+        "en": ""
+      },
+      "capabilities": {
+        "all": [
+          "U6",
+          "U4",
+          "U5",
+          "U1"
+        ],
+        "primary": [
+          "U6"
+        ],
+        "secondary": [
+          "U4",
+          "U5",
+          "U1"
+        ],
+        "stickerUnit": "U6",
+        "keywords": {
+          "zh": {
+            "U1": [
+              "正向內容選題",
+              "四大主題分類",
+              "文章品質把關"
+            ],
+            "U2": [],
+            "U3": [],
+            "U4": [
+              "編輯制度與稿件分流",
+              "營運資源評估"
+            ],
+            "U5": [
+              "多模型分段協作",
+              "QA 檢核"
+            ],
+            "U6": [
+              "產品與 UX 需求規格",
+              "版本迭代決策",
+              "人工驗收"
+            ]
+          },
+          "en": {
+            "U1": [
+              "Constructive-news story selection",
+              "Four editorial categories",
+              "Article quality review"
+            ],
+            "U2": [],
+            "U3": [],
+            "U4": [
+              "Editorial standards and content routing",
+              "Operational resource planning"
+            ],
+            "U5": [
+              "Staged collaboration across AI tools",
+              "Quality assurance checks"
+            ],
+            "U6": [
+              "Product and UX requirements",
+              "Product iteration decisions",
+              "Human review and testing"
+            ]
+          }
+        }
+      },
+      "tools": [],
+      "evidence": [
+        {
+          "label": "V1 Alpha",
+          "url": "https://good-signal-alpha.mercury5096.chatgpt.site/"
+        }
+      ],
+      "url": "https://mercury5096.github.io/mercury-works-preview/works/MW-021/"
+    },
+    {
+      "id": "MW-022",
+      "name": {
+        "zh": "AI 協作小說創作工具",
+        "en": "AI-Assisted Novel Writing Tool"
+      },
+      "subtitle": {
+        "zh": "",
+        "en": ""
+      },
+      "category": "AI Writing Tools & Product Design",
+      "summary": {
+        "zh": "Mercury 依自身小說創作需求設計 AI 協作工具，將生成文字與正式正文分開，讓作者自行審閱、修改及採納。透過實際寫作測試，完成適合輕量小說的本機 V2 工具。",
+        "en": "Mercury designed an AI-assisted writing tool around the needs of a fiction writer. AI suggestions stay separate from the manuscript, allowing the author to review, edit and choose what to keep. Actual writing sessions informed the local V2 tool for shorter fiction."
+      },
+      "showcase": {
+        "zh": "工具採用候選文字與正式正文分離的設計。AI 產生的段落先進入候選區，由作者檢視、修改，再決定是否採納，不直接覆蓋原稿。Mercury 負責需求分析、寫作流程與互動設計、版本規劃，並以實際小說創作測試段落協作、章節生成、文風一致性及完稿輸出。技術部分由 Codex 協作開發；本機 V2 由作者本機連接 Gemini API 生成文字，公開瀏覽器展示版則與本機版分開，可試用章節規劃、固定範例候選段落生成與手動編修採納流程，免填 API Key，亦不要求在公開頁面輸入金鑰或私人稿件。",
+        "en": "AI-generated passages go into a separate suggestion area. The author reviews and edits them before choosing whether to insert them into the manuscript. Mercury defined the requirements, designed the workflow and planned product iterations, then tested passage-by-passage writing, chapter generation, style consistency and manuscript export through actual fiction writing. Codex assisted development, and the Gemini API powers text generation in Local V2. A separate public browser demo lets visitors try chapter planning, fixed sample passage suggestions and manual editing/insertion without providing an API key—visitors are never asked to enter API keys or private manuscripts."
+      },
+      "role": {
+        "zh": "作者需求分析、產品流程與互動設計、版本規劃，以及透過實際小說創作驗證候選文字審閱、手動採納及完稿流程。",
+        "en": "Author requirements, product workflow and interaction design, version planning, and testing suggestion review, manual insertion and manuscript export through actual fiction writing."
+      },
+      "contribution": {
+        "zh": "作者需求分析、產品流程與互動設計、版本規劃，以及透過實際小說創作驗證候選文字審閱、手動採納及完稿流程。",
+        "en": "Author requirements, product workflow and interaction design, version planning, and testing suggestion review, manual insertion and manuscript export through actual fiction writing."
+      },
+      "completion": {
+        "zh": "本機 V2 AI 協作小說工具及公開互動展示版",
+        "en": "A local V2 AI-assisted novel-writing tool and a public interactive demo"
+      },
+      "deliverables": {
+        "zh": "本機 V2 AI 協作小說工具及公開互動展示版",
+        "en": "Local V2 AI-assisted novel-writing tool and public interactive demo"
+      },
+      "collaboration": {
+        "zh": "Mercury 主導需求、產品流程、實際創作與功能驗收；Codex 協作技術開發，Gemini API 提供本機版本文字生成能力。",
+        "en": "Mercury defined requirements and workflows, wrote fiction and tested the tool. Codex assisted development, and the Gemini API provided text generation in the local version."
+      },
+      "boundaries": {
+        "zh": "本機 V2 與公開互動展示版分別呈現 AI 輔助寫作功能及候選文字審閱流程。",
+        "en": "The local V2 and public interactive demo present the AI-assisted writing tool and the candidate-review workflow respectively."
+      },
+      "capabilities": {
+        "all": [
+          "U6",
+          "U2",
+          "U1",
+          "U5"
+        ],
+        "primary": [
+          "U6"
+        ],
+        "secondary": [
+          "U2",
+          "U1",
+          "U5"
+        ],
+        "stickerUnit": "U6",
+        "keywords": {
+          "zh": {
+            "U1": [
+              "章節簡介拆解",
+              "文風一致性審校",
+              "完稿輸出"
+            ],
+            "U2": [
+              "輕量小說結構控管",
+              "鬼面武士原創創作"
+            ],
+            "U3": [],
+            "U4": [],
+            "U5": [
+              "Gemini API 協作規格",
+              "逐段與逐章生成比較"
+            ],
+            "U6": [
+              "作者導向流程設計",
+              "候選與正文分離",
+              "V2 功能驗收"
+            ]
+          },
+          "en": {
+            "U1": [
+              "Chapter synopsis development",
+              "Style consistency review",
+              "Manuscript export"
+            ],
+            "U2": [
+              "Short-fiction structure management",
+              "Original fiction development"
+            ],
+            "U3": [],
+            "U4": [],
+            "U5": [
+              "Gemini API collaboration specifications",
+              "Passage-level and chapter-level generation comparison"
+            ],
+            "U6": [
+              "Author-centered workflow design",
+              "Separate suggestions and manuscript",
+              "V2 feature testing"
+            ]
+          }
+        }
+      },
+      "tools": [],
+      "evidence": [],
+      "url": "https://mercury5096.github.io/mercury-works-preview/works/MW-022/"
+    },
+    {
+      "id": "MW-023",
+      "name": {
+        "zh": "活動策劃與創意營運",
+        "en": "Event Planning & Creative Operations"
+      },
+      "subtitle": {
+        "zh": "",
+        "en": ""
+      },
+      "category": "Event Planning & Creative Operations",
+      "summary": {
+        "zh": "Mercury 擔任三屆青年戲劇生活營及兩屆歐美流行文化主題活動的總召，負責活動內容、合作資源、預算、人員調度及現場管理。",
+        "en": "Mercury led three youth theatre camps and two Western pop-culture events, overseeing programming, partnerships, budgets, staffing and on-site operations."
+      },
+      "showcase": {
+        "zh": "Mercury 統籌三屆青年戲劇生活營及兩屆歐美主題活動，從主題、流程、報名與售票，到場地、餐飲住宿、嘉賓邀約、宣傳、志願工作人員招募及現場應變。戲劇營由茶劇坊教師設計並教授專業課程，工作團隊負責康樂活動與營隊營運；歐美主題活動則結合場地及攤商，提供同好與創作者交流的空間。",
+        "en": "Mercury coordinated three youth theatre camps and two Western pop-culture events, covering themes and schedules, registration and ticketing, venues, catering and accommodation, guest invitations, promotion, volunteer recruitment and on-site problem-solving. Chajufang instructors designed and taught the theatre curriculum, while volunteers ran recreational activities and camp operations. The pop-culture events brought together venues and vendors to provide a space for fans and creators to meet."
+      },
+      "role": {
+        "zh": "Mercury 主導活動定位與流程、招生報名及售票、預算安排、場地餐飲住宿協調、合作單位及嘉賓邀約、宣傳設計、工作人員招募及調度、現場管理與突發狀況處理。",
+        "en": "Event concept and scheduling, registration and ticketing, budgeting, venue, catering and accommodation arrangements, partner and guest invitations, promotional design, volunteer recruitment and coordination, on-site management and incident response."
+      },
+      "contribution": {
+        "zh": "Mercury 主導活動定位與流程、招生報名及售票、預算安排、場地餐飲住宿協調、合作單位及嘉賓邀約、宣傳設計、工作人員招募及調度、現場管理與突發狀況處理。",
+        "en": "Event concept and scheduling, registration and ticketing, budgeting, venue, catering and accommodation arrangements, partner and guest invitations, promotional design, volunteer recruitment and coordination, on-site management and incident response."
+      },
+      "completion": {
+        "zh": "三屆青年戲劇生活營及兩屆歐美主題活動的策劃與現場營運",
+        "en": "Planning and on-site operations for three youth theatre camps and two Western pop-culture events"
+      },
+      "deliverables": {
+        "zh": "三屆青年戲劇生活營及兩屆歐美主題活動",
+        "en": "Three youth theatre camps and two Western pop-culture events"
+      },
+      "collaboration": {
+        "zh": "Mercury 負責整體協調與現場決策，志願工作團隊協助執行。青年戲劇生活營與茶劇坊合作，由專業教師設計及教授課程；歐美主題活動整合場地與攤商合作資源。每屆青年戲劇生活營約八名活動委員，歐美主題活動工作團隊約十人。\n特別鳴謝（依英文姓名 Z–A 排列）：YewChung、Terry Jong、Tale Chong、Stephanie、Meifun Chew、Mei Kwan、Max Lin、Gabriel Ngiam、Erica Chin、Andrew Tay 等工委。",
+        "en": "Mercury led overall coordination and on-site decisions with support from volunteer teams. The youth theatre camps partnered with Chajufang for professionally designed instruction, while the pop-culture events coordinated venues and vendors. Each youth theatre camp had approximately eight committee members, and the pop-culture event team had around ten members.\nSpecial thanks to committee members (Z–A): YewChung, Terry Jong, Tale Chong, Stephanie, Meifun Chew, Mei Kwan, Max Lin, Gabriel Ngiam, Erica Chin, and Andrew Tay."
+      },
+      "boundaries": {
+        "zh": "",
+        "en": ""
+      },
+      "capabilities": {
+        "all": [
+          "U4",
+          "U1",
+          "U3"
+        ],
+        "primary": [
+          "U4"
+        ],
+        "secondary": [
+          "U1",
+          "U3"
+        ],
+        "stickerUnit": "U4",
+        "keywords": {
+          "zh": {
+            "U4": [
+              "活動全流程統籌",
+              "預算與資源配置",
+              "團隊及現場營運"
+            ],
+            "U1": [
+              "活動主題與內容策劃",
+              "對外宣傳資訊規劃"
+            ],
+            "U3": [
+              "活動宣傳設計",
+              "主題視覺規劃"
+            ]
+          },
+          "en": {
+            "U4": [
+              "End-to-end event coordination",
+              "Budget and resource allocation",
+              "Team and on-site operations"
+            ],
+            "U1": [
+              "Event programming",
+              "Promotional communications"
+            ],
+            "U3": [
+              "Event promotional design",
+              "Themed visual planning"
+            ]
+          }
+        }
+      },
+      "tools": [],
+      "evidence": [],
+      "url": "https://mercury5096.github.io/mercury-works-preview/works/MW-023/"
+    },
+    {
+      "id": "MW-024",
+      "name": {
+        "zh": "銘印病棟：殘像",
+        "en": "The Imprinted: Residual"
+      },
+      "subtitle": {
+        "zh": "AI 輔助 Unity 遊戲開發研究",
+        "en": "AI-Assisted Unity Game Research"
+      },
+      "category": "AI Workflow & Unity Game Research",
+      "summary": {
+        "zh": "以 Unity 2D 恐怖探索遊戲《銘印病棟：殘像》研究 AI 輔助開發流程。Mercury 負責企劃、功能規格、AI 工具協調及整合測試，與組員完成 1F、B1、FN 三層基礎地圖、跨樓層移動與遊戲內手機系統。",
+        "en": "The Imprinted: Residual is a 2D Unity horror exploration game used to study AI-assisted development. Mercury led planning, feature specifications, AI tool coordination and integration testing. The team completed foundational maps for 1F, B1 and FN, cross-floor navigation and an in-game phone system."
+      },
+      "showcase": {
+        "zh": "《銘印病棟：殘像》以廢棄醫院為探索場景，整合樓層地圖、場景移動及遊戲內手機系統。Mercury 負責世界觀與功能需求規劃，透過 VS Code、Unity MCP、Copilot 與 Codex 協調 AI 工程任務，並進行功能整合、問題回報及視覺驗收。團隊成員分別負責 1F／B1 地圖、FN 樓層及手機素材整合，完成三層基礎地圖與跨樓層串接。此專案亦將 AI 工程師協作、人工驗證與團隊素材整合納入實作研究。",
+        "en": "Players explore an abandoned hospital across connected floors and use an in-game phone. Mercury developed the world and feature requirements, coordinated AI-assisted coding through VS Code, Unity MCP, Copilot and Codex, and handled integration, issue reporting and visual review. Teammates worked on the 1F/B1 and FN maps and phone assets. The prototype supports a practical study of AI-assisted development, human testing and team asset integration."
+      },
+      "role": {
+        "zh": "Mercury 負責遊戲企劃與功能需求、主要 AI 工程協調、MCP 協作、功能與視覺驗收、問題回報及成果整合。",
+        "en": "Game planning and feature requirements, coordination of AI-assisted development through MCP, functional testing, visual review, issue reporting and project integration."
+      },
+      "contribution": {
+        "zh": "Mercury 負責遊戲企劃與功能需求、主要 AI 工程協調、MCP 協作、功能與視覺驗收、問題回報及成果整合。",
+        "en": "Game planning and feature requirements, coordination of AI-assisted development through MCP, functional testing, visual review, issue reporting and project integration."
+      },
+      "completion": {
+        "zh": "1F、B1、FN 三層基礎地圖、跨樓層串接及遊戲內手機系統",
+        "en": "Foundational maps for 1F, B1 and FN, cross-floor navigation and an in-game phone system"
+      },
+      "deliverables": {
+        "zh": "1F、B1、FN 三層基礎地圖、跨樓層串接及遊戲內手機系統",
+        "en": "Foundational maps for 1F, B1 and FN, cross-floor navigation and in-game phone system"
+      },
+      "collaboration": {
+        "zh": "Mercury 負責企劃、AI 工程對接與整合驗收；郭雯靜負責 1F／B1 地圖及資料查詢；綿羊負責 FN 地圖與手機素材整合。AI 工具協作包含 VS Code、Unity MCP、Copilot、Codex、Antigravity、Flow 與 GPT。",
+        "en": "Mercury led planning, AI engineering coordination and integration acceptance. Guo Wenjing handled the 1F/B1 maps and information research, while Mianyang developed the FN map and integrated phone assets. The AI-assisted workflow involved VS Code, Unity MCP, Copilot, Codex, Antigravity, Flow and GPT."
+      },
+      "boundaries": {
+        "zh": "",
+        "en": ""
+      },
+      "capabilities": {
+        "all": [
+          "U5",
+          "U6",
+          "U3",
+          "U2",
+          "U4"
+        ],
+        "primary": [
+          "U5"
+        ],
+        "secondary": [
+          "U6",
+          "U3",
+          "U2",
+          "U4"
+        ],
+        "stickerUnit": "U5",
+        "keywords": {
+          "zh": {
+            "U5": [
+              "Unity MCP 開發管線",
+              "多模型協作調度"
+            ],
+            "U6": [
+              "遊戲功能規格",
+              "樓層與手機系統驗收"
+            ],
+            "U3": [
+              "AI 證據素材整合",
+              "探索氛圍與 UI 檢核"
+            ],
+            "U2": [
+              "醫院恐怖探索世界觀",
+              "劇情互動架構企劃"
+            ],
+            "U4": [
+              "三人團隊資產協調",
+              "訂閱與素材資源配置"
+            ]
+          },
+          "en": {
+            "U5": [
+              "Unity MCP development workflow",
+              "Task coordination across AI tools"
+            ],
+            "U6": [
+              "Game feature specifications",
+              "Floor navigation and in-game phone testing"
+            ],
+            "U3": [
+              "AI-generated evidence asset integration",
+              "Exploration atmosphere and UI review"
+            ],
+            "U2": [
+              "Abandoned-hospital horror setting",
+              "Narrative interaction planning"
+            ],
+            "U4": [
+              "Three-person team asset coordination",
+              "Tool and asset resource planning"
+            ]
+          }
+        }
+      },
+      "tools": [],
+      "evidence": [],
+      "url": "https://mercury5096.github.io/mercury-works-preview/works/MW-024/"
+    }
+  ]
+}

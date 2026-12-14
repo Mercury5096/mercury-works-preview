@@ -1,0 +1,7 @@
+.mw-gem-dock[data-gem-phase=ready] .gf-piece{transform-box:fill-box;transform-origin:center;transform:translate(var(--dock-x,0px),var(--dock-y,0px)) scale(var(--dock-scale,1));transition:transform .2s cubic-bezier(.2,.7,.25,1)}
+.pf-signature.pf-signature--golden.mw-gem-dock .gf-piece[data-dock-nearest=true] .gf-edge,.pf-signature.pf-signature--golden.mw-gem-dock .gf-piece[data-emphasis=true] .gf-edge{stroke:var(--case-accent);stroke-width:1.6}
+.mw-gem-dock .gf-piece[data-dock-nearest=true] .gf-cut-line{stroke-opacity:.9;stroke-width:.75}
+.pf-signature.pf-signature--golden.mw-gem-dock .gf-label-button[data-emphasis=true]{color:var(--case-accent);box-shadow:inset 0 -1px var(--case-accent)}
+.mw-gem-dock .gf-label-button[data-emphasis=true] .gf-led{outline:1px solid var(--case-accent);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.mw-gem-dock .gf-piece{transform:none!important;transition:none!important}}
+html.reduce-motion .mw-gem-dock .gf-piece{transform:none!important;transition:none!important}

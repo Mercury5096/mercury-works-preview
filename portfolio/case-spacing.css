@@ -1,0 +1,19 @@
+/* MW-001 desktop rhythm sample. Typography, gem size, art and mobile stay intact. */
+@media(min-width:1024px){
+ .pf-case-page:has(.pf-case[data-case-id="MW-001"]) .pf-shell-toolbar{padding-top:11px;padding-bottom:11px}
+ .pf-dialog:has(.pf-case[data-case-id="MW-001"]) .pf-shell-toolbar{padding-top:9px;padding-bottom:9px}
+ .pf-case-page:has(.pf-case[data-case-id="MW-001"]) .pf-case-body,
+ .pf-dialog:has(.pf-case[data-case-id="MW-001"]) .pf-case-body{padding-top:14px}
+ .pf-case[data-case-id="MW-001"]{--mw-sticker-room:clamp(140px,15vw,190px)}
+ .pf-case[data-case-id="MW-001"] .pf-review-notice{padding-top:2px;padding-bottom:2px;margin-bottom:10px}
+ .pf-case[data-case-id="MW-001"] .pf-case-header>.pf-kicker{margin-bottom:8px}
+ .pf-case[data-case-id="MW-001"] .pf-case-title{margin-bottom:14px;max-width:calc(100% - var(--mw-sticker-room))}
+ .pf-case[data-case-id="MW-001"] .pf-summary{margin-top:0;margin-bottom:18px;max-width:min(800px,calc(100% - var(--mw-sticker-room)))}
+ .pf-case[data-case-id="MW-001"] .pf-meta{padding-top:14px;padding-bottom:14px;margin-bottom:20px}
+ .pf-case[data-case-id="MW-001"] .pf-signature.pf-signature--golden{padding-top:16px;margin-bottom:18px}
+ .pf-case[data-case-id="MW-001"] .gf-header{margin-bottom:16px}
+ .pf-case[data-case-id="MW-001"] .gf-layout{padding-top:0;padding-bottom:4px}
+ .pf-case[data-case-id="MW-001"] .gf-gem-wrap{gap:8px}
+ .pf-case[data-case-id="MW-001"] .gf-contribution{height:72px;margin-top:10px;padding-top:10px;padding-bottom:10px}
+ .pf-dialog:has(.pf-case[data-case-id="MW-001"]) .pf-lens-bar{top:61px}
+}

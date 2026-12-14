@@ -1,0 +1,8 @@
+/* MW-003: two peer series; character development belongs to Fengshen. */
+.pf-case[data-case-id="MW-003"] .pf-media-group-title{font:400 25px/1.6 Georgia,'Noto Serif TC',serif;color:var(--pf-ink);margin:42px 0 20px;padding-top:24px;border-top:1px solid var(--pf-line)}
+.pf-case[data-case-id="MW-003"] .pf-showcase .pf-media-group[data-group="series-ip"]{grid-template-columns:minmax(0,1fr);gap:36px;padding:0;background:transparent;margin:0 0 45px}
+.pf-case[data-case-id="MW-003"] .pf-showcase .pf-media-group[data-group="characters-fengshen"]{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;padding:0;background:transparent;margin:0}
+@media(max-width:767px){
+ .pf-case[data-case-id="MW-003"] .pf-media-group-title{font-size:22px;margin-top:32px;padding-top:20px}
+ .pf-case[data-case-id="MW-003"] .pf-showcase .pf-media-group[data-group="characters-fengshen"]{grid-template-columns:minmax(0,1fr);gap:26px}
+}

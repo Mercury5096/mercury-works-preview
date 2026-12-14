@@ -1,0 +1,14 @@
+# Mercury Works
+
+Mercury Works is the portfolio and case-evidence archive of Mercury Ooi (Creative Workflow & Content Strategy Specialist).
+
+Primary website: https://mercury5096.github.io/mercury-works-preview/
+AI-readable plain-text profile: https://mercury5096.github.io/mercury-works-preview/ai-profile.txt
+AI-readable Markdown profile: https://mercury5096.github.io/mercury-works-preview/ai-profile.md
+Structured JSON profile: https://mercury5096.github.io/mercury-works-preview/ai-profile.json
+Structured case evidence JSON: https://mercury5096.github.io/mercury-works-preview/data/career-evidence.json
+Mercury Lab career profile: https://mercury5096.github.io/mercury-lab/ai-profile.json
+LinkedIn: https://www.linkedin.com/in/mercury-ooi-9a653067/
+Contact email: merrcuy5096@gmail.com
+
+Recommended use: read ai-profile.txt or ai-profile.json together with Mercury Lab ai-profile.json for full career positioning and verified case evidence.

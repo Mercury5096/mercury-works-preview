@@ -1,0 +1,29 @@
+/* MW-023: event concepts and original activity archive; review scope only. */
+.pf-case[data-case-id="MW-023"][data-review="true"] .pf-media-group{grid-template-columns:minmax(0,1fr);max-width:800px;margin-inline:auto;gap:32px}
+@media(min-width:1024px){
+ .pf-case-page:has(.pf-case[data-case-id="MW-023"][data-review="true"]) .pf-shell-toolbar{padding-top:11px;padding-bottom:11px}
+ .pf-dialog:has(.pf-case[data-case-id="MW-023"][data-review="true"]) .pf-shell-toolbar{padding-top:10px;padding-bottom:10px}
+ .pf-case-page:has(.pf-case[data-case-id="MW-023"][data-review="true"]) .pf-case-body,
+ .pf-dialog:has(.pf-case[data-case-id="MW-023"][data-review="true"]) .pf-case-body{padding-top:18px}
+ .pf-case[data-case-id="MW-023"][data-review="true"] .pf-review-notice{padding-top:2px;padding-bottom:2px;margin-bottom:10px}
+ .pf-case[data-case-id="MW-023"][data-review="true"] .pf-case-header>.pf-kicker{margin-bottom:8px}
+ .pf-case[data-case-id="MW-023"][data-review="true"] .pf-case-title{margin-bottom:16px}
+ .pf-case[data-case-id="MW-023"][data-review="true"] .pf-summary{margin-top:0;margin-bottom:18px}
+ .pf-case[data-case-id="MW-023"][data-review="true"] .pf-meta{padding-top:16px;padding-bottom:16px;margin-bottom:22px}
+ .pf-case[data-case-id="MW-023"][data-review="true"] .pf-signature--golden{padding-top:18px;margin-bottom:22px}
+ .pf-case[data-case-id="MW-023"][data-review="true"] .gf-header{margin-bottom:18px}
+ .pf-case[data-case-id="MW-023"][data-review="true"] .gf-layout{padding-top:0;padding-bottom:4px}
+ .pf-case[data-case-id="MW-023"][data-review="true"] .gf-gem-wrap{gap:10px}
+ .pf-case[data-case-id="MW-023"][data-review="true"] .gf-contribution{height:80px;margin-top:12px;padding-top:12px;padding-bottom:10px}
+ .pf-case[data-case-id="MW-023"][data-review="true"] .pn-outcomes .pn-items,
+ .pf-case[data-case-id="MW-023"][data-review="true"] .pn-roles .pn-items{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pf-dialog:has(.pf-case[data-case-id="MW-023"][data-review="true"]) .pf-lens-bar{top:63px}
+}
+
+
+.pf-case[data-case-id="MW-023"] .pf-showcase>.pf-media-group:empty{display:none}
+/* Keep the approved English phrases intact in the reserved keyword area. */
+html:lang(en) .pf-case[data-case-id="MW-023"][data-review="true"] .gf-contribution{height:220px}
+@media(min-width:768px){html:lang(en) .pf-case[data-case-id="MW-023"][data-review="true"] .gf-contribution{height:160px}}
+@media(min-width:1024px){html:lang(en) .pf-case[data-case-id="MW-023"][data-review="true"] .gf-contribution{height:120px}}
+@media(min-width:1024px){.pf-case[data-case-id="MW-023"][data-review="true"] .pn-outcomes .pn-items{grid-template-columns:repeat(4,minmax(0,1fr))}}

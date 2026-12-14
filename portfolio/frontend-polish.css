@@ -1,0 +1,52 @@
+/* Frontend-only: character/sticker rules remain owned by the visual asset work. */
+.site-language{display:flex;align-items:center;gap:2px;flex-shrink:0;position:relative;margin-left:16px;padding-left:16px;border-left:1px solid #ddd7cd}
+.site-language button{min-width:44px;min-height:44px;padding:8px 10px;border:0;border-radius:22px;background:transparent;color:#868176;font:inherit;font-size:13px;cursor:pointer}
+.site-language button[aria-pressed=true]{background:#eae6dc;color:#1a1a1a}
+.site-language button:focus-visible{outline:2px solid #c85a32;outline-offset:2px}
+.site-language [data-language-status]{position:absolute;right:0;top:100%;width:max-content;max-width:260px;padding:7px 10px;background:#f6f4ef;border:1px solid #ddd7cd;font-size:11px;line-height:1.6;color:#756e61;z-index:60}
+.pf-shell-toolbar>.site-language{margin-left:auto}
+.pf-shell-toolbar a,.pf-shell-toolbar [data-close]{min-height:44px;display:inline-flex;align-items:center;white-space:nowrap;flex-shrink:0}
+.pf-shell-toolbar a{padding:8px 6px;font-weight:500}
+.pf-shell-toolbar [data-close]{padding:8px 14px;border:1px solid #d5cec0!important;border-radius:999px;background:#faf8f3!important;font-weight:500}
+.pf-shell-toolbar [data-close]:hover{border-color:#c85a32!important;color:#c85a32}
+body.pf-case-page .pf-shell-toolbar{position:sticky;z-index:20;background:#f6f4ef}
+.masthead nav{align-items:center;gap:20px}
+.masthead .site-language{margin-left:0}
+/* Gem signature layout is now unified across all 23 cases in gem-fingerprint.css. */
+@media(max-width:767px){
+  .pf-shell-toolbar{gap:6px;padding:8px 12px;font-size:12.5px}
+  .pf-shell-toolbar a{padding:8px 4px;font-size:12.5px}
+  .pf-shell-toolbar [data-close]{padding:8px 11px;font-size:12.5px}
+  .pf-shell-toolbar>.site-language{padding-left:6px;margin-left:auto}
+  .site-language button{padding:6px 6px;min-width:36px;min-height:44px;font-size:12px}
+}
+@media(min-width:360px) and (max-width:700px){
+  .masthead{height:auto;min-height:66px;margin:0 12px;padding:8px 0;gap:8px;flex-wrap:nowrap}
+  .masthead .wordmark{font-size:20.5px;gap:3px;flex-shrink:0}
+  .masthead .brand-star{font-size:20px;margin-right:2px}
+  .masthead nav{gap:8px;flex-wrap:nowrap;justify-content:flex-end;margin-left:auto;min-width:0}
+  .masthead .nav-link{min-height:44px;padding:4px 3px;display:inline-flex;align-items:center;justify-content:center;text-align:center;font-size:12.5px;line-height:1.2}
+  html:lang(en) .masthead .nav-link{font-size:11.5px;max-width:68px}
+  .masthead .site-language{padding-left:6px;gap:1px}
+  .masthead .site-language button{min-width:35px;min-height:44px;padding:6px 5px;font-size:11.5px}
+}
+@media(max-width:359px){
+  .masthead{height:auto;min-height:78px;margin:0 14px;padding:10px 0 8px;gap:4px 10px;flex-wrap:wrap}
+  .masthead .wordmark{font-size:22px}
+  .masthead .brand-star{font-size:21px;margin-right:3px}
+  .masthead nav{width:100%;gap:8px;flex-wrap:nowrap;justify-content:space-between}
+  .masthead .nav-link{min-height:44px;padding:4px 2px;display:inline-flex;align-items:center;font-size:12px}
+  .masthead .site-language{margin-left:auto;padding-left:6px}
+  .masthead .site-language button{min-width:38px;min-height:44px;padding:6px 6px;font-size:12px}
+  .pf-shell-toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 8px;padding:8px 12px}
+  .pf-shell-toolbar>[data-full-page],.pf-shell-toolbar>a:first-child{grid-column:1;grid-row:1;justify-self:start}
+  .pf-shell-toolbar>[data-close],.pf-shell-toolbar>[data-return-works]{grid-column:2;grid-row:1;justify-self:end}
+  .pf-shell-toolbar>.site-language{grid-column:1 / -1;grid-row:2;margin-left:0;padding-left:0;padding-top:4px;border-left:0;border-top:1px dashed #e2ddd2;justify-content:flex-end}
+}
+
+@media(min-width:768px) and (max-width:1100px){.masthead-note{display:none}.masthead{gap:18px}}
+
+body.pf-case-page .pf-lens-bar,.pf-dialog .pf-case .pf-lens-bar{top:var(--case-toolbar-height,77px)}
+
+.pf-shell-toolbar:has([data-language-status]:not([hidden])){padding-bottom:64px}
+.pf-shell-toolbar .site-language [data-language-status]{top:calc(100% + 6px);pointer-events:none}
