@@ -1,0 +1,970 @@
+[
+  {
+    "viewport": 1440,
+    "height": 900,
+    "lang": "zh",
+    "current": {
+      "fileName": "hero-current-zh-1440.png",
+      "overflowX": false,
+      "hero": {
+        "left": 0,
+        "top": 100,
+        "right": 1440,
+        "bottom": 820,
+        "width": 1440,
+        "height": 720
+      },
+      "h1": {
+        "left": 94,
+        "top": 218,
+        "right": 850,
+        "bottom": 426,
+        "width": 756,
+        "height": 208
+      },
+      "h1TextRight": 744.2,
+      "h1FontSize": "125.28px",
+      "roleEyebrow": null,
+      "roleTextRight": null,
+      "roleFontSize": null,
+      "primaryBtn": {
+        "left": 94,
+        "top": 596,
+        "right": 276,
+        "bottom": 650,
+        "width": 183,
+        "height": 54
+      },
+      "worksLink": null,
+      "introActions": {
+        "left": 94,
+        "top": 596,
+        "right": 850,
+        "bottom": 650,
+        "width": 756,
+        "height": 54
+      },
+      "characterBubble": {
+        "left": 1107,
+        "top": 175,
+        "right": 1365,
+        "bottom": 317,
+        "width": 258,
+        "height": 142
+      },
+      "actionsToBubbleGap": -475
+    },
+    "scheme-a": {
+      "fileName": "hero-scheme-a-zh-1440.png",
+      "overflowX": false,
+      "hero": {
+        "left": 0,
+        "top": 100,
+        "right": 1440,
+        "bottom": 820,
+        "width": 1440,
+        "height": 720
+      },
+      "h1": {
+        "left": 94,
+        "top": 234,
+        "right": 850,
+        "bottom": 442,
+        "width": 756,
+        "height": 208
+      },
+      "h1TextRight": 744.2,
+      "h1FontSize": "125.28px",
+      "roleEyebrow": {
+        "left": 94,
+        "top": 190,
+        "right": 850,
+        "bottom": 212,
+        "width": 756,
+        "height": 22
+      },
+      "roleTextRight": 479.4,
+      "roleFontSize": "16.5px",
+      "primaryBtn": {
+        "left": 94,
+        "top": 612,
+        "right": 276,
+        "bottom": 666,
+        "width": 183,
+        "height": 54
+      },
+      "worksLink": {
+        "left": 296,
+        "top": 617,
+        "right": 371,
+        "bottom": 661,
+        "width": 74,
+        "height": 44
+      },
+      "introActions": {
+        "left": 94,
+        "top": 612,
+        "right": 850,
+        "bottom": 666,
+        "width": 756,
+        "height": 54
+      },
+      "characterBubble": {
+        "left": 1107,
+        "top": 175,
+        "right": 1365,
+        "bottom": 317,
+        "width": 258,
+        "height": 142
+      },
+      "actionsToBubbleGap": -491
+    }
+  },
+  {
+    "viewport": 1440,
+    "height": 900,
+    "lang": "en",
+    "current": {
+      "fileName": "hero-current-en-1440.png",
+      "overflowX": false,
+      "hero": {
+        "left": 0,
+        "top": 100,
+        "right": 1440,
+        "bottom": 820,
+        "width": 1440,
+        "height": 720
+      },
+      "h1": {
+        "left": 94,
+        "top": 218,
+        "right": 850,
+        "bottom": 426,
+        "width": 756,
+        "height": 208
+      },
+      "h1TextRight": 744.2,
+      "h1FontSize": "125.28px",
+      "roleEyebrow": null,
+      "roleTextRight": null,
+      "roleFontSize": null,
+      "primaryBtn": {
+        "left": 94,
+        "top": 596,
+        "right": 319,
+        "bottom": 650,
+        "width": 226,
+        "height": 54
+      },
+      "worksLink": null,
+      "introActions": {
+        "left": 94,
+        "top": 596,
+        "right": 850,
+        "bottom": 650,
+        "width": 756,
+        "height": 54
+      },
+      "characterBubble": {
+        "left": 1105,
+        "top": 175,
+        "right": 1367,
+        "bottom": 371,
+        "width": 262,
+        "height": 195
+      },
+      "actionsToBubbleGap": -475
+    },
+    "scheme-a": {
+      "fileName": "hero-scheme-a-en-1440.png",
+      "overflowX": false,
+      "hero": {
+        "left": 0,
+        "top": 100,
+        "right": 1440,
+        "bottom": 820,
+        "width": 1440,
+        "height": 720
+      },
+      "h1": {
+        "left": 94,
+        "top": 234,
+        "right": 850,
+        "bottom": 442,
+        "width": 756,
+        "height": 208
+      },
+      "h1TextRight": 744.2,
+      "h1FontSize": "125.28px",
+      "roleEyebrow": {
+        "left": 94,
+        "top": 190,
+        "right": 850,
+        "bottom": 212,
+        "width": 756,
+        "height": 22
+      },
+      "roleTextRight": 479.4,
+      "roleFontSize": "16.5px",
+      "primaryBtn": {
+        "left": 94,
+        "top": 612,
+        "right": 319,
+        "bottom": 666,
+        "width": 226,
+        "height": 54
+      },
+      "worksLink": {
+        "left": 339,
+        "top": 617,
+        "right": 481,
+        "bottom": 661,
+        "width": 142,
+        "height": 44
+      },
+      "introActions": {
+        "left": 94,
+        "top": 612,
+        "right": 850,
+        "bottom": 666,
+        "width": 756,
+        "height": 54
+      },
+      "characterBubble": {
+        "left": 1105,
+        "top": 175,
+        "right": 1367,
+        "bottom": 371,
+        "width": 262,
+        "height": 195
+      },
+      "actionsToBubbleGap": -491
+    }
+  },
+  {
+    "viewport": 390,
+    "height": 844,
+    "lang": "zh",
+    "current": {
+      "fileName": "hero-current-zh-390.png",
+      "overflowX": false,
+      "hero": {
+        "left": 0,
+        "top": 66,
+        "right": 390,
+        "bottom": 906,
+        "width": 390,
+        "height": 840
+      },
+      "h1": {
+        "left": 25,
+        "top": 144,
+        "right": 365,
+        "bottom": 258,
+        "width": 340,
+        "height": 114
+      },
+      "h1TextRight": 363.5,
+      "h1FontSize": "65px",
+      "roleEyebrow": null,
+      "roleTextRight": null,
+      "roleFontSize": null,
+      "primaryBtn": {
+        "left": 25,
+        "top": 384,
+        "right": 176,
+        "bottom": 432,
+        "width": 151,
+        "height": 48
+      },
+      "worksLink": null,
+      "introActions": {
+        "left": 25,
+        "top": 384,
+        "right": 365,
+        "bottom": 432,
+        "width": 340,
+        "height": 48
+      },
+      "characterBubble": {
+        "left": 130,
+        "top": 446,
+        "right": 326,
+        "bottom": 545,
+        "width": 196,
+        "height": 99
+      },
+      "actionsToBubbleGap": 14
+    },
+    "scheme-a": {
+      "fileName": "hero-scheme-a-zh-390.png",
+      "overflowX": false,
+      "hero": {
+        "left": 0,
+        "top": 66,
+        "right": 390,
+        "bottom": 906,
+        "width": 390,
+        "height": 840
+      },
+      "h1": {
+        "left": 25,
+        "top": 141,
+        "right": 365,
+        "bottom": 256,
+        "width": 340,
+        "height": 114
+      },
+      "h1TextRight": 363.5,
+      "h1FontSize": "65px",
+      "roleEyebrow": {
+        "left": 25,
+        "top": 110,
+        "right": 365,
+        "bottom": 127,
+        "width": 340,
+        "height": 18
+      },
+      "roleTextRight": 325.5,
+      "roleFontSize": "13.5px",
+      "primaryBtn": {
+        "left": 25,
+        "top": 364,
+        "right": 162,
+        "bottom": 410,
+        "width": 137,
+        "height": 46
+      },
+      "worksLink": {
+        "left": 174,
+        "top": 365,
+        "right": 241,
+        "bottom": 409,
+        "width": 67,
+        "height": 44
+      },
+      "introActions": {
+        "left": 25,
+        "top": 364,
+        "right": 365,
+        "bottom": 410,
+        "width": 340,
+        "height": 46
+      },
+      "characterBubble": {
+        "left": 130,
+        "top": 446,
+        "right": 326,
+        "bottom": 545,
+        "width": 196,
+        "height": 99
+      },
+      "actionsToBubbleGap": 36
+    }
+  },
+  {
+    "viewport": 390,
+    "height": 844,
+    "lang": "en",
+    "current": {
+      "fileName": "hero-current-en-390.png",
+      "overflowX": false,
+      "hero": {
+        "left": 0,
+        "top": 66,
+        "right": 390,
+        "bottom": 906,
+        "width": 390,
+        "height": 840
+      },
+      "h1": {
+        "left": 25,
+        "top": 144,
+        "right": 365,
+        "bottom": 258,
+        "width": 340,
+        "height": 114
+      },
+      "h1TextRight": 363.5,
+      "h1FontSize": "65px",
+      "roleEyebrow": null,
+      "roleTextRight": null,
+      "roleFontSize": null,
+      "primaryBtn": {
+        "left": 25,
+        "top": 407,
+        "right": 214,
+        "bottom": 455,
+        "width": 189,
+        "height": 48
+      },
+      "worksLink": null,
+      "introActions": {
+        "left": 25,
+        "top": 407,
+        "right": 365,
+        "bottom": 455,
+        "width": 340,
+        "height": 48
+      },
+      "characterBubble": {
+        "left": 129,
+        "top": 446,
+        "right": 327,
+        "bottom": 580,
+        "width": 198,
+        "height": 134
+      },
+      "actionsToBubbleGap": -9
+    },
+    "scheme-a": {
+      "fileName": "hero-scheme-a-en-390.png",
+      "overflowX": false,
+      "hero": {
+        "left": 0,
+        "top": 66,
+        "right": 390,
+        "bottom": 930,
+        "width": 390,
+        "height": 864
+      },
+      "h1": {
+        "left": 25,
+        "top": 141,
+        "right": 365,
+        "bottom": 256,
+        "width": 340,
+        "height": 114
+      },
+      "h1TextRight": 363.5,
+      "h1FontSize": "65px",
+      "roleEyebrow": {
+        "left": 25,
+        "top": 110,
+        "right": 365,
+        "bottom": 127,
+        "width": 340,
+        "height": 18
+      },
+      "roleTextRight": 325.5,
+      "roleFontSize": "13.5px",
+      "primaryBtn": {
+        "left": 25,
+        "top": 387,
+        "right": 200,
+        "bottom": 433,
+        "width": 175,
+        "height": 46
+      },
+      "worksLink": {
+        "left": 212,
+        "top": 388,
+        "right": 342,
+        "bottom": 432,
+        "width": 130,
+        "height": 44
+      },
+      "introActions": {
+        "left": 25,
+        "top": 387,
+        "right": 365,
+        "bottom": 433,
+        "width": 340,
+        "height": 46
+      },
+      "characterBubble": {
+        "left": 129,
+        "top": 471,
+        "right": 327,
+        "bottom": 605,
+        "width": 198,
+        "height": 134
+      },
+      "actionsToBubbleGap": 38
+    }
+  },
+  {
+    "viewport": 375,
+    "height": 812,
+    "lang": "zh",
+    "current": {
+      "fileName": "hero-current-zh-375.png",
+      "overflowX": false,
+      "hero": {
+        "left": 0,
+        "top": 66,
+        "right": 375,
+        "bottom": 906,
+        "width": 375,
+        "height": 840
+      },
+      "h1": {
+        "left": 25,
+        "top": 144,
+        "right": 350,
+        "bottom": 258,
+        "width": 325,
+        "height": 114
+      },
+      "h1TextRight": 363.5,
+      "h1FontSize": "65px",
+      "roleEyebrow": null,
+      "roleTextRight": null,
+      "roleFontSize": null,
+      "primaryBtn": {
+        "left": 25,
+        "top": 384,
+        "right": 176,
+        "bottom": 432,
+        "width": 151,
+        "height": 48
+      },
+      "worksLink": null,
+      "introActions": {
+        "left": 25,
+        "top": 384,
+        "right": 350,
+        "bottom": 432,
+        "width": 325,
+        "height": 48
+      },
+      "characterBubble": {
+        "left": 117,
+        "top": 446,
+        "right": 313,
+        "bottom": 545,
+        "width": 196,
+        "height": 99
+      },
+      "actionsToBubbleGap": 14
+    },
+    "scheme-a": {
+      "fileName": "hero-scheme-a-zh-375.png",
+      "overflowX": false,
+      "hero": {
+        "left": 0,
+        "top": 66,
+        "right": 375,
+        "bottom": 906,
+        "width": 375,
+        "height": 840
+      },
+      "h1": {
+        "left": 25,
+        "top": 141,
+        "right": 350,
+        "bottom": 256,
+        "width": 325,
+        "height": 114
+      },
+      "h1TextRight": 363.5,
+      "h1FontSize": "65px",
+      "roleEyebrow": {
+        "left": 25,
+        "top": 110,
+        "right": 350,
+        "bottom": 127,
+        "width": 325,
+        "height": 18
+      },
+      "roleTextRight": 325.5,
+      "roleFontSize": "13.5px",
+      "primaryBtn": {
+        "left": 25,
+        "top": 364,
+        "right": 162,
+        "bottom": 410,
+        "width": 137,
+        "height": 46
+      },
+      "worksLink": {
+        "left": 174,
+        "top": 365,
+        "right": 241,
+        "bottom": 409,
+        "width": 67,
+        "height": 44
+      },
+      "introActions": {
+        "left": 25,
+        "top": 364,
+        "right": 350,
+        "bottom": 410,
+        "width": 325,
+        "height": 46
+      },
+      "characterBubble": {
+        "left": 117,
+        "top": 446,
+        "right": 313,
+        "bottom": 545,
+        "width": 196,
+        "height": 99
+      },
+      "actionsToBubbleGap": 36
+    }
+  },
+  {
+    "viewport": 375,
+    "height": 812,
+    "lang": "en",
+    "current": {
+      "fileName": "hero-current-en-375.png",
+      "overflowX": false,
+      "hero": {
+        "left": 0,
+        "top": 66,
+        "right": 375,
+        "bottom": 906,
+        "width": 375,
+        "height": 840
+      },
+      "h1": {
+        "left": 25,
+        "top": 144,
+        "right": 350,
+        "bottom": 259,
+        "width": 325,
+        "height": 114
+      },
+      "h1TextRight": 363.5,
+      "h1FontSize": "65px",
+      "roleEyebrow": null,
+      "roleTextRight": null,
+      "roleFontSize": null,
+      "primaryBtn": {
+        "left": 25,
+        "top": 407,
+        "right": 207,
+        "bottom": 465,
+        "width": 182,
+        "height": 58
+      },
+      "worksLink": null,
+      "introActions": {
+        "left": 25,
+        "top": 407,
+        "right": 350,
+        "bottom": 465,
+        "width": 325,
+        "height": 58
+      },
+      "characterBubble": {
+        "left": 116,
+        "top": 446,
+        "right": 314,
+        "bottom": 580,
+        "width": 198,
+        "height": 134
+      },
+      "actionsToBubbleGap": -19
+    },
+    "scheme-a": {
+      "fileName": "hero-scheme-a-en-375.png",
+      "overflowX": false,
+      "hero": {
+        "left": 0,
+        "top": 66,
+        "right": 375,
+        "bottom": 930,
+        "width": 375,
+        "height": 864
+      },
+      "h1": {
+        "left": 25,
+        "top": 142,
+        "right": 350,
+        "bottom": 256,
+        "width": 325,
+        "height": 114
+      },
+      "h1TextRight": 363.5,
+      "h1FontSize": "65px",
+      "roleEyebrow": {
+        "left": 25,
+        "top": 110,
+        "right": 350,
+        "bottom": 128,
+        "width": 325,
+        "height": 18
+      },
+      "roleTextRight": 325.5,
+      "roleFontSize": "13.5px",
+      "primaryBtn": {
+        "left": 25,
+        "top": 388,
+        "right": 200,
+        "bottom": 434,
+        "width": 175,
+        "height": 46
+      },
+      "worksLink": {
+        "left": 212,
+        "top": 389,
+        "right": 342,
+        "bottom": 433,
+        "width": 130,
+        "height": 44
+      },
+      "introActions": {
+        "left": 25,
+        "top": 388,
+        "right": 350,
+        "bottom": 434,
+        "width": 325,
+        "height": 46
+      },
+      "characterBubble": {
+        "left": 116,
+        "top": 471,
+        "right": 314,
+        "bottom": 605,
+        "width": 198,
+        "height": 134
+      },
+      "actionsToBubbleGap": 37
+    }
+  },
+  {
+    "viewport": 320,
+    "height": 812,
+    "lang": "zh",
+    "current": {
+      "fileName": "hero-current-zh-320.png",
+      "overflowX": false,
+      "hero": {
+        "left": 0,
+        "top": 95,
+        "right": 320,
+        "bottom": 935,
+        "width": 320,
+        "height": 840
+      },
+      "h1": {
+        "left": 16,
+        "top": 168,
+        "right": 304,
+        "bottom": 262,
+        "width": 288,
+        "height": 94
+      },
+      "h1TextRight": 289.5,
+      "h1FontSize": "52.48px",
+      "roleEyebrow": null,
+      "roleTextRight": null,
+      "roleFontSize": null,
+      "primaryBtn": {
+        "left": 16,
+        "top": 388,
+        "right": 167,
+        "bottom": 436,
+        "width": 151,
+        "height": 48
+      },
+      "worksLink": null,
+      "introActions": {
+        "left": 16,
+        "top": 388,
+        "right": 304,
+        "bottom": 436,
+        "width": 288,
+        "height": 48
+      },
+      "characterBubble": {
+        "left": 71,
+        "top": 475,
+        "right": 268,
+        "bottom": 574,
+        "width": 196,
+        "height": 99
+      },
+      "actionsToBubbleGap": 39
+    },
+    "scheme-a": {
+      "fileName": "hero-scheme-a-zh-320.png",
+      "overflowX": false,
+      "hero": {
+        "left": 0,
+        "top": 95,
+        "right": 320,
+        "bottom": 935,
+        "width": 320,
+        "height": 840
+      },
+      "h1": {
+        "left": 16,
+        "top": 163,
+        "right": 304,
+        "bottom": 258,
+        "width": 288,
+        "height": 94
+      },
+      "h1TextRight": 289.5,
+      "h1FontSize": "52.48px",
+      "roleEyebrow": {
+        "left": 16,
+        "top": 135,
+        "right": 304,
+        "bottom": 151,
+        "width": 288,
+        "height": 16
+      },
+      "roleTextRight": 273,
+      "roleFontSize": "12.5px",
+      "primaryBtn": {
+        "left": 16,
+        "top": 364,
+        "right": 153,
+        "bottom": 410,
+        "width": 137,
+        "height": 46
+      },
+      "worksLink": {
+        "left": 165,
+        "top": 366,
+        "right": 229,
+        "bottom": 408,
+        "width": 64,
+        "height": 42
+      },
+      "introActions": {
+        "left": 16,
+        "top": 364,
+        "right": 304,
+        "bottom": 410,
+        "width": 288,
+        "height": 46
+      },
+      "characterBubble": {
+        "left": 71,
+        "top": 475,
+        "right": 268,
+        "bottom": 574,
+        "width": 196,
+        "height": 99
+      },
+      "actionsToBubbleGap": 65
+    }
+  },
+  {
+    "viewport": 320,
+    "height": 812,
+    "lang": "en",
+    "current": {
+      "fileName": "hero-current-en-320.png",
+      "overflowX": false,
+      "hero": {
+        "left": 0,
+        "top": 95,
+        "right": 320,
+        "bottom": 935,
+        "width": 320,
+        "height": 840
+      },
+      "h1": {
+        "left": 16,
+        "top": 168,
+        "right": 304,
+        "bottom": 262,
+        "width": 288,
+        "height": 94
+      },
+      "h1TextRight": 289.5,
+      "h1FontSize": "52.48px",
+      "roleEyebrow": null,
+      "roleTextRight": null,
+      "roleFontSize": null,
+      "primaryBtn": {
+        "left": 16,
+        "top": 411,
+        "right": 205,
+        "bottom": 459,
+        "width": 189,
+        "height": 48
+      },
+      "worksLink": null,
+      "introActions": {
+        "left": 16,
+        "top": 411,
+        "right": 304,
+        "bottom": 459,
+        "width": 288,
+        "height": 48
+      },
+      "characterBubble": {
+        "left": 70,
+        "top": 475,
+        "right": 269,
+        "bottom": 609,
+        "width": 198,
+        "height": 134
+      },
+      "actionsToBubbleGap": 16
+    },
+    "scheme-a": {
+      "fileName": "hero-scheme-a-en-320.png",
+      "overflowX": false,
+      "hero": {
+        "left": 0,
+        "top": 95,
+        "right": 320,
+        "bottom": 987,
+        "width": 320,
+        "height": 892
+      },
+      "h1": {
+        "left": 16,
+        "top": 163,
+        "right": 304,
+        "bottom": 258,
+        "width": 288,
+        "height": 94
+      },
+      "h1TextRight": 289.5,
+      "h1FontSize": "52.48px",
+      "roleEyebrow": {
+        "left": 16,
+        "top": 135,
+        "right": 304,
+        "bottom": 151,
+        "width": 288,
+        "height": 16
+      },
+      "roleTextRight": 273,
+      "roleFontSize": "12.5px",
+      "primaryBtn": {
+        "left": 16,
+        "top": 387,
+        "right": 191,
+        "bottom": 433,
+        "width": 175,
+        "height": 46
+      },
+      "worksLink": {
+        "left": 16,
+        "top": 439,
+        "right": 141,
+        "bottom": 481,
+        "width": 125,
+        "height": 42
+      },
+      "introActions": {
+        "left": 16,
+        "top": 387,
+        "right": 304,
+        "bottom": 481,
+        "width": 288,
+        "height": 94
+      },
+      "characterBubble": {
+        "left": 70,
+        "top": 528,
+        "right": 269,
+        "bottom": 662,
+        "width": 198,
+        "height": 134
+      },
+      "actionsToBubbleGap": 47
+    }
+  }
+]
