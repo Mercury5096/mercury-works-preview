@@ -1,0 +1,274 @@
+{
+  "browser": "chrome",
+  "headerMetrics": [
+    {
+      "viewport": 320,
+      "lang": "zh",
+      "mastheadHeight": 96,
+      "wordmarkFontRow1Bottom": 37,
+      "navRow2Top": 41,
+      "introNavLines": 1,
+      "stageNavLines": 1,
+      "navFontSize": "12.5px",
+      "siteLangRight": 306
+    },
+    {
+      "viewport": 320,
+      "lang": "en",
+      "mastheadHeight": 96,
+      "wordmarkFontRow1Bottom": 37,
+      "navRow2Top": 41,
+      "introNavLines": 1,
+      "stageNavLines": 1,
+      "navFontSize": "12.5px",
+      "siteLangRight": 309
+    },
+    {
+      "viewport": 375,
+      "lang": "zh",
+      "mastheadHeight": 101,
+      "wordmarkFontRow1Bottom": 41,
+      "navRow2Top": 45,
+      "introNavLines": 1,
+      "stageNavLines": 1,
+      "navFontSize": "13.5px",
+      "siteLangRight": 355
+    },
+    {
+      "viewport": 375,
+      "lang": "en",
+      "mastheadHeight": 101,
+      "wordmarkFontRow1Bottom": 41,
+      "navRow2Top": 45,
+      "introNavLines": 1,
+      "stageNavLines": 1,
+      "navFontSize": "13.5px",
+      "siteLangRight": 356
+    },
+    {
+      "viewport": 390,
+      "lang": "zh",
+      "mastheadHeight": 101,
+      "wordmarkFontRow1Bottom": 41,
+      "navRow2Top": 45,
+      "introNavLines": 1,
+      "stageNavLines": 1,
+      "navFontSize": "13.5px",
+      "siteLangRight": 370
+    },
+    {
+      "viewport": 390,
+      "lang": "en",
+      "mastheadHeight": 101,
+      "wordmarkFontRow1Bottom": 41,
+      "navRow2Top": 45,
+      "introNavLines": 1,
+      "stageNavLines": 1,
+      "navFontSize": "13.5px",
+      "siteLangRight": 370
+    },
+    {
+      "viewport": 414,
+      "lang": "zh",
+      "mastheadHeight": 101,
+      "wordmarkFontRow1Bottom": 41,
+      "navRow2Top": 45,
+      "introNavLines": 1,
+      "stageNavLines": 1,
+      "navFontSize": "13.5px",
+      "siteLangRight": 394
+    },
+    {
+      "viewport": 414,
+      "lang": "en",
+      "mastheadHeight": 101,
+      "wordmarkFontRow1Bottom": 41,
+      "navRow2Top": 45,
+      "introNavLines": 1,
+      "stageNavLines": 1,
+      "navFontSize": "13.5px",
+      "siteLangRight": 394
+    },
+    {
+      "viewport": 1440,
+      "lang": "zh",
+      "mastheadHeight": 100,
+      "wordmarkFontRow1Bottom": 71.5,
+      "navRow2Top": 24.5,
+      "introNavLines": 1,
+      "stageNavLines": 1,
+      "navFontSize": "14px",
+      "siteLangRight": 1368
+    },
+    {
+      "viewport": 1440,
+      "lang": "en",
+      "mastheadHeight": 100,
+      "wordmarkFontRow1Bottom": 71.5,
+      "navRow2Top": 25.5,
+      "introNavLines": 1,
+      "stageNavLines": 1,
+      "navFontSize": "14px",
+      "siteLangRight": 1368
+    }
+  ],
+  "heroMetrics": [
+    {
+      "viewport": 320,
+      "lang": "zh",
+      "heroHeight": 840,
+      "h1FontSize": "52.48px",
+      "h1TextRight": 289.5,
+      "roleFontSize": "12.5px",
+      "roleTextRight": 273,
+      "worksLinkBox": "83.9x42",
+      "actionsToBubbleGap": 64.9
+    },
+    {
+      "viewport": 320,
+      "lang": "en",
+      "heroHeight": 892,
+      "h1FontSize": "52.48px",
+      "h1TextRight": 289.5,
+      "roleFontSize": "12.5px",
+      "roleTextRight": 273,
+      "worksLinkBox": "144.1x42",
+      "actionsToBubbleGap": 47.2
+    },
+    {
+      "viewport": 375,
+      "lang": "zh",
+      "heroHeight": 840,
+      "h1FontSize": "65px",
+      "h1TextRight": 363.5,
+      "roleFontSize": "13.5px",
+      "roleTextRight": 325.5,
+      "worksLinkBox": "86.5x44",
+      "actionsToBubbleGap": 35.7
+    },
+    {
+      "viewport": 375,
+      "lang": "en",
+      "heroHeight": 864,
+      "h1FontSize": "65px",
+      "h1TextRight": 363.5,
+      "roleFontSize": "13.5px",
+      "roleTextRight": 325.5,
+      "worksLinkBox": "149.2x44",
+      "actionsToBubbleGap": 38
+    },
+    {
+      "viewport": 390,
+      "lang": "zh",
+      "heroHeight": 840,
+      "h1FontSize": "65px",
+      "h1TextRight": 363.5,
+      "roleFontSize": "13.5px",
+      "roleTextRight": 325.5,
+      "worksLinkBox": "86.5x44",
+      "actionsToBubbleGap": 35.7
+    },
+    {
+      "viewport": 390,
+      "lang": "en",
+      "heroHeight": 864,
+      "h1FontSize": "65px",
+      "h1TextRight": 363.5,
+      "roleFontSize": "13.5px",
+      "roleTextRight": 325.5,
+      "worksLinkBox": "149.2x44",
+      "actionsToBubbleGap": 38
+    },
+    {
+      "viewport": 414,
+      "lang": "zh",
+      "heroHeight": 840,
+      "h1FontSize": "65px",
+      "h1TextRight": 363.5,
+      "roleFontSize": "13.5px",
+      "roleTextRight": 325.5,
+      "worksLinkBox": "86.5x44",
+      "actionsToBubbleGap": 35.7
+    },
+    {
+      "viewport": 414,
+      "lang": "en",
+      "heroHeight": 864,
+      "h1FontSize": "65px",
+      "h1TextRight": 363.5,
+      "roleFontSize": "13.5px",
+      "roleTextRight": 325.5,
+      "worksLinkBox": "149.2x44",
+      "actionsToBubbleGap": 38
+    },
+    {
+      "viewport": 1440,
+      "lang": "zh",
+      "heroHeight": 720,
+      "h1FontSize": "125.28px",
+      "h1TextRight": 744.2,
+      "roleFontSize": "16.5px",
+      "roleTextRight": 479.4,
+      "worksLinkBox": "93.8x44",
+      "actionsToBubbleGap": -490.9
+    },
+    {
+      "viewport": 1440,
+      "lang": "en",
+      "heroHeight": 720,
+      "h1FontSize": "125.28px",
+      "h1TextRight": 744.2,
+      "roleFontSize": "16.5px",
+      "roleTextRight": 479.4,
+      "worksLinkBox": "161.5x44",
+      "actionsToBubbleGap": -490.8
+    }
+  ],
+  "seqNavChecks": [
+    {
+      "width": 1440,
+      "check": "A1/A4/C9: Unfiltered MW-004 -> MW-003 <- MW-004 -> MW-005 & Drawer clean",
+      "status": "Passed"
+    },
+    {
+      "width": 1440,
+      "check": "A2/A3/B1/C1-C7/D: Filtered U1+U4 step, lang switch, Back/Forward & deep scroll restore",
+      "status": "Passed"
+    },
+    {
+      "width": 1440,
+      "check": "A5/B2/B3/B4/C8: Direct URL, MW-018<->MW-020 click-through, MW-024 end boundary & out-of-filter fallback",
+      "status": "Passed"
+    },
+    {
+      "width": 375,
+      "check": "A1/A4/C9: Unfiltered MW-004 -> MW-003 <- MW-004 -> MW-005 & Drawer clean",
+      "status": "Passed"
+    },
+    {
+      "width": 375,
+      "check": "A2/A3/B1/C1-C7/D: Filtered U1+U4 step, lang switch, Back/Forward & deep scroll restore",
+      "status": "Passed"
+    },
+    {
+      "width": 375,
+      "check": "A5/B2/B3/B4/C8: Direct URL, MW-018<->MW-020 click-through, MW-024 end boundary & out-of-filter fallback",
+      "status": "Passed"
+    },
+    {
+      "width": 320,
+      "check": "A1/A4/C9: Unfiltered MW-004 -> MW-003 <- MW-004 -> MW-005 & Drawer clean",
+      "status": "Passed"
+    },
+    {
+      "width": 320,
+      "check": "A2/A3/B1/C1-C7/D: Filtered U1+U4 step, lang switch, Back/Forward & deep scroll restore",
+      "status": "Passed"
+    },
+    {
+      "width": 320,
+      "check": "A5/B2/B3/B4/C8: Direct URL, MW-018<->MW-020 click-through, MW-024 end boundary & out-of-filter fallback",
+      "status": "Passed"
+    }
+  ]
+}
