@@ -367,3 +367,42 @@ html:lang(en) p.sf-i18n-en,html:lang(en) span.pf-presentation-en{display:inline!
 /* Email copying retains the existing footer button presentation. */
 .sf-email-link{text-align:left}
 .sf-email-manual{width:100%;margin-top:10px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font:inherit;user-select:text}
+
+/* FQR Approved Homepage Scheme A: role eyebrow above H1 + subtle editorial works entry beside primary CTA. */
+.hero-intro .eyebrow{margin:0 0 7px}
+.hero-role-eyebrow{margin:0;padding-left:35px;font-family:var(--serif);font-size:16.5px;font-weight:500;font-style:italic;letter-spacing:.035em;line-height:1.35;color:#5c4b3e}
+.hero-intro h1{margin-top:22px}
+.intro-actions{flex-wrap:wrap;row-gap:10px}
+.hero-works-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 2px;font-size:13.5px;font-weight:500;letter-spacing:.04em;color:var(--ink);border-bottom:1px solid #b9afa0;transition:color .18s,border-color .18s;white-space:nowrap}
+.hero-works-link:hover,.hero-works-link:focus-visible{color:var(--orange);border-bottom-color:var(--orange)}
+.hero-works-arrow{color:var(--orange);font-family:Georgia,serif;font-size:13px;line-height:1}
+.hero-action-divider{color:#c5bdb0;font-size:12px;user-select:none}
+@media(max-width:1100px) and (min-width:701px){
+  .hero-action-divider{display:none}
+}
+@media(max-width:700px){
+  .hero-intro{padding-top:26px}
+  .hero-intro .eyebrow{margin:0 0 5px}
+  .hero-role-eyebrow{padding-left:23px;font-size:13.5px;letter-spacing:.02em;line-height:1.3}
+  .hero-intro h1{margin:14px 0 13px}
+  .intro-zh{margin:13px 0 9px}
+  .intro-actions{margin:14px 0 0;gap:8px 12px;flex-wrap:nowrap}
+  .intro-actions .primary-button{padding:13px 14px;gap:12px;flex-shrink:0}
+  .hero-works-link{min-height:44px;font-size:12.5px;padding:6px 1px}
+  .hero-action-divider,.intro-actions .action-note{display:none}
+  html:lang(en) .hero:not([data-mode=stage]){height:864px}
+  html:lang(en) .hero:not([data-mode=stage]) .character-bubble{top:410px}
+  html:lang(en) .hero:not([data-mode=stage]) .portrait-world{top:442px}
+  html:lang(en) .hero:not([data-mode=stage]) .experience{top:769px}
+}
+@media(max-width:359px){
+  .hero-intro{padding-top:22px}
+  .hero-role-eyebrow{padding-left:0;font-size:12.5px}
+  .hero-intro h1{margin:12px 0 12px}
+  .intro-actions{margin:12px 0 0;gap:6px 12px;flex-wrap:wrap}
+  .hero-works-link{min-height:42px;font-size:12px}
+  html:lang(en) .hero:not([data-mode=stage]){height:892px}
+  html:lang(en) .hero:not([data-mode=stage]) .character-bubble{top:438px}
+  html:lang(en) .hero:not([data-mode=stage]) .portrait-world{top:470px}
+  html:lang(en) .hero:not([data-mode=stage]) .experience{top:797px}
+}

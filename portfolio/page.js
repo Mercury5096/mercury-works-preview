@@ -114,13 +114,14 @@ export async function initPage(){
     const seqLink=event.target.closest('[data-seq-case]');
     if(seqLink){
       const nextId=seqLink.dataset.seqCase;
+      const linkUnits=parseRoute(seqLink.href,base).units;
       const lang=preferredLanguage()==='en'?'en':'zh';
       const currentSaved=readWorksReturn();
       const nextSaved={
         ...(currentSaved||{}),
         locale:lang,
         enPath:enPath||lang==='en',
-        selectedUnits:returnUnits,
+        selectedUnits:linkUnits,
         focusCase:nextId,
         pendingReturn:false
       };

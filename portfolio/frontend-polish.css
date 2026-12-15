@@ -11,6 +11,7 @@
 .pf-shell-toolbar [data-close]:hover{border-color:#c85a32!important;color:#c85a32}
 body.pf-case-page .pf-shell-toolbar{position:sticky;z-index:20;background:#f6f4ef}
 .masthead nav{align-items:center;gap:20px}
+.masthead .nav-link{white-space:nowrap;flex-shrink:0}
 .masthead .site-language{margin-left:0}
 /* Gem signature layout is now unified across all 23 cases in gem-fingerprint.css. */
 @media(max-width:767px){
@@ -20,24 +21,33 @@ body.pf-case-page .pf-shell-toolbar{position:sticky;z-index:20;background:#f6f4e
   .pf-shell-toolbar>.site-language{padding-left:6px;margin-left:auto}
   .site-language button{padding:6px 6px;min-width:36px;min-height:44px;font-size:12px}
 }
-@media(min-width:360px) and (max-width:700px){
-  .masthead{height:auto;min-height:66px;margin:0 12px;padding:8px 0;gap:8px;flex-wrap:nowrap}
-  .masthead .wordmark{font-size:20.5px;gap:3px;flex-shrink:0}
-  .masthead .brand-star{font-size:20px;margin-right:2px}
-  .masthead nav{gap:8px;flex-wrap:nowrap;justify-content:flex-end;margin-left:auto;min-width:0}
-  .masthead .nav-link{min-height:44px;padding:4px 3px;display:inline-flex;align-items:center;justify-content:center;text-align:center;font-size:12.5px;line-height:1.2}
-  html:lang(en) .masthead .nav-link{font-size:11.5px;max-width:68px}
-  .masthead .site-language{padding-left:6px;gap:1px}
-  .masthead .site-language button{min-width:35px;min-height:44px;padding:6px 5px;font-size:11.5px}
+@media(min-width:561px) and (max-width:700px){
+  .masthead{height:auto;min-height:72px;margin:0 18px;padding:8px 0;gap:14px;flex-wrap:nowrap}
+  .masthead .wordmark{font-size:23px;gap:4px;flex-shrink:0}
+  .masthead .brand-star{font-size:22px;margin-right:4px}
+  .masthead nav{gap:14px;flex-wrap:nowrap;justify-content:flex-end;margin-left:auto;min-width:0}
+  .masthead .nav-link{min-height:44px;padding:6px 2px;display:inline-flex;align-items:center;font-size:13px;line-height:1.25}
+  .masthead .site-language{padding-left:10px;gap:2px}
+  .masthead .site-language button{min-width:38px;min-height:44px;padding:6px 7px;font-size:12px}
+}
+@media(max-width:560px){
+  .masthead{height:auto;min-height:86px;margin:0 20px;padding:10px 0 6px;gap:4px 12px;flex-wrap:wrap}
+  .masthead .wordmark{flex:1 0 100%;font-size:24px;gap:4px}
+  .masthead .brand-star{font-size:23px;margin-right:4px}
+  .masthead nav{width:100%;margin-left:0;padding-top:4px;border-top:1px solid #e6e0d4;gap:18px;flex-wrap:nowrap;align-items:center;justify-content:flex-start}
+  .masthead .nav-link{min-height:44px;padding:6px 2px;display:inline-flex;align-items:center;font-size:13.5px;line-height:1.25;white-space:nowrap}
+  .masthead .nav-link::after{bottom:6px}
+  .masthead .site-language{margin-left:auto;padding-left:10px;gap:2px}
+  .masthead .site-language button{min-width:38px;min-height:44px;padding:6px 7px;font-size:12.5px}
 }
 @media(max-width:359px){
-  .masthead{height:auto;min-height:78px;margin:0 14px;padding:10px 0 8px;gap:4px 10px;flex-wrap:wrap}
+  .masthead{margin:0 14px;padding:9px 0 5px}
   .masthead .wordmark{font-size:22px}
   .masthead .brand-star{font-size:21px;margin-right:3px}
-  .masthead nav{width:100%;gap:8px;flex-wrap:nowrap;justify-content:space-between}
-  .masthead .nav-link{min-height:44px;padding:4px 2px;display:inline-flex;align-items:center;font-size:12px}
-  .masthead .site-language{margin-left:auto;padding-left:6px}
-  .masthead .site-language button{min-width:38px;min-height:44px;padding:6px 6px;font-size:12px}
+  .masthead nav{gap:11px}
+  .masthead .nav-link{font-size:12.5px}
+  .masthead .site-language{padding-left:7px;gap:1px}
+  .masthead .site-language button{min-width:34px;min-height:44px;padding:6px 5px;font-size:12px}
   .pf-shell-toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 8px;padding:8px 12px}
   .pf-shell-toolbar>[data-full-page],.pf-shell-toolbar>a:first-child{grid-column:1;grid-row:1;justify-self:start}
   .pf-shell-toolbar>[data-close],.pf-shell-toolbar>[data-return-works]{grid-column:2;grid-row:1;justify-self:end}
