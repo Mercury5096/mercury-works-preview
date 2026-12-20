@@ -4,14 +4,14 @@ export {builderAssets};
 const icons={heart:'<path d="M12 20 3.6 11.6C-2 6 6-1 12 5c6-6 14 1 8.4 6.6Z"/>',house:'<path d="m2 11 10-9 10 9M5 9v13h14V9M10 22v-7h4v7"/>',rocket:'<path d="M8 16C5 9 9 4 17 2c3 8-2 13-9 14ZM8 11l-5 2-1 6 6-3m5-3-2 7 6-1 2-6M6 18l-3 4"/><circle cx="13" cy="7" r="2"/>'};
 export function createBuilderTheatre({hero,track,character,image,bounds,measure,setPose,reduced,isStage,isActive,requestAction,announce,setAction,line,locale='zh'}){
   const root=document.createElement('div');root.id='builder-theatre';root.className='builder-layer';root.hidden=true;
-  root.innerHTML=`<button type="button" class="builder-pile" aria-label="點積木，選擇要組裝的構想" aria-expanded="false" aria-controls="builder-picker">${builderAssets.slice(5,11).map((s,i)=>`<span class="builder-loose" data-kind="${i}"><img src="${s}" alt=""></span>`).join('')}</button>
+  root.innerHTML=`<button type="button" class="builder-pile" aria-label="點積木，選擇要組裝的構想" aria-expanded="false" aria-controls="builder-picker">${builderAssets.slice(5,11).map((s,i)=>`<span class="builder-loose" data-kind="${i}"><img decoding="async" data-src="${s}" alt=""></span>`).join('')}</button>
   <div class="builder-picker" id="builder-picker" role="group" aria-label="選擇組裝目標" hidden>${formOrder.map(f=>`<button type="button" class="builder-target" data-form="${f}" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true">${icons[f]}</svg><span></span><i aria-hidden="true"></i></button>`).join('')}<button type="button" class="builder-disassemble" hidden></button></div>
   <div class="builder-workspace" aria-hidden="true"><img class="builder-outline" alt="" hidden><div class="builder-pieces"></div><span class="builder-house-scan" hidden></span><div class="builder-exhaust" hidden><i class="builder-flame"></i></div></div>
   <button type="button" class="builder-launch" hidden></button><div class="builder-effects" aria-hidden="true"></div><section class="builder-feedback builder-caption" role="note" aria-labelledby="builder-caption-title" hidden><h4 id="builder-caption-title"></h4><p class="builder-caption-copy"></p></section><p class="builder-ending" hidden></p>`;
   hero.append(root);
   const pile=root.querySelector('.builder-pile'),loose=[...pile.children],workspace=root.querySelector('.builder-workspace'),outline=root.querySelector('.builder-outline'),parts=root.querySelector('.builder-pieces'),feedback=root.querySelector('.builder-feedback'),effects=root.querySelector('.builder-effects'),scan=root.querySelector('.builder-house-scan'),exhaust=root.querySelector('.builder-exhaust'),launchButton=root.querySelector('.builder-launch'),dismantleButton=root.querySelector('.builder-disassemble');
   const picker=root.querySelector('.builder-picker'),ending=root.querySelector('.builder-ending');
-  const handOverlay=document.createElement('img');handOverlay.src=builderAssets[4];handOverlay.alt='';handOverlay.className='builder-hand-overlay';handOverlay.hidden=true;handOverlay.setAttribute('aria-hidden','true');character.querySelector('.character-image-box').append(handOverlay);
+  const handOverlay=document.createElement('img');handOverlay.alt='';handOverlay.className='builder-hand-overlay';handOverlay.hidden=true;handOverlay.setAttribute('aria-hidden','true');character.querySelector('.character-image-box').append(handOverlay);
   let ready=false,arrived=false,epoch=0,language=locale==='en'?'en':'zh',pieces=[],held=null,carryOffset=0,launched=false,revealed=false;
   const animations=new Set(),nodeVersions=new WeakMap();
   function cancelNode(node){nodeVersions.set(node,(nodeVersions.get(node)||0)+1);node.getAnimations().forEach(a=>{a.cancel();animations.delete(a);});}
@@ -186,6 +186,8 @@ export function createBuilderTheatre({hero,track,character,image,bounds,measure,
     choices[next].focus({preventScroll:true});
   });
   async function preload(){
+    handOverlay.src=builderAssets[4];
+    for(const img of root.querySelectorAll('img[data-src]')){img.src=img.dataset.src;delete img.dataset.src;}
     await Promise.all(builderAssets.map((src,i)=>measure(src,33+i)));
     loose.forEach((n,i)=>{const b=bounds.get(38+i),w=b.x1-b.x0+1,h=b.y1-b.y0+1,img=n.querySelector('img');n.style.aspectRatio=`${w}/${h}`;img.style.width=b.width/w*100+'%';img.style.left=-b.x0/w*100+'%';img.style.top=-b.y0/w*100+'%';});
     ready=true;hero.dataset.builderReady='true';layout();labels();

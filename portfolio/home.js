@@ -41,6 +41,7 @@ export async function initHome(){
 
   const drawer=new DrawerShell({
     base,
+    getSequenceContext:locale=>({cases:indexCache[locale]||[],selectedUnits:[...state.selectedUnits],enPath:locale==='en'&&enPath}),
     buildFullURL:(id,lens,loc)=>localizedCaseURL(id,lens,base,{locale:loc||state.locale,selectedUnits:[...state.selectedUnits],from:background?.focusCase||id,enPath:(loc||state.locale)==='en'&&enPath}),
     onOpenFull:(targetHref,id)=>{
       const snap={...(background||capture()),locale:drawer.current?.locale||state.locale,enPath,selectedUnits:[...state.selectedUnits],activeCaseId:state.activeCaseId,focusCase:background?.focusCase||id,pendingReturn:true};
@@ -307,7 +308,12 @@ export async function initHome(){
     const node=event.target.closest('[data-cw-node]');
     if(node){event.preventDefault();toggleNode(node.dataset.cwNode);return;}
     const card=event.target.closest('[data-cw-card]');
-    if(card){event.preventDefault();selectCaseCard(card.dataset.cwCard);}
+    if(card){
+      event.preventDefault();
+      const id=card.dataset.cwCard;
+      selectCaseCard(id);
+      mount.querySelector(`[data-cw-card="${CSS.escape(id)}"] .cw-card-head`)?.focus({preventScroll:true});
+    }
   });
 
   // Hover only previews when neither selectedUnits nor activeCaseId is locked
@@ -337,6 +343,7 @@ export async function initHome(){
       state.locale=target;
       if(background){background.locale=target;writeWorksReturn(background);}
       syncUI();
+      if(drawer.dialog.open)drawer.syncSequence(target);
       if(!drawer.dialog.open&&(location.hash==='#works'||state.selectedUnits.size>0||state.activeCaseId)){
         history.replaceState({kind:'home',selectedUnits:[...state.selectedUnits],activeCaseId:state.activeCaseId},'',homeURL());
       }
@@ -424,7 +431,7 @@ export async function initHome(){
     if(!sceneLink||!hero)return;
     sceneLink.hidden=hero.dataset.mode!=='stage';
     const cfg=sceneWorkConfigs[hero.dataset.scene]||sceneWorkConfigs.idea;
-    const lang=state.locale==='en'?'en':'zh';
+    const lang=preferredLanguage()==='en'?'en':'zh';
     sceneLink.dataset.i18nZh=cfg.zh;
     sceneLink.dataset.i18nEn=cfg.en;
     sceneLink.textContent=cfg[lang];

@@ -8,6 +8,7 @@ import {initTypographyMotion} from './typography-motion.js';
 import {preferredLanguage,onSiteLanguage} from './portfolio/site-language.js';
 const $ = id => document.getElementById(id);
 const hero=$('hero'),track=$('character-track'),character=$('character'),image=$('character-image');
+const introSrcset=image.getAttribute('srcset'),introSizes=image.getAttribute('sizes');
 const motionQuery=matchMedia('(prefers-reduced-motion: reduce)'),mobileQuery=matchMedia('(max-width: 700px)');
 const names=['MC-001.webp','MC-002.webp','MC-003-Run01.png','MC-004-Run02.png','MC-005-Run03.png','MC-006-Run04.png','MC-007.webp'];
 const assets=names.map(name=>`/mercury-works-preview/assets/characters/${name}`);
@@ -151,8 +152,10 @@ async function measure(src,index){
   bounds.set(index,{x0,y0,x1,y1,width:canvas.width,height:canvas.height});
   return img;
 }
-async function preload(){
-  await Promise.all(assets.map(measure));
+// FQR B：只有首屏角色圖（MC-001，已由 HTML 載入）在載入後立即校準；其餘姿勢與各小劇場素材按需載入。
+async function preloadHero(){if(!image.complete)await new Promise(r=>{image.addEventListener('load',r,{once:true});image.addEventListener('error',r,{once:true});});await measure(image.currentSrc||assets[0],0);if(mode==='intro')setPose(0);}
+async function preloadRest(){
+  await Promise.all(assets.slice(1).map((src,i)=>measure(src,i+1)));
   if(mode==='intro')setPose(0);else if(!track.classList.contains('is-moving')&&ideaSequence.phase==='idle'&&producerSession.phase==='idle'&&gameSession.phase==='idle'&&world.phase==='idle'&&builder.phase==='idle')arrivePose();
 }
 async function preloadIdea(){
@@ -165,6 +168,8 @@ async function preloadIdea(){
   ideaReady=true;hero.dataset.ideaReady='true';
 }
 function setPose(index){
+  if(index!==0&&image.hasAttribute('srcset')){image.removeAttribute('srcset');image.removeAttribute('sizes');}
+  if(index===0&&mode==='intro'&&introSrcset){image.setAttribute('srcset',introSrcset);if(introSizes)image.setAttribute('sizes',introSizes);}
   if(index>=20)hero.dataset.builderFacing='left';else delete hero.dataset.builderFacing;
   if(![7,8,13,14].includes(index))delete hero.dataset.jumpFacing;
   image.src=poseAssets[index];image.dataset.poseIndex=String(index);image.dataset.pose=index<7?String(index+1):['IC-01','IC-02','IC-03','PR-01','PR-02','PR-03','GM-01','GM-02','GM-03','WW-01','WW-02','WW-03','BU-01','BU-02','BU-03','BU-04'][index-7];
@@ -185,7 +190,11 @@ function stop(preserveBuilder=false){
   track.classList.remove('is-moving','is-jumping');props.forEach(p=>p.classList.remove('is-interacting'));character.style.transform='';
 }
 function line(text){$('character-line').innerHTML=tx(text);}
+var sceneLoaders,loadRestOnce,interactionPrimed=false;
+function ensureScene(i){if(!sceneLoaders)return;const n=sceneLoaders.length;return sceneLoaders[((i%n)+n)%n]();}
+function ensureAround(i){ensureScene(i);ensureScene(i+1);}
 function renderScene(){
+  ensureAround(current);
   const scene=scenes[current];
   hero.dataset.scene=scene.id;
   props.forEach((p,i)=>{p.dataset.active=String(i===current);if(p.tagName==='BUTTON')p.setAttribute('aria-pressed',String(i===current));p.tabIndex=p.tagName==='BUTTON'&&(!mobileQuery.matches||i===current)?0:-1;p.inert=mobileQuery.matches&&i!==current;});
@@ -275,6 +284,11 @@ function moveTo(next){
   moveTimer=setTimeout(()=>{if(token!==runToken)return;clearInterval(frameTimer);track.classList.remove('is-moving');character.style.transform='';settleScene(navigationToken);},mobileQuery.matches?660:1110);
 }
 function enter(){
+  if(mode==='stage')return;
+  if(!enter.ready){enter.ready=true;primeInteraction();loadRestOnce().finally(()=>enterNow());return;}
+  enterNow();
+}
+function enterNow(){
   if(mode==='stage')return;
   stop();mode='stage';current=0;arrival.begin(0);hero.dataset.navigationState='moving';position=mobileQuery.matches?50:14;
   hero.dataset.mode='stage';$('scene-heading').hidden=false;$('playground').hidden=false;$('scene-controls').hidden=false;$('scene-detail').hidden=false;
@@ -613,15 +627,21 @@ async function preloadProducer(){
 }
 function requestWorld(){return runSceneAction(3,()=>world.activate());}
 const world=createWorldTheatre({hero,track,character,image,bounds,measure,setPose,reduced,isStage:()=>mode==='stage',isActive:()=>mode==='stage'&&current===3,requestAction:requestWorld,announce,setAction:text=>$('interaction-label').textContent=text,locale:siteLocale});
-world.preload().catch(()=>{hero.dataset.worldReady='error';announce('World Weaver 素材未能載入，請重新整理。');});
+const loadWorld=()=>world.preload().catch(()=>{hero.dataset.worldReady='error';announce('World Weaver 素材未能載入，請重新整理。');});
 
 const builder=createBuilderTheatre({hero,track,character,image,bounds,measure,setPose,reduced,isStage:()=>mode==='stage',isActive:()=>mode==='stage'&&current===4,requestAction:action=>runSceneAction(4,action),announce,setAction:text=>$('interaction-label').textContent=text,line,locale:siteLocale});
-builder.preload().catch(()=>{hero.dataset.builderReady='error';announce('Builder 素材未能載入，請重新整理預覽。');});
+const loadBuilder=()=>builder.preload().catch(()=>{hero.dataset.builderReady='error';announce('Builder 素材未能載入，請重新整理預覽。');});
 
-preloadGame().catch(()=>{hero.dataset.gameReady='error';announce('Game Maker 素材載入失敗，請重新整理。');});
-preloadProducer().catch(()=>{hero.dataset.producerReady='error';announce('Producer 素材未能載入，請重新啟動預覽。');});
-preload().catch(()=>{announce('部分角色素材載入失敗，請重新整理頁面。');$('explore').disabled=true;$('stage-nav').disabled=true;character.disabled=true;});
-preloadIdea().catch(()=>{hero.dataset.ideaReady='error';announce('Idea Catcher 素材未能載入，請重新啟動預覽服務後再試。');});
+const loadGame=()=>preloadGame().catch(()=>{hero.dataset.gameReady='error';announce('Game Maker 素材載入失敗，請重新整理。');});
+const loadProducer=()=>preloadProducer().catch(()=>{hero.dataset.producerReady='error';announce('Producer 素材未能載入，請重新啟動預覽。');});
+const loadRest=()=>preloadRest().catch(()=>{announce('部分角色素材載入失敗，請重新整理頁面。');$('explore').disabled=true;$('stage-nav').disabled=true;character.disabled=true;});
+preloadHero().catch(()=>{});
+const loadIdea=()=>preloadIdea().catch(()=>{hero.dataset.ideaReady='error';announce('Idea Catcher 素材未能載入，請重新啟動預覽服務後再試。');});
+// FQR B-02：小劇場素材依場景載入（目前場景＋下一個場景預取），每個載入器只執行一次。
+const onceMemo=fn=>{let p;return()=>p||(p=fn());};
+sceneLoaders=[loadIdea,loadProducer,loadGame,loadWorld,loadBuilder].map(onceMemo);loadRestOnce=onceMemo(loadRest);
+function primeInteraction(){if(interactionPrimed)return;interactionPrimed=true;loadRestOnce();ensureAround(0);}
+['explore','stage-nav','character'].forEach(id=>{const n=$(id);n?.addEventListener('pointerenter',primeInteraction,{once:true,passive:true});n?.addEventListener('focus',primeInteraction,{once:true});});
 onSiteLanguage(next=>{
   siteLocale=next;
   delete hero.dataset.englishFallback;

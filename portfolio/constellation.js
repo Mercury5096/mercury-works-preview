@@ -225,8 +225,8 @@ export function renderWorksCards(visibleCases,state,base){
         :`另有 ${hiddenSecondary.length} 項關聯支援能力：${hiddenLabels}`;
       chipHtml.push(`<span class="cw-chip cw-chip-more" title="${e(moreAria)}" aria-label="${e(moreAria)}">+${hiddenSecondary.length}</span>`);
     }
-    return `<article class="cw-card" id="pf-case-${e(c.id)}" data-cw-card="${e(c.id)}" data-active="${isActive}" tabindex="0" role="button" aria-pressed="${isActive}" aria-label="${e(c.id)} ${e(stripMarkdownInline(c.title))}">
-      <div class="cw-card-head">
+    return `<article class="cw-card" id="pf-case-${e(c.id)}" data-cw-card="${e(c.id)}" data-active="${isActive}">
+      <div class="cw-card-head" tabindex="0" role="button" aria-pressed="${isActive}" aria-label="${e(c.id)} ${e(stripMarkdownInline(c.title))}">
         <div class="cw-card-thumb">${c.cover?`<img src="${e(c.cover)}" width="112" height="84" loading="lazy" decoding="async" alt="">`:'<span>—</span>'}</div>
         <div class="cw-card-main">
           <div class="cw-card-id-row"><span class="cw-card-id">${e(c.id)}</span>${c.subtitle?`<span class="cw-card-subtitle">${md(c.subtitle)}</span>`:''}</div>

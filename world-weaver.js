@@ -9,12 +9,12 @@ const copy=[
 export function createWorldTheatre({hero,track,character,image,bounds,measure,setPose,reduced,isStage,isActive,requestAction,announce,setAction,locale='zh'}){
   const root=document.createElement('div');root.className='ww-layer';root.id='world-theatre';root.hidden=true;
   root.innerHTML=`    <span class="ww-book" id="ww-book" role="button" tabindex="0" aria-label="喚醒故事書">
-      <span class="ww-book-closed ww-book-image"><img src="${worldAssets[3]}" alt=""/></span>
-      <span class="ww-book-open ww-book-image"><img src="${worldAssets[4]}" alt=""/></span>
+      <span class="ww-book-closed ww-book-image"><img decoding="async" data-src="${worldAssets[3]}" alt=""/></span>
+      <span class="ww-book-open ww-book-image"><img decoding="async" data-src="${worldAssets[4]}" alt=""/></span>
       <span class="ww-book-spark" aria-hidden="true">✦</span><span class="ww-book-spark spark-two" aria-hidden="true">✧</span>
     </span>
     <div class="ww-elements" role="group" aria-label="探索三個故事元素">
-      ${[0,1,2].map(i=>`<button type="button" class="ww-element" data-world-element="${i}" aria-label="${copy[i].zh[0]}" hidden><span class="ww-element-visual"><span class="ww-element-art"><img src="${worldAssets[5+i]}" alt=""/></span></span><span class="ww-viewed" aria-hidden="true">✶</span></button>`).join('')}
+      ${[0,1,2].map(i=>`<button type="button" class="ww-element" data-world-element="${i}" aria-label="${copy[i].zh[0]}" hidden><span class="ww-element-visual"><span class="ww-element-art"><img decoding="async" data-src="${worldAssets[5+i]}" alt=""/></span></span><span class="ww-viewed" aria-hidden="true">✶</span></button>`).join('')}
     </div>
     <div class="ww-dust" aria-hidden="true"></div>
     <section class="ww-card" id="ww-card" role="dialog" aria-modal="false" aria-labelledby="ww-card-title" hidden>
@@ -181,6 +181,7 @@ export function createWorldTheatre({hero,track,character,image,bounds,measure,se
   card.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();session.closeCard();}else if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key))e.stopPropagation();});
   root.querySelector('.ww-finish').addEventListener('click',()=>session.finish());
   async function preload(){
+    for(const img of root.querySelectorAll('img[data-src]')){img.src=img.dataset.src;delete img.dataset.src;}
     await Promise.all(worldAssets.map((src,i)=>measure(src,25+i)));
     calibrate(closed,bounds.get(28));calibrate(open,bounds.get(29));ready=true;hero.dataset.worldReady='true';if(arrived&&isActive()&&session.phase==='idle'&&!track.classList.contains('is-moving'))setPose(16);layout();labels();
   }

@@ -16,4 +16,10 @@ if(route.id){
   const {initEmailCopy}=await import('./email-copy.js');initEmailCopy();
   const {initHome}=await import('./home.js');
   await initHome();
+  if(location.hash&&location.hash!=='#works'){
+    try{
+      const anchor=document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if(anchor)requestAnimationFrame(()=>anchor.scrollIntoView({block:'start',behavior:'instant'}));
+    }catch{}
+  }
 }

@@ -5,6 +5,7 @@ import {units,escapeHTML as e,caseURL} from './model.js';
 import {bindMedia} from './modules.js';
 import {bindGemFingerprint} from './gem-fingerprint.js';
 import {bindCaseExperiments} from './case-experiments.js';
+import {renderCaseSeqNav} from './case-seq-nav.js';
 const cache=new Map();
 function recordHasCJKVisibleText(record){
   const visible=[record.title,record.subtitle,record.summary,record.role,record.deliverable,record.status,record.credits,record.boundaries,record.mercurySays,record.narrative?.intro];
@@ -24,6 +25,7 @@ export class CasePageShell{
   savePosition(){if(this.current)this.positions.set(`${this.current.id}:${this.lens}`,this.scroller().scrollTop);}
   async open(id,lens='showcase',{hydrate=false}={}){
     ++this.languageSequence;cancelAnimationFrame(this.lensScrollFrame);
+    const staticNav=hydrate?this.root.querySelector(`[data-case-id="${CSS.escape(id||'')}"] [data-case-seq-nav]`):null;
     this.savePosition();this.abort?.abort();this.cleanup?.();this.cleanupSignature?.();this.experiments?.dispose();const seq=++this.sequence;this.abort=new AbortController();this.lens=lens;this.current=null;
     if(!hydrate||!this.root.querySelector(`[data-case-id="${CSS.escape(id||'')}"]`))this.root.innerHTML=preferredLanguage()==='en'?'<p class="pf-loading" role="status">Loading case…</p>':'<p class="pf-loading" role="status">正在載入案例…</p>';
     try{
@@ -35,7 +37,7 @@ export class CasePageShell{
       if(requested==='en'&&c.availableLocales?.includes('en')){const enUrl=`${this.base}data/cases/${id}.en.json`;let en=cache.get(enUrl);if(!en){const response=await fetch(enUrl,{signal:this.abort.signal});if(response.ok){en=await response.json();cache.set(enUrl,en);}}if(en)c={...en,...(c.narrative&&!en.narrative?{narrative:c.narrative,partialTranslation:true}:{partialTranslation:false})};}
       if(seq!==this.sequence)return;
       if(requested==='en'&&(c.locale!=='en'||recordHasCJKVisibleText(c))){this.current={...c,locale:'zh'};this.root.dataset.caseLocale='en-pending';this.root.innerHTML='<section class="pf-load-error" role="status"><h1>English version is not ready for this case.</h1><p>Some case content is still being translated. Switch back to Traditional Chinese or return later.</p></section>';document.title='English version pending · Mercury Works';if(!this.dialog)document.documentElement.lang='en';showLanguageAvailability(false);return;}
-      c=structuredClone(c);this.current=c;this.root.dataset.caseLocale=c.locale||'zh';showLanguageAvailability(c.locale===requested,c.partialTranslation);if(c.locale==='en'&&!location.pathname.includes('/en/')){const route=new URL(location.href);route.searchParams.set('lang','en');history.replaceState(history.state,'',route);}this.root.innerHTML=renderCaseContent(c,{lens,base:this.base,locale:c.locale||'zh'});this.cleanup=bindMedia(this.root,c);this.cleanupSignature=bindGemFingerprint(this.root,c);this.experiments=bindCaseExperiments(this.root,c);
+      c=structuredClone(c);this.current=c;this.root.dataset.caseLocale=c.locale||'zh';showLanguageAvailability(c.locale===requested,c.partialTranslation);if(c.locale==='en'&&!location.pathname.includes('/en/')){const route=new URL(location.href);route.searchParams.set('lang','en');history.replaceState(history.state,'',route);}const seqNavHTML=staticNav?.dataset.seqLocale===c.locale?staticNav.outerHTML:'';this.root.innerHTML=renderCaseContent(c,{lens,base:this.base,locale:c.locale||'zh',seqNavHTML});this.cleanup=bindMedia(this.root,c);this.cleanupSignature=bindGemFingerprint(this.root,c);this.experiments=bindCaseExperiments(this.root,c);
       if(this.dialog)this.syncToolbar?.(c.locale||'zh');
       else this.onRender?.(c);
       this.scroller().scrollTop=this.positions.get(`${id}:${lens}`)||0;
@@ -125,12 +127,19 @@ export class CasePageShell{
   dispose(){++this.languageSequence;cancelAnimationFrame(this.lensScrollFrame);this.savePosition();++this.sequence;this.abort?.abort();this.cleanup?.();this.cleanupSignature?.();this.experiments?.dispose();}
 }
 export class DrawerShell extends CasePageShell{
-  constructor({base='/',onClose,onLens,onRelated,buildFullURL=null,onOpenFull=null}={}){
+  constructor({base='/',onClose,onLens,onRelated,buildFullURL=null,onOpenFull=null,getSequenceContext=null}={}){
     const dialog=document.createElement('dialog');dialog.className='pf-dialog';dialog.setAttribute('aria-label',preferredLanguage()==='en'?'Case study reader':'案例閱讀抽屜');dialog.innerHTML=`<div class="pf-shell-toolbar"><a data-full-page href="${base}" >${preferredLanguage()==='en'?'Open Full Case':'開啟完整案例頁'}</a><button type="button" data-close >${preferredLanguage()==='en'?'Close Case':'關閉案例'} ×</button></div><div class="pf-case-body"></div>`;document.body.append(dialog);
-    super(dialog.querySelector('.pf-case-body'),{base,onLens,onRelated});this.dialog=dialog;this.buildFullURL=buildFullURL;this.onOpenFull=onOpenFull;mountLanguageControls(dialog.querySelector('.pf-shell-toolbar'));
+    super(dialog.querySelector('.pf-case-body'),{base,onLens,onRelated});this.dialog=dialog;this.buildFullURL=buildFullURL;this.onOpenFull=onOpenFull;this.getSequenceContext=getSequenceContext;mountLanguageControls(dialog.querySelector('.pf-shell-toolbar'));
     this.unsubscribeToolbarLanguage=onSiteLanguage(nextLang=>this.syncToolbar(nextLang));
     dialog.querySelector('[data-close]').addEventListener('click',onClose);dialog.addEventListener('cancel',event=>{event.preventDefault();onClose();});
     dialog.addEventListener('click',event=>{if(event.target===dialog&&event.clientX<dialog.getBoundingClientRect().left)onClose();});
+    this.root.addEventListener('click',event=>{
+      const link=event.target.closest('[data-seq-case], [data-seq-return-works]');
+      if(!link||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+      event.preventDefault();
+      if(link.hasAttribute('data-seq-return-works'))onClose();
+      else this.onRelated?.(link.dataset.seqCase);
+    });
     dialog.querySelector('[data-full-page]').addEventListener('click',event=>{
       if(this.onOpenFull&&event.button===0&&!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){
         const targetHref=dialog.querySelector('[data-full-page]').href;
@@ -152,6 +161,21 @@ export class DrawerShell extends CasePageShell{
       if(id)full.href=this.fullHref(id,this.lens,locale);
     }
     if(close)close.textContent=en?'Close Case ×':'關閉案例 ×';
+    this.syncSequence(locale);
+  }
+  syncSequence(locale=this.current?.locale||preferredLanguage()){
+    if(!this.current||!this.getSequenceContext||this.current.locale!==locale)return;
+    const article=this.root.querySelector('[data-case-id]');
+    if(!article)return;
+    const context=this.getSequenceContext(locale);
+    const html=renderCaseSeqNav({...context,currentId:this.current.id,locale,base:this.base});
+    const existing=article.querySelector('[data-case-seq-nav]');
+    if(existing)existing.outerHTML=html;
+    else if(html){
+      const footer=article.querySelector('[data-presentation-footer]');
+      if(footer)footer.insertAdjacentHTML('beforebegin',html);
+      else article.insertAdjacentHTML('beforeend',html);
+    }
   }
   async open(id,lens='showcase'){
     this.pendingId=id;

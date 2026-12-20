@@ -34,7 +34,21 @@ export async function initPage(){
   const back=document.querySelector('[data-return-works]');
   const brandLink=document.querySelector('.pf-shell-toolbar > a:first-child');
   let shell=null;
-  const buildPageURL=(id,lens,lang)=>localizedCaseURL(id,lens,base,{locale:lang,selectedUnits:returnUnits,from:id,enPath:lang==='en'&&enPath});
+  const buildPageURL=(id,lens,lang)=>localizedCaseURL(id,lens,base,{locale:lang,selectedUnits:returnUnits,from:id,enPath:lang==='en'&&enPath})+location.hash;
+  function scrollToAnchor(){
+    if(!location.hash||!shell?.current)return;
+    let anchor;
+    try{anchor=document.getElementById(decodeURIComponent(location.hash.slice(1)));}catch{return;}
+    if(!anchor||!host.contains(anchor))return;
+    const panel=anchor.closest('[role="tabpanel"]');
+    if(panel?.hidden)shell.switchLens(panel.id==='pf-panel-behind'?'behind':'showcase');
+    requestAnimationFrame(()=>{
+      const toolbar=document.querySelector('.pf-shell-toolbar');
+      const lensBar=host.querySelector('.pf-lens-bar');
+      const offset=(toolbar?.getBoundingClientRect().height||0)+(lensBar?.getBoundingClientRect().height||0)+12;
+      window.scrollTo({top:Math.max(0,scrollY+anchor.getBoundingClientRect().top-offset),behavior:'instant'});
+    });
+  }
 
   function applySeqNav(cases,currentId,lang){
     if(!host||!currentId||!cases?.length)return;
@@ -147,17 +161,21 @@ export async function initPage(){
   });
 
   if(route.id)history.replaceState({kind:'page'},'',buildPageURL(route.id,route.lens,preferredLanguage()));
+  await ensureIndex(preferredLanguage()).catch(()=>{});
   await shell.open(route.id,route.lens,{hydrate:true});
   syncReturn(shell.current?.locale||preferredLanguage());
   await syncSeqNav(shell.current);
+  scrollToAnchor();
+  addEventListener('hashchange',scrollToAnchor);
 
-  addEventListener('popstate',()=>{
+  addEventListener('popstate',async()=>{
     const current=parseRoute(location.href,base);
     if(!current.id){markPendingReturn();location.replace(location.href);return;}
     route=current;
     if(current.units.length)returnUnits=current.units;
     fromCase=current.id;
-    shell.open(current.id,current.lens);
+    await shell.open(current.id,current.lens);
+    scrollToAnchor();
   });
   addEventListener('pagehide',()=>shell.dispose());
   addEventListener('pageshow',event=>{if(event.persisted){const current=parseRoute(location.href,base);if(!current.id){markPendingReturn();location.replace(location.href);return;}route=current;if(current.units.length)returnUnits=current.units;fromCase=current.id;shell.open(current.id,current.lens,{hydrate:true});}});
