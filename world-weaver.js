@@ -6,7 +6,7 @@ const copy=[
   {zh:['人物與靈魂','《衡燈問世》・衡燈','賦予角色性格、信念，以及必須面對的矛盾。'],en:['Characters & souls','Hengdeng · Character design','Give characters beliefs, personalities, and conflicts to confront.']},
   {zh:['規則與道具','《衡燈問世》・衡杖','每一件道具，都可以藏著推動故事的規則。'],en:['Rules & artifacts','Hengdeng · The Balance Staff','Every artifact can carry a rule that shapes the story.']}
 ];
-export function createWorldTheatre({hero,track,character,image,bounds,measure,setPose,reduced,isStage,isActive,requestAction,announce,setAction,locale='zh'}){
+export function createWorldTheatre({hero,track,character,image,bounds,measure,stageArt,setPose,reduced,isStage,isActive,requestAction,announce,setAction,locale='zh'}){
   const root=document.createElement('div');root.className='ww-layer';root.id='world-theatre';root.hidden=true;
   root.innerHTML=`    <span class="ww-book" id="ww-book" role="button" tabindex="0" aria-label="喚醒故事書">
       <span class="ww-book-closed ww-book-image"><img decoding="async" data-src="${worldAssets[3]}" alt=""/></span>
@@ -28,7 +28,7 @@ export function createWorldTheatre({hero,track,character,image,bounds,measure,se
   const elements=[...root.querySelectorAll('.ww-element')],card=root.querySelector('.ww-card'),controls=root.querySelector('.ww-controls'),ending=root.querySelector('.ww-ending'),dust=root.querySelector('.ww-dust');
   const ghost=document.createElement('img');ghost.className='ww-pose-ghost';ghost.alt='';ghost.hidden=true;ghost.setAttribute('aria-hidden','true');
   character.querySelector('.character-image-box').append(ghost);
-  let ready=false,arrived=false,epoch=0,language=locale==='en'?'en':'zh',lastElement=0;
+  let ready=false,initialReady=false,arrived=false,epoch=0,language=locale==='en'?'en':'zh',lastElement=0;
   const animations=new Set();
   function anim(node,frames,ms,after,easing='cubic-bezier(.22,.61,.36,1)'){
     if(reduced()){Object.assign(node.style,Object.fromEntries(Object.entries(frames.at(-1)).filter(([k])=>k!=='offset')));after?.();return;}
@@ -53,9 +53,9 @@ export function createWorldTheatre({hero,track,character,image,bounds,measure,se
     return {phone,stage,actor,floor,cx,cy,size};
   }
   function layout(){
-    root.hidden=!ready||!isStage()||(matchMedia('(max-width:700px)').matches&&!isActive());
+    root.hidden=!initialReady||!isStage()||(matchMedia('(max-width:700px)').matches&&!isActive());
     if(root.hidden){controls.hidden=true;return;}
-    if(arrived&&isActive()&&session.phase==='idle'&&!track.classList.contains('is-moving')&&image.dataset.pose!=='WW-01')setPose(16);
+    if(ready&&arrived&&isActive()&&session.phase==='idle'&&!track.classList.contains('is-moving')&&image.dataset.pose!=='WW-01')setPose(16);
     const g=geometry();
     if(book.parentNode===root){book.style.left=`${g.cx-g.size/2}px`;book.style.top=`${g.cy-g.size/2}px`;book.style.width=`${g.size}px`;book.style.height=`${g.size}px`;}
     const xs=g.phone?[70,hero.clientWidth/2,hero.clientWidth-70]:[g.cx-106,g.cx,g.cx+106];
@@ -180,10 +180,16 @@ export function createWorldTheatre({hero,track,character,image,bounds,measure,se
   root.querySelector('.ww-card-close').addEventListener('click',()=>session.closeCard());
   card.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();session.closeCard();}else if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key))e.stopPropagation();});
   root.querySelector('.ww-finish').addEventListener('click',()=>session.finish());
-  async function preload(){
-    for(const img of root.querySelectorAll('img[data-src]')){img.src=img.dataset.src;delete img.dataset.src;}
-    await Promise.all(worldAssets.map((src,i)=>measure(src,25+i)));
-    calibrate(closed,bounds.get(28));calibrate(open,bounds.get(29));ready=true;hero.dataset.worldReady='true';if(arrived&&isActive()&&session.phase==='idle'&&!track.classList.contains('is-moving'))setPose(16);layout();labels();
+  async function preloadInitial(){
+    const img=closed.querySelector('img');await measure(stageArt(worldAssets[3]),28,img);delete img.dataset.src;
+    calibrate(closed,bounds.get(28));initialReady=true;layout();
   }
-  return {preload,layout,setLanguage,reset:()=>session.reset(),arrive(){arrived=true;hero.dataset.worldArrival='true';if(session.phase==='idle')setPose(ready?16:1);layout();labels();},activate(){if(!ready)return false;if(session.phase==='exploring')return session.finish();return session.start();},get phase(){return session.phase;}};
+  async function preload(){
+    await preloadInitial();
+    const art=[open.querySelector('img'),...elements.map(node=>node.querySelector('img'))];
+    await Promise.all(worldAssets.map((src,i)=>measure(src,25+i,i>=4?art[i-4]:undefined)));
+    art.forEach(img=>delete img.dataset.src);
+    calibrate(open,bounds.get(29));ready=true;hero.dataset.worldReady='true';if(arrived&&isActive()&&session.phase==='idle'&&!track.classList.contains('is-moving'))setPose(16);layout();labels();
+  }
+  return {preloadInitial,preload,layout,setLanguage,reset:()=>session.reset(),arrive(){arrived=true;hero.dataset.worldArrival='true';if(session.phase==='idle')setPose(ready?16:1);layout();labels();},activate(){if(!ready)return false;if(session.phase==='exploring')return session.finish();return session.start();},get phase(){return session.phase;}};
 }

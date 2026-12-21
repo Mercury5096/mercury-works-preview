@@ -19,11 +19,12 @@ const producerAssets=producerNames.map(name=>`/mercury-works-preview/web-assets/
 const gameNames=['GM-01-jump.webp','GM-02-balance.webp','GM-03-victory.webp','GM-Btn-01-pause.webp','GM-Btn-02-play.webp','GM-Btn-03-star.webp'];
 const gameAssets=gameNames.map(n=>'/mercury-works-preview/web-assets/characters/MercuryPic/Game-Maker/'+n);
 const poseAssets=[...assets,...ideaAssets.slice(0,3),...producerAssets.slice(0,3),...gameAssets.slice(0,3),...worldAssets.slice(0,3),...builderAssets.slice(0,4)];
+const stageArt=src=>'/mercury-works-preview/web-assets/characters/stage/'+src.split('/').at(-1).replace(/\.[^.]+$/,'.webp');
 const gameBoard=$('game-board'),gameScore=$('game-score'),gameReaction=$('game-reaction'),gameEffects=$('game-effects'),gameKeys=[...gameBoard.querySelectorAll('.game-key')];
-let gameReady=false,gameFrame,gameMotion=[],gamePosition={x:0,y:0},gameTarget=null;
+let gameReady=false,gameInitialReady=false,gameFrame,gameMotion=[],gamePosition={x:0,y:0},gameTarget=null;
 const friends=$('producer-friends'),reaction=$('producer-reaction'),sprites=[...friends.querySelectorAll('.producer-sprite')];
 const aiNames=['Gemini・衡鏡','GPT・燈玄','Codex・序舟'],aiPhrases=['互動狀態機已接通！','色票與留白已校準！','首頁版面已就位！'];
-let producerReady=false,producerOrbits=[];
+let producerReady=false,producerInitialReady=false,producerOrbits=[];
 const sky=$('idea-sky'),heldAnchor=$('held-cloud-anchor'),hugHands=$('hug-hands');
 const cloudNodes=[...sky.querySelectorAll('.idea-cloud')];
 let ideaReady=false;
@@ -140,9 +141,19 @@ const tx=value=>{
 const announce=value=>{$('status').textContent=tx(value);};
 // Read-only presentation calibration. Files stay byte-for-byte identical to the originals.
 // Alpha bounds normalize scale and floor; no canvas is ever exported or used as a replacement image.
-const bounds=new Map();
-async function measure(src,index){
-  const img=new Image();img.src=src;await img.decode();
+const bounds=new Map(),measurements=new Map(),runFrames=new Map();
+let visibleRunFrame,poseVersion=0;
+function measure(src,index,node){
+  if(!measurements.has(index)){
+    const pending=measureImage(src,index,node).then(img=>index>=2&&index<=5?img:undefined).catch(error=>{measurements.delete(index);throw error;});
+    measurements.set(index,pending);
+  }
+  return measurements.get(index);
+}
+async function measureImage(src,index,node){
+  const img=node||new Image();img.loading='eager';
+  if(!img.getAttribute('src'))img.src=src;
+  await img.decode();
   const canvas=document.createElement('canvas');canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
   const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0);
   const pixels=ctx.getImageData(0,0,canvas.width,canvas.height).data;
@@ -152,35 +163,59 @@ async function measure(src,index){
   bounds.set(index,{x0,y0,x1,y1,width:canvas.width,height:canvas.height});
   return img;
 }
-// FQR B：只有首屏角色圖（MC-001，已由 HTML 載入）在載入後立即校準；其餘姿勢與各小劇場素材按需載入。
-async function preloadHero(){if(!image.complete)await new Promise(r=>{image.addEventListener('load',r,{once:true});image.addEventListener('error',r,{once:true});});await measure(image.currentSrc||assets[0],0);if(mode==='intro')setPose(0);}
+// Keep the responsive intro independent of the stage's essential assets.
+async function preloadHero(){if(!image.complete)await new Promise(r=>{image.addEventListener('load',r,{once:true});image.addEventListener('error',r,{once:true});});await measure(image.currentSrc||assets[0],0,image);if(mode==='intro')setPose(0);}
 async function preloadRest(){
-  await Promise.all(assets.slice(1).map((src,i)=>measure(src,i+1)));
-  if(mode==='intro')setPose(0);else if(!track.classList.contains('is-moving')&&ideaSequence.phase==='idle'&&producerSession.phase==='idle'&&gameSession.phase==='idle'&&world.phase==='idle'&&builder.phase==='idle')arrivePose();
+  await Promise.all(assets.slice(1).map(async(src,i)=>{
+    const index=i+1,frame=await measure(index>=2&&index<=5?stageArt(src):src,index);
+    if(index>=2&&index<=5&&!runFrames.has(index)){
+      frame.className='run-frame';frame.alt='';frame.setAttribute('aria-hidden','true');frame.style.visibility='hidden';
+      image.after(frame);runFrames.set(index,frame);
+    }
+  }));
 }
-async function preloadIdea(){
-  await Promise.all(ideaAssets.map((src,i)=>measure(src,i+7)));
+async function preloadIdeaInitial(){
+  await Promise.all(cloudNodes.map((node,i)=>measure(stageArt(ideaAssets[i+3]),i+10,node.querySelector('img'))));
   cloudNodes.forEach((node,i)=>{
     const b=bounds.get(i+10),w=b.x1-b.x0+1,h=b.y1-b.y0+1,img=node.querySelector('img');
     node.style.aspectRatio=`${w} / ${h}`;
     img.style.width=`${b.width/w*100}%`;img.style.left=`${-b.x0/w*100}%`;img.style.top=`${-b.y0/w*100}%`;
   });
+}
+async function preloadIdea(){
+  await preloadIdeaInitial();
+  await Promise.all(ideaAssets.slice(0,3).map((src,i)=>measure(src,i+7)));
   ideaReady=true;hero.dataset.ideaReady='true';
 }
 function setPose(index){
+  const version=++poseVersion,frame=runFrames.get(index);
   if(index!==0&&image.hasAttribute('srcset')){image.removeAttribute('srcset');image.removeAttribute('sizes');}
   if(index===0&&mode==='intro'&&introSrcset){image.setAttribute('srcset',introSrcset);if(introSizes)image.setAttribute('sizes',introSizes);}
   if(index>=20)hero.dataset.builderFacing='left';else delete hero.dataset.builderFacing;
   if(![7,8,13,14].includes(index))delete hero.dataset.jumpFacing;
-  image.src=poseAssets[index];image.dataset.poseIndex=String(index);image.dataset.pose=index<7?String(index+1):['IC-01','IC-02','IC-03','PR-01','PR-02','PR-03','GM-01','GM-02','GM-03','WW-01','WW-02','WW-03','BU-01','BU-02','BU-03','BU-04'][index-7];
+  if(index>=2&&index<=5&&!frame)return;
+  if(!frame&&image.getAttribute('src')!==poseAssets[index])image.src=poseAssets[index];
+  image.dataset.poseIndex=String(index);image.dataset.pose=index<7?String(index+1):['IC-01','IC-02','IC-03','PR-01','PR-02','PR-03','GM-01','GM-02','GM-03','WW-01','WW-02','WW-03','BU-01','BU-02','BU-03','BU-04'][index-7];
   const poseAltZh=['Mercury 抱胸微笑的半身登場','Mercury 插袋待機','Mercury 向前跑步，第一幀','Mercury 向前跑步，第二幀','Mercury 向前跑步，第三幀','Mercury 向前跑步，第四幀','Mercury 跳躍伸手','Mercury 抬頭仰望雲朵','Mercury 起跳伸手抓雲','Mercury 得意地雙手環抱剛抓到的雲朵','Mercury 蹲下看著 AI 小精靈','Mercury 挑眉伸手摸摸小精靈','Mercury 得意地與三隻精靈一起慶祝','Mercury 拋物線跳躍','Mercury 站在按鍵上保持平衡','Mercury 比出勝利手勢','Mercury 背對訪客，張開雙手喚醒故事','Mercury 引導訪客探索故事世界','Mercury 閉眼微笑擁抱故事書','Mercury 觀察積木','Mercury 搬運積木','Mercury 安裝積木','Mercury 滿意拍手慶祝'];
   const poseAltEn=['Mercury smiling with arms folded','Mercury standing with hands in pockets','Mercury running forward, frame one','Mercury running forward, frame two','Mercury running forward, frame three','Mercury running forward, frame four','Mercury jumping with one hand reaching out','Mercury looking up at a cloud','Mercury jumping to catch a cloud','Mercury proudly hugging a captured cloud','Mercury crouching to look at an AI sprite','Mercury raising an eyebrow while greeting an AI sprite','Mercury celebrating with three AI sprites','Mercury jumping along a curved path','Mercury balancing on a game key','Mercury making a victory gesture','Mercury opening both arms to awaken a story','Mercury guiding a visitor through a story world','Mercury smiling with eyes closed while embracing a storybook','Mercury examining building blocks','Mercury carrying a building block','Mercury installing a building block','Mercury clapping with satisfaction'];
   image.alt=(siteLocale==='en'?poseAltEn:poseAltZh)[index]||'Mercury character pose';
   const b=bounds.get(index>=19?index+14:index>=16?index+9:index>=13?index+6:index>=10?index+3:index);
-  if(b){const height=b.y1-b.y0+1,size=index>=19?1:index>=16?.9:index>=13?.72:index>=10?.78:1,scale=(index>=19?b.width:b.height)/height*size;image.style.width=`${scale*100}%`;image.style.left=`${(50-(b.x0+b.x1)/2/height*size*100)}%`;image.style.top=`${(1-size-b.y0/height*size)*100}%`;}
+  const display=frame||image;
+  if(b){const height=b.y1-b.y0+1,size=index>=19?1:index>=16?.9:index>=13?.72:index>=10?.78:1,scale=(index>=19?b.width:b.height)/height*size;display.style.width=`${scale*100}%`;display.style.left=`${(50-(b.x0+b.x1)/2/height*size*100)}%`;display.style.top=`${(1-size-b.y0/height*size)*100}%`;}
+  if(frame){
+    if(visibleRunFrame&&visibleRunFrame!==frame)visibleRunFrame.style.visibility='hidden';
+    frame.style.visibility='visible';image.style.visibility='hidden';visibleRunFrame=frame;
+  }else if(visibleRunFrame){
+    // The last decoded running frame stays painted while the arrival pose decodes.
+    image.decode().then(()=>{
+      if(version!==poseVersion)return;
+      visibleRunFrame.style.visibility='hidden';visibleRunFrame=null;image.style.visibility='';
+    }).catch(()=>{});
+  }
   // Running images face right. Mirroring is set only by the travel direction.
 }
 function stop(preserveBuilder=false){
+  pendingSceneAction=null;
   delete hero.dataset.jumpFacing;
   hideArrivalHint();world.reset();if(!preserveBuilder)builder.reset();
   gameSession.reset();
@@ -190,7 +225,8 @@ function stop(preserveBuilder=false){
   track.classList.remove('is-moving','is-jumping');props.forEach(p=>p.classList.remove('is-interacting'));character.style.transform='';
 }
 function line(text){$('character-line').innerHTML=tx(text);}
-var sceneLoaders,loadRestOnce,interactionPrimed=false;
+var sceneLoaders,prepareStage;
+let pendingSceneAction=null;
 function ensureScene(i){if(!sceneLoaders)return;const n=sceneLoaders.length;return sceneLoaders[((i%n)+n)%n]();}
 function ensureAround(i){ensureScene(i);ensureScene(i+1);}
 function renderScene(){
@@ -236,6 +272,19 @@ function runSceneAction(target,action){
   if(target!==current){moveTo(target);return false;}
   if(track.classList.contains('is-moving')||!arrival.allows(target)){
     announce('正在前往劇場，抵達後再點圖標開始。');return false;
+  }
+  const readyKey=scenes[target].id+'Ready';
+  if(hero.dataset[readyKey]!=='true'){
+    const version=arrival.version;
+    if(pendingSceneAction?.version===version)return false;
+    const pending={version};pendingSceneAction=pending;
+    announce(siteLocale==='en'?'Preparing theatre assets…':'正在準備劇場素材…');
+    ensureScene(target).then(()=>{
+      if(pendingSceneAction!==pending)return;
+      pendingSceneAction=null;
+      if(hero.dataset[readyKey]==='true'&&mode==='stage'&&current===target&&arrival.version===version)runSceneAction(target,action);
+    });
+    return false;
   }
   hideArrivalHint();const result=action();
   if(result===false){if(!arrival.started)showArrivalHint();}else arrival.markStarted();
@@ -285,8 +334,13 @@ function moveTo(next){
 }
 function enter(){
   if(mode==='stage')return;
-  if(!enter.ready){enter.ready=true;primeInteraction();loadRestOnce().finally(()=>enterNow());return;}
-  enterNow();
+  if(enter.pending)return;
+  $('explore').setAttribute('aria-busy','true');
+  const revision=enter.revision;
+  const pending=prepareStage().then(()=>{if(revision===enter.revision)enterNow();}).catch(()=>{
+    announce(siteLocale==='en'?'Stage assets could not load. Please try again.':'探索舞台素材未能載入，請再試一次。');
+  }).finally(()=>{if(enter.pending===pending){enter.pending=null;$('explore').removeAttribute('aria-busy');}});
+  enter.pending=pending;
 }
 function enterNow(){
   if(mode==='stage')return;
@@ -307,6 +361,8 @@ function enterNow(){
   if(hero.getBoundingClientRect().bottom<80)window.scrollTo({top:0,behavior:reduced()?'instant':'smooth'});
 }
 function restart(){
+  enter.revision=(enter.revision||0)+1;
+  enter.pending=null;$('explore').removeAttribute('aria-busy');
   stop();builder.reset({clearCompleted:true});arrival.reset();delete hero.dataset.navigationState;mode='intro';current=0;position=14;hero.dataset.mode='intro';
     $('scene-heading').hidden=true;$('playground').hidden=true;$('scene-controls').hidden=true;$('scene-detail').hidden=true;friends.hidden=true;gameBoard.hidden=true;world.layout();builder.layout();
   $('intro-copy').inert=false;$('intro-copy').removeAttribute('aria-hidden');if($('intro-title'))$('intro-title').id='hero-title';hero.setAttribute('aria-labelledby','hero-title');hero.removeAttribute('aria-label');
@@ -419,7 +475,7 @@ function clearProducerEffects(){
 }
 function layoutProducerFriends(){
   const wasHidden=friends.hidden;
-  friends.hidden=mode!=='stage'||!producerReady||(mobileQuery.matches&&current!==1);
+  friends.hidden=mode!=='stage'||!producerInitialReady||(mobileQuery.matches&&current!==1);
   if(friends.hidden)return;
   if(wasHidden)friends.style.transition='none';
   // Anchor to Producer's destination, never to Mercury's current travelling position.
@@ -487,7 +543,7 @@ const producerSession=createProducerSession({
 });
 function layoutGameBoard(){
   const hidden=gameBoard.hidden;
-  gameBoard.hidden=mode!=='stage'||!gameReady||(mobileQuery.matches&&current!==2);
+  gameBoard.hidden=mode!=='stage'||!gameInitialReady||(mobileQuery.matches&&current!==2);
   if(gameBoard.hidden)return;
   const phone=mobileQuery.matches,stage=hero.getBoundingClientRect(),space=props[2].querySelector('.game-space').getBoundingClientRect();
   const active=current===2&&(gameSession.prepared||gameSession.phase==='preparing'),width=active?(phone?260:272):170;
@@ -610,37 +666,50 @@ const gameSession=createGameSession({
     gameKeys.forEach(n=>{n.classList.remove('is-target');n.setAttribute('aria-pressed','false');});
   }
 });
-async function preloadGame(){
-  await Promise.all(gameAssets.map((src,i)=>measure(src,i+19)));
+async function preloadGameInitial(){
+  await Promise.all(gameKeys.map((node,i)=>measure(stageArt(gameAssets[i+3]),22+i,node.querySelector('img'))));
   gameKeys.forEach((node,i)=>{
     const b=bounds.get(22+i),w=b.x1-b.x0+1,h=b.y1-b.y0+1,img=node.querySelector('img');
     node.style.aspectRatio=`${w}/${h}`;img.style.width=`${b.width/w*100}%`;img.style.left=`${-b.x0/w*100}%`;img.style.top=`${-b.y0/w*100}%`;
   });
+  gameInitialReady=true;layoutGameBoard();
+}
+async function preloadGame(){
+  await preloadGameInitial();
+  await Promise.all(gameAssets.slice(0,3).map((src,i)=>measure(src,i+19)));
   gameReady=true;hero.dataset.gameReady='true';layoutGameBoard();
   if(mode==='stage'&&current===2&&!track.classList.contains('is-moving'))arrivePose();
 }
 
-async function preloadProducer(){
-  await Promise.all(producerAssets.map((src,i)=>measure(src,i+13)));
+async function preloadProducerInitial(){
+  await Promise.all(sprites.map((node,i)=>measure(stageArt(producerAssets[i+3]),16+i,node.querySelector('img'))));
   sprites.forEach((sprite,i)=>{const b=bounds.get(16+i),w=b.x1-b.x0+1,h=b.y1-b.y0+1,img=sprite.querySelector('img');sprite.style.aspectRatio=`${w}/${h}`;img.style.width=`${b.width/w*100}%`;img.style.left=`${-b.x0/w*100}%`;img.style.top=`${-b.y0/w*100}%`;});
+  producerInitialReady=true;layoutProducerFriends();
+}
+async function preloadProducer(){
+  await preloadProducerInitial();
+  await Promise.all(producerAssets.slice(0,3).map((src,i)=>measure(src,i+13)));
   producerReady=true;hero.dataset.producerReady='true';layoutProducerFriends();if(mode==='stage'&&current===1&&!track.classList.contains('is-moving'))arrivePose();
 }
 function requestWorld(){return runSceneAction(3,()=>world.activate());}
-const world=createWorldTheatre({hero,track,character,image,bounds,measure,setPose,reduced,isStage:()=>mode==='stage',isActive:()=>mode==='stage'&&current===3,requestAction:requestWorld,announce,setAction:text=>$('interaction-label').textContent=text,locale:siteLocale});
+const world=createWorldTheatre({hero,track,character,image,bounds,measure,stageArt,setPose,reduced,isStage:()=>mode==='stage',isActive:()=>mode==='stage'&&current===3,requestAction:requestWorld,announce,setAction:text=>$('interaction-label').textContent=text,locale:siteLocale});
 const loadWorld=()=>world.preload().catch(()=>{hero.dataset.worldReady='error';announce('World Weaver 素材未能載入，請重新整理。');});
 
-const builder=createBuilderTheatre({hero,track,character,image,bounds,measure,setPose,reduced,isStage:()=>mode==='stage',isActive:()=>mode==='stage'&&current===4,requestAction:action=>runSceneAction(4,action),announce,setAction:text=>$('interaction-label').textContent=text,line,locale:siteLocale});
+const builder=createBuilderTheatre({hero,track,character,image,bounds,measure,stageArt,setPose,reduced,isStage:()=>mode==='stage',isActive:()=>mode==='stage'&&current===4,requestAction:action=>runSceneAction(4,action),announce,setAction:text=>$('interaction-label').textContent=text,line,locale:siteLocale});
 const loadBuilder=()=>builder.preload().catch(()=>{hero.dataset.builderReady='error';announce('Builder 素材未能載入，請重新整理預覽。');});
 
 const loadGame=()=>preloadGame().catch(()=>{hero.dataset.gameReady='error';announce('Game Maker 素材載入失敗，請重新整理。');});
 const loadProducer=()=>preloadProducer().catch(()=>{hero.dataset.producerReady='error';announce('Producer 素材未能載入，請重新啟動預覽。');});
-const loadRest=()=>preloadRest().catch(()=>{announce('部分角色素材載入失敗，請重新整理頁面。');$('explore').disabled=true;$('stage-nav').disabled=true;character.disabled=true;});
 preloadHero().catch(()=>{});
 const loadIdea=()=>preloadIdea().catch(()=>{hero.dataset.ideaReady='error';announce('Idea Catcher 素材未能載入，請重新啟動預覽服務後再試。');});
-// FQR B-02：小劇場素材依場景載入（目前場景＋下一個場景預取），每個載入器只執行一次。
-const onceMemo=fn=>{let p;return()=>p||(p=fn());};
-sceneLoaders=[loadIdea,loadProducer,loadGame,loadWorld,loadBuilder].map(onceMemo);loadRestOnce=onceMemo(loadRest);
-function primeInteraction(){if(interactionPrimed)return;interactionPrimed=true;loadRestOnce();ensureAround(0);}
+// Decode the visible art of all five theatres and the travel animation before entering.
+// Full interaction variants are still fetched on arrival and for the next theatre.
+const onceMemo=fn=>{let p;return()=>p||(p=fn().catch(error=>{p=null;throw error;}));};
+sceneLoaders=[loadIdea,loadProducer,loadGame,loadWorld,loadBuilder].map(onceMemo);
+prepareStage=onceMemo(()=>Promise.all([preloadRest(),preloadIdeaInitial(),preloadProducerInitial(),preloadGameInitial(),world.preloadInitial(),builder.preloadInitial()]));
+function primeInteraction(){prepareStage().catch(()=>{});}
+function warmStage(){setTimeout(()=>{if('requestIdleCallback' in window)requestIdleCallback(primeInteraction,{timeout:2000});else primeInteraction();},1000);}
+if(document.readyState==='complete')warmStage();else window.addEventListener('load',warmStage,{once:true});
 ['explore','stage-nav','character'].forEach(id=>{const n=$(id);n?.addEventListener('pointerenter',primeInteraction,{once:true,passive:true});n?.addEventListener('focus',primeInteraction,{once:true});});
 onSiteLanguage(next=>{
   siteLocale=next;

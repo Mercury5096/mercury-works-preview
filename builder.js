@@ -2,7 +2,7 @@ import {builderAssets,builderForms,builderMeanings,formOrder} from './builder-co
 import {createBuilderSession} from './builder-state.js';
 export {builderAssets};
 const icons={heart:'<path d="M12 20 3.6 11.6C-2 6 6-1 12 5c6-6 14 1 8.4 6.6Z"/>',house:'<path d="m2 11 10-9 10 9M5 9v13h14V9M10 22v-7h4v7"/>',rocket:'<path d="M8 16C5 9 9 4 17 2c3 8-2 13-9 14ZM8 11l-5 2-1 6 6-3m5-3-2 7 6-1 2-6M6 18l-3 4"/><circle cx="13" cy="7" r="2"/>'};
-export function createBuilderTheatre({hero,track,character,image,bounds,measure,setPose,reduced,isStage,isActive,requestAction,announce,setAction,line,locale='zh'}){
+export function createBuilderTheatre({hero,track,character,image,bounds,measure,stageArt,setPose,reduced,isStage,isActive,requestAction,announce,setAction,line,locale='zh'}){
   const root=document.createElement('div');root.id='builder-theatre';root.className='builder-layer';root.hidden=true;
   root.innerHTML=`<button type="button" class="builder-pile" aria-label="點積木，選擇要組裝的構想" aria-expanded="false" aria-controls="builder-picker">${builderAssets.slice(5,11).map((s,i)=>`<span class="builder-loose" data-kind="${i}"><img decoding="async" data-src="${s}" alt=""></span>`).join('')}</button>
   <div class="builder-picker" id="builder-picker" role="group" aria-label="選擇組裝目標" hidden>${formOrder.map(f=>`<button type="button" class="builder-target" data-form="${f}" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true">${icons[f]}</svg><span></span><i aria-hidden="true"></i></button>`).join('')}<button type="button" class="builder-disassemble" hidden></button></div>
@@ -12,7 +12,7 @@ export function createBuilderTheatre({hero,track,character,image,bounds,measure,
   const pile=root.querySelector('.builder-pile'),loose=[...pile.children],workspace=root.querySelector('.builder-workspace'),outline=root.querySelector('.builder-outline'),parts=root.querySelector('.builder-pieces'),feedback=root.querySelector('.builder-feedback'),effects=root.querySelector('.builder-effects'),scan=root.querySelector('.builder-house-scan'),exhaust=root.querySelector('.builder-exhaust'),launchButton=root.querySelector('.builder-launch'),dismantleButton=root.querySelector('.builder-disassemble');
   const picker=root.querySelector('.builder-picker'),ending=root.querySelector('.builder-ending');
   const handOverlay=document.createElement('img');handOverlay.alt='';handOverlay.className='builder-hand-overlay';handOverlay.hidden=true;handOverlay.setAttribute('aria-hidden','true');character.querySelector('.character-image-box').append(handOverlay);
-  let ready=false,arrived=false,epoch=0,language=locale==='en'?'en':'zh',pieces=[],held=null,carryOffset=0,launched=false,revealed=false;
+  let ready=false,initialReady=false,arrived=false,epoch=0,language=locale==='en'?'en':'zh',pieces=[],held=null,carryOffset=0,launched=false,revealed=false;
   const animations=new Set(),nodeVersions=new WeakMap();
   function cancelNode(node){nodeVersions.set(node,(nodeVersions.get(node)||0)+1);node.getAnimations().forEach(a=>{a.cancel();animations.delete(a);});}
   const text=(zh,en)=>language==='en'?en:zh;
@@ -31,7 +31,7 @@ export function createBuilderTheatre({hero,track,character,image,bounds,measure,
     return {phone,w,floor,left,panel,size,formX,formY:floor-size-5,actorX};
   }
   function layout(){
-    root.hidden=!ready||!isStage()||(matchMedia('(max-width:700px)').matches&&!isActive());
+    root.hidden=!initialReady||!isStage()||(matchMedia('(max-width:700px)').matches&&!isActive());
     if(root.hidden){picker.hidden=true;feedback.hidden=true;ending.hidden=true;delete hero.dataset.builderCard;return;}
     const g=geometry();
     picker.hidden=!isActive()||!arrived||!revealed;
@@ -40,7 +40,8 @@ export function createBuilderTheatre({hero,track,character,image,bounds,measure,
     const compact=!g.phone&&g.w<=1280;
     picker.style.left=(compact?g.w-52:Math.max(12,source.x-(g.phone?76:80)))+'px';picker.style.top=(source.y-(g.phone?80:52))+'px';
     loose.forEach((n,i)=>{n.style.left=(i%3*32+(i>2?8:0))*pileScale+'px';n.style.top=(i<3?0:19)*pileScale+'px';n.style.width=(i===0?36:i===1?43:36)*pileScale+'px';n.style.rotate=([-9,6,-3,8,-8,12][i])+'deg';});
-    if(!isActive())return;
+    // While Mercury is travelling, the shared track owns her position and facing.
+    if(!isActive()||!arrived)return;
     const tr=track.getBoundingClientRect(),hr=hero.getBoundingClientRect();
     const dx=g.actorX-(tr.left-hr.left+tr.width/2)+carryOffset;
     character.style.transform=`translateX(${dx}px)`;
@@ -48,7 +49,7 @@ export function createBuilderTheatre({hero,track,character,image,bounds,measure,
     feedback.style.left=captionLeft+'px';feedback.style.width=(compact?232:Math.min(260,g.w-captionLeft-12))+'px';feedback.style.top=(compact?g.floor-174:source.y-16)+'px';
     ending.style.left=g.left+'px';ending.style.width=g.panel+'px';ending.style.top=g.floor+7+'px';
     launchButton.style.left=g.formX+'px';launchButton.style.top=g.formY+'px';launchButton.style.width=g.size+'px';launchButton.style.height=g.size+'px';
-    if(arrived&&session.phase==='idle'&&!launched&&!track.classList.contains('is-moving'))setPose(19);
+    if(ready&&arrived&&session.phase==='idle'&&!launched&&!track.classList.contains('is-moving'))setPose(19);
   }
   function pileOrigin(){
     const stage=hero.getBoundingClientRect(),space=hero.querySelector('.builder-space').getBoundingClientRect();
@@ -185,13 +186,17 @@ export function createBuilderTheatre({hero,track,character,image,bounds,measure,
     const index=choices.indexOf(document.activeElement),next=e.key==='Home'?0:e.key==='End'?choices.length-1:(index+(['ArrowLeft','ArrowUp'].includes(e.key)?-1:1)+choices.length)%choices.length;
     choices[next].focus({preventScroll:true});
   });
-  async function preload(){
-    handOverlay.src=builderAssets[4];
-    for(const img of root.querySelectorAll('img[data-src]')){img.src=img.dataset.src;delete img.dataset.src;}
-    await Promise.all(builderAssets.map((src,i)=>measure(src,33+i)));
+  async function preloadInitial(){
+    await Promise.all(loose.map((node,i)=>measure(stageArt(builderAssets[i+5]),38+i,node.querySelector('img'))));
+    loose.forEach(node=>delete node.querySelector('img').dataset.src);
     loose.forEach((n,i)=>{const b=bounds.get(38+i),w=b.x1-b.x0+1,h=b.y1-b.y0+1,img=n.querySelector('img');n.style.aspectRatio=`${w}/${h}`;img.style.width=b.width/w*100+'%';img.style.left=-b.x0/w*100+'%';img.style.top=-b.y0/w*100+'%';});
+    initialReady=true;layout();
+  }
+  async function preload(){
+    await preloadInitial();
+    await Promise.all(builderAssets.map((src,i)=>measure(src,33+i,i===4?handOverlay:undefined)));
     ready=true;hero.dataset.builderReady='true';layout();labels();
   }
-  return {preload,layout,setLanguage,get phase(){return session.phase;},activate(){if(!ready)return false;reveal();return session.start();},reset:options=>session.reset(options),resize(){if(!['idle','complete'].includes(session.phase)){session.reset();arrived=true;}clearMotion();layout();if(isActive()&&session.phase==='complete')setPose(22);labels();},arrive(){arrived=true;hero.dataset.builderArrival='true';if(ready)setPose(session.phase==='complete'?22:19);layout();labels();}};
+  return {preloadInitial,preload,layout,setLanguage,get phase(){return session.phase;},activate(){if(!ready)return false;reveal();return session.start();},reset:options=>session.reset(options),resize(){if(!['idle','complete'].includes(session.phase)){session.reset();arrived=true;}clearMotion();layout();if(isActive()&&session.phase==='complete')setPose(22);labels();},arrive(){arrived=true;hero.dataset.builderArrival='true';setPose(ready?(session.phase==='complete'?22:19):1);layout();labels();}};
 }
 
