@@ -735,4 +735,5 @@ onSiteLanguage(next=>{
 character.setAttribute('aria-label',siteLocale==='en'?'Mercury: Come along. I’ll show you the creative stage.':'Mercury：走吧，帶你看看探索舞台。');
 updateMotion();
 initTypographyMotion();
+document.dispatchEvent(new Event('mercury:stage-ready'));
 
