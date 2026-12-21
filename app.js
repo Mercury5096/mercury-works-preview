@@ -141,7 +141,8 @@ const tx=value=>{
 const announce=value=>{$('status').textContent=tx(value);};
 // Read-only presentation calibration. Files stay byte-for-byte identical to the originals.
 // Alpha bounds normalize scale and floor; no canvas is ever exported or used as a replacement image.
-const bounds=new Map(),measurements=new Map(),runFrames=new Map();
+const bounds=new Map(),measurements=new Map(),runFrames=new Map(),decodedPoses=new Map();
+const poseMeasurementIndexes=[0,1,2,3,4,5,6,7,8,9,13,14,15,19,20,21,25,26,27,33,34,35,36];
 let visibleRunFrame,poseVersion=0;
 function measure(src,index,node){
   if(!measurements.has(index)){
@@ -152,16 +153,26 @@ function measure(src,index,node){
 }
 async function measureImage(src,index,node){
   const img=node||new Image();img.loading='eager';
-  if(!img.getAttribute('src'))img.src=src;
-  await img.decode();
-  const canvas=document.createElement('canvas');canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
-  const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0);
-  const pixels=ctx.getImageData(0,0,canvas.width,canvas.height).data;
-  let x0=canvas.width,y0=canvas.height,x1=0,y1=0;
-  for(let y=0;y<canvas.height;y++)for(let x=0;x<canvas.width;x++)if(pixels[(y*canvas.width+x)*4+3]>32){x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y);}
-  if(x1<x0||y1<y0)throw Error('Empty image');
-  bounds.set(index,{x0,y0,x1,y1,width:canvas.width,height:canvas.height});
-  return img;
+  // Other character poses also need their decoded resource at the first interaction.
+  // Blob URLs share the fetched bytes with the main image even with HTTP caching disabled.
+  let objectURL;
+  if(!node&&index!==0&&!(index>=2&&index<=5)&&poseMeasurementIndexes.includes(index)){
+    const response=await fetch(src);if(!response.ok)throw Error('Could not load character pose');
+    objectURL=URL.createObjectURL(await response.blob());
+  }
+  try{
+    if(!img.getAttribute('src'))img.src=objectURL||src;
+    await img.decode();
+    const canvas=document.createElement('canvas');canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
+    const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0);
+    const pixels=ctx.getImageData(0,0,canvas.width,canvas.height).data;
+    let x0=canvas.width,y0=canvas.height,x1=0,y1=0;
+    for(let y=0;y<canvas.height;y++)for(let x=0;x<canvas.width;x++)if(pixels[(y*canvas.width+x)*4+3]>32){x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y);}
+    if(x1<x0||y1<y0)throw Error('Empty image');
+    bounds.set(index,{x0,y0,x1,y1,width:canvas.width,height:canvas.height});
+    if(objectURL)decodedPoses.set(index,{url:objectURL,img});
+    return img;
+  }catch(error){if(objectURL)URL.revokeObjectURL(objectURL);throw error;}
 }
 // Keep the responsive intro independent of the stage's essential assets.
 async function preloadHero(){if(!image.complete)await new Promise(r=>{image.addEventListener('load',r,{once:true});image.addEventListener('error',r,{once:true});});await measure(image.currentSrc||assets[0],0,image);if(mode==='intro')setPose(0);}
@@ -194,12 +205,13 @@ function setPose(index){
   if(index>=20)hero.dataset.builderFacing='left';else delete hero.dataset.builderFacing;
   if(![7,8,13,14].includes(index))delete hero.dataset.jumpFacing;
   if(index>=2&&index<=5&&!frame)return;
-  if(!frame&&image.getAttribute('src')!==poseAssets[index])image.src=poseAssets[index];
+  const measurementIndex=poseMeasurementIndexes[index],source=decodedPoses.get(measurementIndex)?.url||poseAssets[index];
+  if(!frame&&image.getAttribute('src')!==source)image.src=source;
   image.dataset.poseIndex=String(index);image.dataset.pose=index<7?String(index+1):['IC-01','IC-02','IC-03','PR-01','PR-02','PR-03','GM-01','GM-02','GM-03','WW-01','WW-02','WW-03','BU-01','BU-02','BU-03','BU-04'][index-7];
   const poseAltZh=['Mercury 抱胸微笑的半身登場','Mercury 插袋待機','Mercury 向前跑步，第一幀','Mercury 向前跑步，第二幀','Mercury 向前跑步，第三幀','Mercury 向前跑步，第四幀','Mercury 跳躍伸手','Mercury 抬頭仰望雲朵','Mercury 起跳伸手抓雲','Mercury 得意地雙手環抱剛抓到的雲朵','Mercury 蹲下看著 AI 小精靈','Mercury 挑眉伸手摸摸小精靈','Mercury 得意地與三隻精靈一起慶祝','Mercury 拋物線跳躍','Mercury 站在按鍵上保持平衡','Mercury 比出勝利手勢','Mercury 背對訪客，張開雙手喚醒故事','Mercury 引導訪客探索故事世界','Mercury 閉眼微笑擁抱故事書','Mercury 觀察積木','Mercury 搬運積木','Mercury 安裝積木','Mercury 滿意拍手慶祝'];
   const poseAltEn=['Mercury smiling with arms folded','Mercury standing with hands in pockets','Mercury running forward, frame one','Mercury running forward, frame two','Mercury running forward, frame three','Mercury running forward, frame four','Mercury jumping with one hand reaching out','Mercury looking up at a cloud','Mercury jumping to catch a cloud','Mercury proudly hugging a captured cloud','Mercury crouching to look at an AI sprite','Mercury raising an eyebrow while greeting an AI sprite','Mercury celebrating with three AI sprites','Mercury jumping along a curved path','Mercury balancing on a game key','Mercury making a victory gesture','Mercury opening both arms to awaken a story','Mercury guiding a visitor through a story world','Mercury smiling with eyes closed while embracing a storybook','Mercury examining building blocks','Mercury carrying a building block','Mercury installing a building block','Mercury clapping with satisfaction'];
   image.alt=(siteLocale==='en'?poseAltEn:poseAltZh)[index]||'Mercury character pose';
-  const b=bounds.get(index>=19?index+14:index>=16?index+9:index>=13?index+6:index>=10?index+3:index);
+  const b=bounds.get(measurementIndex);
   const display=frame||image;
   if(b){const height=b.y1-b.y0+1,size=index>=19?1:index>=16?.9:index>=13?.72:index>=10?.78:1,scale=(index>=19?b.width:b.height)/height*size;display.style.width=`${scale*100}%`;display.style.left=`${(50-(b.x0+b.x1)/2/height*size*100)}%`;display.style.top=`${(1-size-b.y0/height*size)*100}%`;}
   if(frame){
@@ -498,7 +510,7 @@ function arrivePose(){
   if(mode==='stage'&&current===1&&producerReady){friends.hidden=false;hero.dataset.producerState='ready';setPose(producerSession.summoned?10:1);$('interaction-label').textContent=tx(producerSession.summoned?'全員協作，開工！':'召集 AI 小夥伴');if(!producerSession.summoned)line('選一位小夥伴，<br>叫大家下來一起合作。');layoutProducerFriends();}
   else {setPose(1);if(mode==='stage'&&current===2){hero.dataset.gameState=gameReady?'ready':'loading';layoutGameBoard();}}
 }
-function petSprite(index){if(!producerReady)return false;return runSceneAction(1,()=>producerSession.pet(index));}
+function petSprite(index){return runSceneAction(1,()=>producerSession.pet(index));}
 sprites.forEach((sprite,index)=>{
   sprite.addEventListener('click',()=>petSprite(index));
   sprite.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&current===1&&producerSession.summoned)petSprite(index);});
@@ -606,7 +618,7 @@ function gameTransform(point,pose){
 }
 function applyGamePoint(point,pose){gamePosition=point;character.style.transform=gameTransform(point,pose);}
 function clearGameMotion(){cancelAnimationFrame(gameFrame);gameMotion.forEach(a=>a.cancel());gameMotion=[];}
-function startGameJump(key){if(!gameReady)return false;return runSceneAction(2,()=>gameSession.jump(key));}
+function startGameJump(key){return runSceneAction(2,()=>gameSession.jump(key));}
 gameKeys.forEach(node=>node.addEventListener('click',()=>startGameJump(node.dataset.key)));
 const gameSession=createGameSession({
   prepareDuration:()=>reduced()?0:700,
